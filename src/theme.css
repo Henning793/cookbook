@@ -112,7 +112,7 @@
   --color-label: var(--color-text);
   --color-line: #e0e6df;
   --color-accent: #247a57;
-  --color-accent-2: #517460;
+  --color-accent-2: #c24d2b;
   --color-on-accent: #ffffff;
 
   --color-neutral-100: #fcfdfb;
@@ -135,30 +135,30 @@
   --color-accent-800: #134d35;
   --color-accent-900: #0b3223;
 
-  --color-accent-2-100: #f1f1ed;
-  --color-accent-2-200: #e7e8e3;
-  --color-accent-2-300: #d3d6cf;
-  --color-accent-2-400: #a1bdaa;
-  --color-accent-2-500: #83a58c;
-  --color-accent-2-600: #517460;
-  --color-accent-2-700: #415e4d;
-  --color-accent-2-800: #2e4437;
-  --color-accent-2-900: #1d2b22;
+  --color-accent-2-100: #fff0ea;
+  --color-accent-2-200: #ffe0d4;
+  --color-accent-2-300: #ffc2ab;
+  --color-accent-2-400: #ff9a78;
+  --color-accent-2-500: #f0714d;
+  --color-accent-2-600: #c24d2b;
+  --color-accent-2-700: #a33f22;
+  --color-accent-2-800: #7c2e17;
+  --color-accent-2-900: #4f1c0d;
 
-  /* Grønt brukes bare som aksent. Fargeflatene er dempede nøytrale toner
-     (stein, sand, dis) med mørke ikoner, så det ikke blir grønt overalt. */
-  --color-tint-0-bg: #eceee9;
-  --color-tint-0-fg: #3c463f;
-  --color-tint-1-bg: #f1ece4;
-  --color-tint-1-fg: #5b4d3d;
-  --color-tint-2-bg: #e6ebed;
-  --color-tint-2-fg: #3d4d55;
-  --color-tag-tint-0-bg: #eceee9;
-  --color-tag-tint-0-fg: #3c463f;
-  --color-tag-tint-1-bg: #f1ece4;
-  --color-tag-tint-1-fg: #5b4d3d;
-  --color-tag-tint-2-bg: #e6ebed;
-  --color-tag-tint-2-fg: #3d4d55;
+  /* Lekne pastellflater (fersken, smør, himmel) med mørkere ikon i samme
+     farge, så det ikke blir grønt overalt. Ikonfargene holder 4.5:1. */
+  --color-tint-0-bg: #ffe9dd;
+  --color-tint-0-fg: #b24a22;
+  --color-tint-1-bg: #fff3c4;
+  --color-tint-1-fg: #8a6400;
+  --color-tint-2-bg: #e3efff;
+  --color-tint-2-fg: #2f5ea8;
+  --color-tag-tint-0-bg: #ffe9dd;
+  --color-tag-tint-0-fg: #b24a22;
+  --color-tag-tint-1-bg: #fff3c4;
+  --color-tag-tint-1-fg: #8a6400;
+  --color-tag-tint-2-bg: #e3efff;
+  --color-tag-tint-2-fg: #2f5ea8;
 
   --font-heading: "Manrope", system-ui, sans-serif;
   --font-heading-weight: 700;
