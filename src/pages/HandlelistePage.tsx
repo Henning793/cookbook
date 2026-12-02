@@ -1,3 +1,4 @@
+import { locale, t, tn } from '../lib/i18n'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, SlidersHorizontal } from 'lucide-react'
@@ -36,7 +37,7 @@ import type { MenuDay, Recipe } from '../types'
 
 function formatAmount(amount: number | null, unit: string): string {
   if (amount === null) return unit
-  return `${amount.toLocaleString('nb-NO')} ${unit}`.trim()
+  return `${amount.toLocaleString(locale())} ${unit}`.trim()
 }
 
 const keyFor = ingredientKey
@@ -417,7 +418,7 @@ export function HandlelistePage() {
           <button
             type="button"
             className="handleliste-check-button"
-            aria-label={isChecked ? `Fjern hake på ${item.displayName}` : `Huk av ${item.displayName}`}
+            aria-label={isChecked ? t('Fjern hake på {name}', { name: item.displayName }) : t('Huk av {name}', { name: item.displayName })}
             aria-pressed={isChecked}
             onClick={() => toggleChecked(item, manual)}
             disabled={busy}
@@ -429,7 +430,7 @@ export function HandlelistePage() {
               <input
                 type="text"
                 className="handleliste-inline-input"
-                aria-label="Vare"
+                aria-label={t('Vare')}
                 placeholder={item.originalName}
                 autoFocus
                 enterKeyHint="done"
@@ -441,7 +442,7 @@ export function HandlelistePage() {
               <input
                 type="text"
                 className="handleliste-inline-input handleliste-inline-amount"
-                aria-label="Mengde"
+                aria-label={t('Mengde')}
                 placeholder={formatAmount(item.amount, item.unit)}
                 enterKeyHint="done"
                 value={editAmount}
@@ -455,7 +456,7 @@ export function HandlelistePage() {
               <button
                 type="button"
                 className="handleliste-row-toggle"
-                aria-label={`Rediger ${item.displayName}`}
+                aria-label={t('Rediger {name}', { name: item.displayName })}
                 onClick={() => startEditRecipeItem(item)}
               >
                 <span className={`handleliste-name${isChecked ? ' handleliste-name-checked' : ''}`}>
@@ -466,7 +467,7 @@ export function HandlelistePage() {
                 type="button"
                 className={`handleliste-amount${item.scaled && !amountText ? ' handleliste-amount-scaled' : ''}`}
                 aria-expanded={isExpanded}
-                aria-label={`Vis hvor ${item.displayName.toLowerCase()} kommer fra`}
+                aria-label={t('Vis hvor {name} kommer fra', { name: item.displayName.toLowerCase() })}
                 onClick={() => toggleExpanded(key)}
               >
                 {amountText ?? formatAmount(item.amount, item.unit)}
@@ -480,10 +481,10 @@ export function HandlelistePage() {
               <p className="handleliste-source" key={index}>
                 <span className="handleliste-source-day">{shortDayLabel(source.date)}</span>{' '}
                 {source.recipeTitle}: {formatAmount(source.amount, item.unit)}
-                {source.servings !== null && ` (${source.servings.toLocaleString('nb-NO')} pors.)`}
+                {source.servings !== null && t(' ({n} pors.)', { n: source.servings.toLocaleString(locale()) })}
               </p>
             ))}
-            {manual.length > 0 && <p className="handleliste-source">Egen vare</p>}
+            {manual.length > 0 && <p className="handleliste-source">{t('Egen vare')}</p>}
           </div>
         )}
       </div>
@@ -497,7 +498,7 @@ export function HandlelistePage() {
           <button
             type="button"
             className="handleliste-check-button"
-            aria-label={item.checked ? `Fjern hake på ${item.name}` : `Huk av ${item.name}`}
+            aria-label={item.checked ? t('Fjern hake på {name}', { name: item.name }) : t('Huk av {name}', { name: item.name })}
             aria-pressed={item.checked}
             onClick={() => handleToggleManual(item)}
             disabled={busy}
@@ -508,7 +509,7 @@ export function HandlelistePage() {
             <input
               type="text"
               className="handleliste-inline-input"
-              aria-label="Vare"
+              aria-label={t('Vare')}
               placeholder={item.name}
               autoFocus
               enterKeyHint="done"
@@ -521,7 +522,7 @@ export function HandlelistePage() {
             <button
               type="button"
               className="handleliste-row-toggle"
-              aria-label={`Rediger ${item.name}`}
+              aria-label={t('Rediger {name}', { name: item.name })}
               onClick={() => startEditManual(item)}
             >
               <span className={`handleliste-name${item.checked ? ' handleliste-name-checked' : ''}`}>
@@ -562,12 +563,12 @@ export function HandlelistePage() {
         </button>
         {hasCheckedItems && (
           <button type="button" className="nav-link" onClick={handleClearChecked} disabled={busy}>
-            Fjern avkryssede
+            {t('Fjern avkryssede')}
           </button>
         )}
       </nav>
 
-      <h1 className="oppskrift-title">Handleliste</h1>
+      <h1 className="oppskrift-title">{t('Handleliste')}</h1>
       <button type="button" className="handleliste-period" onClick={() => navigate('/handleliste/faste')}>
         <span className="handleliste-period-icon" aria-hidden="true">
           <SlidersHorizontal size={14} strokeWidth={2.5} />
@@ -577,14 +578,14 @@ export function HandlelistePage() {
           {rangeEndLabel(end)}
         </span>
         <span className="handleliste-period-action">
-          Personaliser
+          {t('Personaliser')}
           <ChevronRight size={14} strokeWidth={2.75} aria-hidden="true" />
         </span>
       </button>
-      <p className="oppskrift-description">{itemsLeft} varer igjen</p>
+      <p className="oppskrift-description">{tn(itemsLeft, '{n} vare igjen', '{n} varer igjen')}</p>
 
       {loading || waitingForRecipes ? (
-        <p className="status-message">Laster handleliste...</p>
+        <p className="status-message">{t('Laster handleliste...')}</p>
       ) : (
         <>
           <div className="handleliste-rows">
@@ -605,8 +606,8 @@ export function HandlelistePage() {
                     key={draft.key}
                     type="text"
                     className="handleliste-inline-input"
-                    aria-label="Ny vare"
-                    placeholder="Ny vare"
+                    aria-label={t('Ny vare')}
+                    placeholder={t('Ny vare')}
                     autoFocus
                     enterKeyHint="enter"
                     value={draft.name}
@@ -620,12 +621,12 @@ export function HandlelistePage() {
             )}
           </div>
           {rows.length === 0 && !draft && finishing.length === 0 && (
-            <p className="status-message">Ingen varer på listen enda.</p>
+            <p className="status-message">{t('Ingen varer på listen enda.')}</p>
           )}
 
           {freetextDays.length > 0 && (
             <div className="handleliste-freetext">
-              <h2 className="handleliste-freetext-title">Uten oppskrift</h2>
+              <h2 className="handleliste-freetext-title">{t('Uten oppskrift')}</h2>
               {freetextDays.map((day) => (
                 <p className="handleliste-freetext-row" key={day.date}>
                   <span className="handleliste-freetext-day">{shortDayLabel(day.date)}</span>
@@ -637,7 +638,7 @@ export function HandlelistePage() {
 
           {checkedRows.length > 0 && (
             <>
-              <h2 className="handleliste-basket-title">I kurven</h2>
+              <h2 className="handleliste-basket-title">{t('I kurven')}</h2>
               <div className="handleliste-rows">{checkedRows.map(renderRow)}</div>
             </>
           )}
@@ -656,7 +657,7 @@ export function HandlelistePage() {
           <span className="handleliste-add-icon" aria-hidden="true">
             +
           </span>
-          <span className="handleliste-add-label">Legg til vare</span>
+          <span className="handleliste-add-label">{t('Legg til vare')}</span>
         </button>
       </div>
     </div>

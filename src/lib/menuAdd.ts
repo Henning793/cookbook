@@ -2,6 +2,7 @@
 // eller hold inne). Retten legges til dagen: er dagen tom, blir den
 // hovedrett; har dagen mat fra før, blir den en ekstra rett. Ren logikk uten
 // supabase-import, så den kan testes med node --test.
+import { joinList, t } from './i18n.ts'
 import type { MenuDay, Recipe } from '../types.ts'
 import { draftDishes, recipeBaseServings, sharedServings, toMenuDayDishes } from './menuDishes.ts'
 import type { MenuDayDishes } from './menuDishes.ts'
@@ -42,6 +43,5 @@ export function startWeek(lastShown: string | null, thisWeek: string): string {
 // «sammen med Taco» / «sammen med Pizza og Salat».
 export function togetherWith(titles: string[]): string {
   if (titles.length === 0) return ''
-  const list = titles.length === 1 ? titles[0] : `${titles.slice(0, -1).join(', ')} og ${titles[titles.length - 1]}`
-  return ` sammen med ${list}`
+  return t(' sammen med {list}', { list: joinList(titles) })
 }

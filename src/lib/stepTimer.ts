@@ -1,3 +1,4 @@
+import { t } from './i18n.ts'
 // Nedtelling per steg i kokemodus. Ren modul (ingen supabase-/Vite-import)
 // slik at den kan enhetstestes med vanlig `node --test`.
 //
@@ -103,11 +104,11 @@ export function stepTimerSeconds(step: string): number | null {
 // "20 min", "1 t 30 min", "45 sek"
 export function formatDuration(seconds: number): string {
   const total = Math.max(0, Math.round(seconds))
-  if (total < 60) return `${total} sek`
+  if (total < 60) return t('{n} sek', { n: total })
   const hours = Math.floor(total / 3600)
   const minutes = Math.round((total % 3600) / 60)
-  if (hours === 0) return `${minutes} min`
-  return minutes === 0 ? `${hours} t` : `${hours} t ${minutes} min`
+  if (hours === 0) return t('{n} min', { n: minutes })
+  return minutes === 0 ? t('{h} t', { h: hours }) : t('{h} t {m} min', { h: hours, m: minutes })
 }
 
 // Nedtelling som klokke: "19:59", "1:05:00". Runder opp, så "0:00" først

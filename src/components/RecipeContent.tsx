@@ -1,9 +1,10 @@
+import { locale, t } from '../lib/i18n'
 import { StepText } from './StepText'
 import { allIngredients } from '../lib/recipeIngredients'
 import type { IngredientItem, Recipe } from '../types'
 
 function formatNumber(value: number) {
-  return value.toLocaleString('nb-NO')
+  return value.toLocaleString(locale())
 }
 
 // Ingredienser og fremgangsmåte, skalert med scaleFactor. Brukes på
@@ -27,7 +28,7 @@ export function RecipeContent({ recipe, scaleFactor }: { recipe: Recipe; scaleFa
   return (
     <>
       {(!isTechnique || allIngredients(recipe.ingredients).length > 0) && (
-        <h2 className="oppskrift-section-heading">{isTechnique ? 'Du trenger' : 'Ingredienser'}</h2>
+        <h2 className="oppskrift-section-heading">{isTechnique ? t('Du trenger') : t('Ingredienser')}</h2>
       )}
       {recipe.ingredients.loose.length > 0 && (
         <ul className="oppskrift-ingredients">{recipe.ingredients.loose.map(renderIngredient)}</ul>
@@ -39,7 +40,7 @@ export function RecipeContent({ recipe, scaleFactor }: { recipe: Recipe; scaleFa
         </div>
       ))}
 
-      <h2 className="oppskrift-section-heading">Fremgangsmåte</h2>
+      <h2 className="oppskrift-section-heading">{t('Fremgangsmåte')}</h2>
       <ol className="oppskrift-steps">
         {recipe.steps.map((step, index) => (
           <li key={index} className="oppskrift-step-row">

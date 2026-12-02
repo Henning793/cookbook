@@ -1,3 +1,4 @@
+import { N, t } from '../lib/i18n'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
@@ -6,64 +7,64 @@ import { Welcome } from '../components/Welcome'
 
 const TIP_GROUPS: { heading: string; tips: [title: string, text: string][] }[] = [
   {
-    heading: 'Legg inn',
+    heading: N('Legg inn'),
     tips: [
-      ['Fra bilde', 'Ta opptil seks bilder av en oppskrift, så leser appen den for deg.'],
-      ['Fra lenke', 'Lim inn adressen til en oppskrift på nett, så hentes ingredienser og steg.'],
-      ['Komponenter', 'Del oppskriften i deler som Marinade og Saus, hver med egne ingredienser.'],
-      ['@-kobling', 'Skriv @ i et steg for å koble det til en komponent, så viser kokemodus bare de ingrediensene.'],
-      ['Lenke til oppskrift', 'Skriv @ og navnet på en oppskrift i beskrivelsen, f.eks. @Rødvinssaus, så blir det en lenke dit.'],
-      ['Tid på steg', 'Appen gjetter tiden fra teksten, og du kan overstyre den i skjemaet.'],
+      [N('Fra bilde'), N('Ta opptil seks bilder av en oppskrift, så leser appen den for deg.')],
+      [N('Fra lenke'), N('Lim inn adressen til en oppskrift på nett, så hentes ingredienser og steg.')],
+      [N('Komponenter'), N('Del oppskriften i deler som Marinade og Saus, hver med egne ingredienser.')],
+      [N('@-kobling'), N('Skriv @ i et steg for å koble det til en komponent, så viser kokemodus bare de ingrediensene.')],
+      [N('Lenke til oppskrift'), N('Skriv @ og navnet på en oppskrift i beskrivelsen, f.eks. @Rødvinssaus, så blir det en lenke dit.')],
+      [N('Tid på steg'), N('Appen gjetter tiden fra teksten, og du kan overstyre den i skjemaet.')],
     ],
   },
   {
-    heading: 'Lag mat',
+    heading: N('Lag mat'),
     tips: [
-      ['Porsjoner', 'Endre antall porsjoner, så regnes alle mengder om, også i kokemodus.'],
-      ['Kokemodus', 'Ett steg om gangen, med ingrediensene du trenger nå og skjermen på.'],
-      ['Tidtakere', 'Start en klokke fra steget. Flere kan gå samtidig, og de ligger bak bjella.'],
-      ['Fortsett der du slapp', 'Forsiden husker hvilket steg du stoppet på.'],
+      [N('Porsjoner'), N('Endre antall porsjoner, så regnes alle mengder om, også i kokemodus.')],
+      [N('Kokemodus'), N('Ett steg om gangen, med ingrediensene du trenger nå og skjermen på.')],
+      [N('Tidtakere'), N('Start en klokke fra steget. Flere kan gå samtidig, og de ligger bak bjella.')],
+      [N('Fortsett der du slapp'), N('Forsiden husker hvilket steg du stoppet på.')],
     ],
   },
   {
-    heading: 'Planlegg',
+    heading: N('Planlegg'),
     tips: [
-      ['Ukesmeny', 'Legg en oppskrift på hver dag, eller skriv fritekst som «Rester».'],
+      [N('Ukesmeny'), N('Legg en oppskrift på hver dag, eller skriv fritekst som «Rester».')],
       [
-        'Flere retter på én dag',
-        'Har dere gjester, kan dagen få flere retter. Dagen åpnes med en fane per rett, og i kokemodus bytter du mellom rettene øverst.',
+        N('Flere retter på én dag'),
+        N('Har dere gjester, kan dagen få flere retter. Dagen åpnes med en fane per rett, og i kokemodus bytter du mellom rettene øverst.'),
       ],
       [
-        'Porsjoner i ukesmenyen',
-        'Velg hvor mange som spiser på en dag. Det gjelder alle rettene, men trykk på en rett for å gi den et eget antall. Handlelisten regner om mengdene.',
+        N('Porsjoner i ukesmenyen'),
+        N('Velg hvor mange som spiser på en dag. Det gjelder alle rettene, men trykk på en rett for å gi den et eget antall. Handlelisten regner om mengdene.'),
       ],
-      ['Handleliste', 'Ingrediensene fra ukas retter slås sammen. Legg til egne varer nederst.'],
-      ['Alltid hjemme', 'Varer du alltid har, som salt og olje, holdes utenfor handlelisten.'],
-      ['Faste kjøp', 'Varer du kjøper hver uke legges til når du starter en ny ukesmeny.'],
+      [N('Handleliste'), N('Ingrediensene fra ukas retter slås sammen. Legg til egne varer nederst.')],
+      [N('Alltid hjemme'), N('Varer du alltid har, som salt og olje, holdes utenfor handlelisten.')],
+      [N('Faste kjøp'), N('Varer du kjøper hver uke legges til når du starter en ny ukesmeny.')],
     ],
   },
   {
-    heading: 'Finn frem',
+    heading: N('Finn frem'),
     tips: [
-      ['Samlinger', 'Sett en etikett på en oppskrift, så havner den i en samling.'],
-      ['Søk og filter', 'Søk i alle oppskrifter, og filtrer på etikett eller hvem som la den inn.'],
+      [N('Samlinger'), N('Sett en etikett på en oppskrift, så havner den i en samling.')],
+      [N('Søk og filter'), N('Søk i alle oppskrifter, og filtrer på etikett eller hvem som la den inn.')],
       [
-        'Teknikker',
-        'Det du slår opp en sjelden gang, som sous-vide, legger du inn som teknikk i stedet for oppskrift. De ligger bak lenken «Teknikker» på forsiden og dukker opp i søket.',
+        N('Teknikker'),
+        N('Det du slår opp en sjelden gang, som sous-vide, legger du inn som teknikk i stedet for oppskrift. De ligger bak lenken «Teknikker» på forsiden og dukker opp i søket.'),
       ],
     ],
   },
   {
-    heading: 'Del',
+    heading: N('Del'),
     tips: [
-      ['Gruppe', 'Inviter med en lenke, og del kokebok, ukesmeny og handleliste.'],
-      ['Del med andre', 'Del én oppskrift, en samling eller hele kokeboka med en annen gruppe.'],
+      [N('Gruppe'), N('Inviter med en lenke, og del kokebok, ukesmeny og handleliste.')],
+      [N('Del med andre'), N('Del én oppskrift, en samling eller hele kokeboka med en annen gruppe.')],
     ],
   },
   {
-    heading: 'Appen',
+    heading: N('Appen'),
     tips: [
-      ['Installer', 'Legg Kokeboka på hjemskjermen. På iPhone må den ligge der for at klokkene skal varsle.'],
+      [N('Installer'), N('Legg Kokeboka på hjemskjermen. På iPhone må den ligge der for at klokkene skal varsle.')],
     ],
   },
 ]
@@ -79,16 +80,16 @@ export function TipsPage() {
       <nav className="nav-bar">
         <button type="button" className="nav-link" onClick={() => navigate('/meg')}>
           <ChevronLeft size={14} strokeWidth={2.75} aria-hidden="true" />
-          Meg
+          {t('Meg')}
         </button>
       </nav>
 
-      <h1 className="oppskrift-title">Tips og triks</h1>
-      <p className="oppskrift-description">Små ting som gjør Kokeboka enklere å bruke.</p>
+      <h1 className="oppskrift-title">{t('Tips og triks')}</h1>
+      <p className="oppskrift-description">{t('Små ting som gjør Kokeboka enklere å bruke.')}</p>
 
       {TIP_GROUPS.map((group) => (
         <section key={group.heading}>
-          <h2 className="profil-kicker tips-kicker">{group.heading}</h2>
+          <h2 className="profil-kicker tips-kicker">{t(group.heading)}</h2>
           <div className="profil-group">
             {group.tips.map(([title, text]) => {
               const open = openTip === title
@@ -100,12 +101,12 @@ export function TipsPage() {
                     aria-expanded={open}
                     onClick={() => setOpenTip(open ? null : title)}
                   >
-                    <span>{title}</span>
+                    <span>{t(title)}</span>
                     <span className={`profil-row-chevron tips-chevron${open ? ' tips-chevron-open' : ''}`} aria-hidden="true">
                       <ChevronRight size={14} strokeWidth={2.75} />
                     </span>
                   </button>
-                  {open && <p className="tips-text">{text}</p>}
+                  {open && <p className="tips-text">{t(text)}</p>}
                 </div>
               )
             })}
@@ -114,7 +115,7 @@ export function TipsPage() {
       ))}
 
       <button type="button" className="tips-welcome-link" onClick={() => setShowWelcome(true)}>
-        Vis velkomsten på nytt
+        {t('Vis velkomsten på nytt')}
       </button>
 
       {showWelcome && (

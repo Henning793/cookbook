@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { useNavigate } from 'react-router-dom'
 import { ChevronLeft } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -99,13 +100,13 @@ export function FamiliePage() {
   function shareLabel(share: FamilyShare): string {
     if (share.share_type === 'recipe') {
       const title = allRecipes.find((r) => r.id === share.recipe_id)?.title
-      return title ? `Oppskriften «${title}»` : 'Oppskrift'
+      return title ? t('Oppskriften «{title}»', { title }) : t('Oppskrift')
     }
     if (share.share_type === 'collection') {
       const name = share.collection_id ? collectionNames[share.collection_id] : ''
-      return name ? `Samlingen «${name}»` : 'Samling'
+      return name ? t('Samlingen «{name}»', { name }) : t('Samling')
     }
-    return 'Hele kokeboka'
+    return t('Hele kokeboka')
   }
 
   async function runCreateFamily() {
@@ -148,7 +149,7 @@ export function FamiliePage() {
   if (familyLoading) {
     return (
       <div className="page familie-page">
-        <p className="status-message">Laster gruppe...</p>
+        <p className="status-message">{t('Laster gruppe...')}</p>
       </div>
     )
   }
@@ -159,23 +160,20 @@ export function FamiliePage() {
         <nav className="nav-bar">
           <button type="button" className="nav-link" onClick={() => navigate('/meg')}>
             <ChevronLeft size={14} strokeWidth={2.75} aria-hidden="true" />
-            Meg
+            {t('Meg')}
           </button>
         </nav>
 
-        <h1 className="oppskrift-title">Gruppe</h1>
+        <h1 className="oppskrift-title">{t('Gruppe')}</h1>
         <p className="oppskrift-description">
-          Du er ikke medlem av noen gruppe ennå. Dette er helt valgfritt — du kan legge til og
-          bruke egne oppskrifter uten å opprette eller bli med i en gruppe. Gruppe trengs først
-          når du vil dele oppskrifter med andre.
+          {t('Du er ikke medlem av noen gruppe ennå. Dette er helt valgfritt — du kan legge til og bruke egne oppskrifter uten å opprette eller bli med i en gruppe. Gruppe trengs først når du vil dele oppskrifter med andre.')}
         </p>
         <p className="oppskrift-description">
-          Vil du bli med i en gruppe som finnes fra før? Be et medlem sende deg en invitasjonslenke,
-          og åpne den.
+          {t('Vil du bli med i en gruppe som finnes fra før? Be et medlem sende deg en invitasjonslenke, og åpne den.')}
         </p>
 
         <form className="add-recipe-form" onSubmit={handleCreateFamily}>
-          <label htmlFor="familie-navn">Gruppens navn</label>
+          <label htmlFor="familie-navn">{t('Gruppens navn')}</label>
           <input
             id="familie-navn"
             type="text"
@@ -184,7 +182,7 @@ export function FamiliePage() {
             onChange={(e) => setNewFamilyName(e.target.value)}
           />
           <button type="submit" className="cta-button" disabled={onboardingBusy}>
-            {onboardingBusy ? 'Oppretter...' : 'Opprett gruppe'}
+            {onboardingBusy ? t('Oppretter...') : t('Opprett gruppe')}
           </button>
         </form>
 
@@ -193,11 +191,9 @@ export function FamiliePage() {
         {confirmDiscard && (
           <div className="del-dialog-backdrop" onClick={() => !onboardingBusy && setConfirmDiscard(false)}>
             <div className="del-dialog-sheet" onClick={(e) => e.stopPropagation()}>
-              <h2 className="del-dialog-title">Forkast personlig ukesmeny?</h2>
+              <h2 className="del-dialog-title">{t('Forkast personlig ukesmeny?')}</h2>
               <p className="del-dialog-body">
-                Du har en aktiv personlig ukesmeny, handleliste og/eller faste varer. Å bli med i en gruppe sletter
-                disse (inkludert egne varer) — de erstattes av gruppens felles ukesmeny og handleliste.
-                Dette kan ikke angres.
+                {t('Du har en aktiv personlig ukesmeny, handleliste og/eller faste varer. Å bli med i en gruppe sletter disse (inkludert egne varer) — de erstattes av gruppens felles ukesmeny og handleliste. Dette kan ikke angres.')}
               </p>
               <div className="del-dialog-actions">
                 <button
@@ -206,7 +202,7 @@ export function FamiliePage() {
                   onClick={() => setConfirmDiscard(false)}
                   disabled={onboardingBusy}
                 >
-                  Avbryt
+                  {t('Avbryt')}
                 </button>
                 <button
                   type="button"
@@ -214,7 +210,7 @@ export function FamiliePage() {
                   disabled={onboardingBusy}
                   onClick={runCreateFamily}
                 >
-                  {onboardingBusy ? 'Fortsetter...' : 'Fortsett og forkast'}
+                  {onboardingBusy ? t('Fortsetter...') : t('Fortsett og forkast')}
                 </button>
               </div>
             </div>
@@ -225,7 +221,7 @@ export function FamiliePage() {
   }
 
   function nameFor(userId: string) {
-    return profiles.find((p) => p.id === userId)?.display_name ?? 'Ukjent'
+    return profiles.find((p) => p.id === userId)?.display_name ?? t('Ukjent')
   }
 
   async function handleRemove(userId: string) {
@@ -306,7 +302,7 @@ export function FamiliePage() {
       <nav className="nav-bar">
         <button type="button" className="nav-link" onClick={() => navigate('/meg')}>
           <ChevronLeft size={14} strokeWidth={2.75} aria-hidden="true" />
-          Meg
+          {t('Meg')}
         </button>
       </nav>
 
@@ -315,9 +311,9 @@ export function FamiliePage() {
       {error && <p className="status-message">{error}</p>}
 
       <div className="familie-section">
-        <h2 className="section-kicker">Inviter</h2>
+        <h2 className="section-kicker">{t('Inviter')}</h2>
         <p className="oppskrift-description">
-          Send en invitasjonslenke til den du vil ha med i gruppen, for eksempel på SMS.
+          {t('Send en invitasjonslenke til den du vil ha med i gruppen, for eksempel på SMS.')}
         </p>
         <button type="button" className="cta-button" onClick={() => setShowInviteDialog(true)}>
           Inviter til {family.name}
@@ -325,13 +321,13 @@ export function FamiliePage() {
       </div>
 
       <div className="familie-section">
-        <h2 className="section-kicker">Medlemmer</h2>
+        <h2 className="section-kicker">{t('Medlemmer')}</h2>
         <div>
           {members.map((member) => (
             <div className="familie-member-row" key={member.user_id}>
               <span>
                 {nameFor(member.user_id)}{' '}
-                {member.role === 'admin' && <span className="familie-member-role">(admin)</span>}
+                {member.role === 'admin' && <span className="familie-member-role">{t('(admin)')}</span>}
               </span>
               {myRole === 'admin' && member.user_id !== session?.user.id && (
                 <button
@@ -340,7 +336,7 @@ export function FamiliePage() {
                   onClick={() => handleRemove(member.user_id)}
                   disabled={busy}
                 >
-                  Fjern
+                  {t('Fjern')}
                 </button>
               )}
             </div>
@@ -352,9 +348,9 @@ export function FamiliePage() {
           eventuelle eldre forespørsler som ble sendt med familiekode. */}
       {incomingShares.some((s) => s.status === 'pending') && (
       <div className="familie-section">
-        <h2 className="section-kicker">Innkommende delinger</h2>
+        <h2 className="section-kicker">{t('Innkommende delinger')}</h2>
         {myRole !== 'admin' ? (
-          <p className="status-message">Kun admin kan godta eller avslå delinger.</p>
+          <p className="status-message">{t('Kun admin kan godta eller avslå delinger.')}</p>
         ) : (
           <div>
             {incomingShares
@@ -362,7 +358,7 @@ export function FamiliePage() {
               .map((share) => (
                 <div className="familie-share-card" key={share.id}>
                   <span>
-                    {shareLabel(share)} fra {familyNames[share.from_family_id] ?? '…'}
+                    {t('{what} fra {family}', { what: shareLabel(share), family: familyNames[share.from_family_id] ?? '…' })}
                   </span>
                   <div className="familie-share-actions">
                     <button
@@ -371,7 +367,7 @@ export function FamiliePage() {
                       onClick={() => handleRespond(share.id, true)}
                       disabled={busy}
                     >
-                      Godta
+                      {t('Godta')}
                     </button>
                     <button
                       type="button"
@@ -379,7 +375,7 @@ export function FamiliePage() {
                       onClick={() => handleRespond(share.id, false)}
                       disabled={busy}
                     >
-                      Avslå
+                      {t('Avslå')}
                     </button>
                   </div>
                 </div>
@@ -390,9 +386,9 @@ export function FamiliePage() {
       )}
 
       <div className="familie-section">
-        <h2 className="section-kicker">Delt med oss</h2>
+        <h2 className="section-kicker">{t('Delt med oss')}</h2>
         {incomingShares.filter((s) => s.status === 'accepted').length === 0 ? (
-          <p className="status-message">Ingen har delt noe med dere ennå.</p>
+          <p className="status-message">{t('Ingen har delt noe med dere ennå.')}</p>
         ) : (
           <div>
             {incomingShares
@@ -400,7 +396,7 @@ export function FamiliePage() {
               .map((share) => (
                 <div className="familie-share-card" key={share.id}>
                   <span>
-                    {shareLabel(share)} fra {familyNames[share.from_family_id] ?? '…'}
+                    {t('{what} fra {family}', { what: shareLabel(share), family: familyNames[share.from_family_id] ?? '…' })}
                   </span>
                   <div className="familie-share-actions">
                     <button
@@ -409,7 +405,7 @@ export function FamiliePage() {
                       onClick={() => handleRemoveIncoming(share.id)}
                       disabled={busy}
                     >
-                      Fjern
+                      {t('Fjern')}
                     </button>
                   </div>
                 </div>
@@ -419,9 +415,9 @@ export function FamiliePage() {
       </div>
 
       <div className="familie-section">
-        <h2 className="section-kicker">Utgående delinger</h2>
+        <h2 className="section-kicker">{t('Utgående delinger')}</h2>
         {outgoingShares.filter((s) => s.status === 'accepted' || s.status === 'pending').length === 0 ? (
-          <p className="status-message">Ingen aktive delinger.</p>
+          <p className="status-message">{t('Ingen aktive delinger.')}</p>
         ) : (
           <div>
             {outgoingShares
@@ -429,8 +425,8 @@ export function FamiliePage() {
               .map((share) => (
                 <div className="familie-share-card" key={share.id}>
                   <span>
-                    {shareLabel(share)} til {familyNames[share.to_family_id] ?? '…'} —{' '}
-                    {share.status === 'accepted' ? 'godtatt' : 'venter'}
+                    {t('{what} til {family}', { what: shareLabel(share), family: familyNames[share.to_family_id] ?? '…' })} —{' '}
+                    {share.status === 'accepted' ? t('godtatt') : t('venter')}
                   </span>
                   <div className="familie-share-actions">
                     <button
@@ -439,7 +435,7 @@ export function FamiliePage() {
                       onClick={() => handleRevoke(share.id)}
                       disabled={busy}
                     >
-                      Trekk tilbake
+                      {t('Trekk tilbake')}
                     </button>
                   </div>
                 </div>
@@ -451,9 +447,9 @@ export function FamiliePage() {
       {showInviteDialog && (
         <DelLenkeDialog
           kind="invite"
-          title={`Inviter til ${family.name}`}
-          body="Alle som har lenken kan bli med i gruppen."
-          shareText={`Bli med i ${family.name} i Kokeboka:`}
+          title={t('Inviter til {name}', { name: family.name })}
+          body={t('Alle som har lenken kan bli med i gruppen.')}
+          shareText={t('Bli med i {name} i Kokeboka:', { name: family.name })}
           createToken={createFamilyInvite}
           onClose={() => setShowInviteDialog(false)}
         />
@@ -462,9 +458,9 @@ export function FamiliePage() {
       {showWholeFamilyDialog && (
         <DelLenkeDialog
           kind="share"
-          title="Del hele kokeboka"
-          body="Den som åpner lenken og godtar, får se alle oppskriftene og samlingene til gruppen."
-          shareText={`${family.name} vil dele kokeboka si med deg:`}
+          title={t('Del hele kokeboka')}
+          body={t('Den som åpner lenken og godtar, får se alle oppskriftene og samlingene til gruppen.')}
+          shareText={t('{name} vil dele kokeboka si med deg:', { name: family.name })}
           createToken={() => createShareLink('whole_family', null, null)}
           onClose={() => setShowWholeFamilyDialog(false)}
         />
@@ -472,10 +468,10 @@ export function FamiliePage() {
 
       <div className="familie-footer">
         <button type="button" className="cta-button" onClick={() => setShowWholeFamilyDialog(true)}>
-          Del hele kokeboka
+          {t('Del hele kokeboka')}
         </button>
         <button type="button" className="familie-leave-button" onClick={handleLeave} disabled={busy}>
-          Forlat gruppen
+          {t('Forlat gruppen')}
         </button>
       </div>
     </div>

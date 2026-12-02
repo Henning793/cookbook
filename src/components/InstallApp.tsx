@@ -1,3 +1,5 @@
+import { RichText } from './RichText'
+import { t } from '../lib/i18n'
 import { useState, useSyncExternalStore } from 'react'
 import { Share, SquarePlus, X } from 'lucide-react'
 import {
@@ -43,14 +45,14 @@ export function InstallBanner() {
     <>
       <div className="install-banner">
         <img className="install-banner-icon" src="/icons/icon-192.png" alt="" width={40} height={40} />
-        <p className="install-banner-title">Få Kokeboka som app</p>
+        <p className="install-banner-title">{t('Få Kokeboka som app')}</p>
         <button type="button" className="install-banner-cta" onClick={install}>
-          {method === 'prompt' ? 'Installer' : 'Vis hvordan'}
+          {method === 'prompt' ? t('Installer') : t('Vis hvordan')}
         </button>
         <button
           type="button"
           className="install-banner-close"
-          aria-label="Lukk"
+          aria-label={t('Lukk')}
           onClick={dismissInstallBanner}
         >
           <X size={16} strokeWidth={2.5} aria-hidden="true" />
@@ -72,7 +74,7 @@ function SafariGuide({ onClose }: { onClose: () => void }) {
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="del-dialog-title" id="install-guide-title">
-          Legg Kokeboka på hjemskjermen
+          {t('Legg Kokeboka på hjemskjermen')}
         </h2>
         <ol className="install-guide-steps">
           <li>
@@ -80,8 +82,7 @@ function SafariGuide({ onClose }: { onClose: () => void }) {
               <Share size={18} strokeWidth={2.25} />
             </span>
             <span>
-              Trykk på <strong>Del</strong>-ikonet i Safari. Ser du det ikke, trykk på{' '}
-              <strong>···</strong> først.
+              <RichText text={t('Trykk på **Del**-ikonet i Safari. Ser du det ikke, trykk på **···** først.')} />
             </span>
           </li>
           <li>
@@ -89,7 +90,7 @@ function SafariGuide({ onClose }: { onClose: () => void }) {
               <SquarePlus size={18} strokeWidth={2.25} />
             </span>
             <span>
-              Rull ned i menyen og velg <strong>Legg til på Hjem-skjerm</strong>.
+              <RichText text={t('Rull ned i menyen og velg **Legg til på Hjem-skjerm**.')} />
             </span>
           </li>
           <li>
@@ -97,13 +98,13 @@ function SafariGuide({ onClose }: { onClose: () => void }) {
               3
             </span>
             <span>
-              Trykk <strong>Legg til</strong> øverst til høyre.
+              <RichText text={t('Trykk **Legg til** øverst til høyre.')} />
             </span>
           </li>
         </ol>
         <div className="del-dialog-actions">
           <button type="button" className="del-dialog-submit" onClick={onClose}>
-            Skjønner
+            {t('Skjønner')}
           </button>
         </div>
       </div>
@@ -133,19 +134,18 @@ function OpenInSafariGuide({ onClose }: { onClose: () => void }) {
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="del-dialog-title" id="install-guide-title">
-          Åpne Kokeboka i Safari
+          {t('Åpne Kokeboka i Safari')}
         </h2>
         <p className="del-dialog-body">
-          På iPhone og iPad kan appen bare legges på hjemskjermen fra Safari. Kopier lenken, åpne
-          Safari og lim den inn i adressefeltet.
+          {t('På iPhone og iPad kan appen bare legges på hjemskjermen fra Safari. Kopier lenken, åpne Safari og lim den inn i adressefeltet.')}
         </p>
         <p className="install-guide-url">{window.location.host}</p>
         <div className="del-dialog-actions">
           <button type="button" className="del-dialog-cancel" onClick={onClose}>
-            Lukk
+            {t('Lukk')}
           </button>
           <button type="button" className="del-dialog-submit" onClick={copyLink}>
-            {copied ? 'Kopiert' : 'Kopier lenke'}
+            {copied ? t('Kopiert') : t('Kopier lenke')}
           </button>
         </div>
       </div>

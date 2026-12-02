@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { useEffect, useState } from 'react'
 import { ChevronLeft, Timer, X } from 'lucide-react'
 import { useApp } from '../context/AppContext'
@@ -52,8 +53,8 @@ export function TechniquePanel({
   const totalSteps = steps.length
   const isLastStep = step === totalSteps - 1
   const meta = [
-    `${totalSteps} steg`,
-    technique.total_minutes ? `ca. ${technique.total_minutes} min` : null,
+    t('{n} steg', { n: totalSteps }),
+    technique.total_minutes ? t('ca. {n} min', { n: technique.total_minutes }) : null,
   ].filter(Boolean)
 
   const description = technique.description
@@ -126,11 +127,11 @@ export function TechniquePanel({
       >
         <div className="technique-panel-header">
           <div>
-            <p className="technique-panel-kicker">Teknikk</p>
+            <p className="technique-panel-kicker">{t('Teknikk')}</p>
             <h2 className="technique-panel-title">{technique.title}</h2>
             {mode === 'overview' && <p className="technique-panel-meta">{meta.join(' · ')}</p>}
           </div>
-          <button type="button" className="technique-panel-close" onClick={onClose} aria-label="Lukk">
+          <button type="button" className="technique-panel-close" onClick={onClose} aria-label={t('Lukk')}>
             <X size={18} strokeWidth={2.5} aria-hidden="true" />
           </button>
         </div>
@@ -141,7 +142,7 @@ export function TechniquePanel({
               {description && <p className="technique-panel-description">{description}</p>}
               {hasIngredients && (
                 <>
-                  <p className="technique-panel-section">Du trenger</p>
+                  <p className="technique-panel-section">{t('Du trenger')}</p>
                   {technique.ingredients.loose.length > 0 && (
                     <ul className="technique-panel-ingredients">{technique.ingredients.loose.map(renderIngredient)}</ul>
                   )}
@@ -153,7 +154,7 @@ export function TechniquePanel({
                   ))}
                 </>
               )}
-              <p className="technique-panel-section">Slik gjør du</p>
+              <p className="technique-panel-section">{t('Slik gjør du')}</p>
               <ol className="technique-panel-steps">
                 {steps.map((text, index) => (
                   <li
@@ -172,11 +173,11 @@ export function TechniquePanel({
             </div>
             <div className="technique-panel-footer">
               <button type="button" className="technique-panel-secondary" onClick={onClose}>
-                Lukk
+                {t('Lukk')}
               </button>
               {totalSteps > 0 && (
                 <button type="button" className="technique-panel-primary" onClick={startCooking}>
-                  {savedStep === null ? 'Kokemodus' : `Fortsett steg ${savedStep + 1}`}
+                  {savedStep === null ? t('Kokemodus') : t('Fortsett steg {n}', { n: savedStep + 1 })}
                 </button>
               )}
             </div>
@@ -193,7 +194,7 @@ export function TechniquePanel({
             </div>
             <div className="technique-panel-body">
               <p className="kokemodus-step-kicker">
-                Steg {step + 1} av {totalSteps}
+                {t('Steg {step} av {total}', { step: step + 1, total: totalSteps })}
               </p>
               <p className="technique-panel-step-text">{displayStep(currentStep)}</p>
 
@@ -215,7 +216,7 @@ export function TechniquePanel({
 
               {neededGroups.length > 0 && (
                 <div className="kokemodus-need-panel technique-panel-need">
-                  <p className="kokemodus-need-label">Du trenger nå</p>
+                  <p className="kokemodus-need-label">{t('Du trenger nå')}</p>
                   {neededGroups.map((group, groupIndex) => (
                     <div className="kokemodus-need-group" key={groupIndex}>
                       {group.componentName && <p className="kokemodus-need-component">{group.componentName}</p>}
@@ -237,12 +238,12 @@ export function TechniquePanel({
                 type="button"
                 className="kokemodus-back-button"
                 onClick={handleBack}
-                aria-label={step === 0 ? 'Tilbake til oversikten' : 'Forrige steg'}
+                aria-label={step === 0 ? t('Tilbake til oversikten') : t('Forrige steg')}
               >
                 <ChevronLeft size={22} strokeWidth={2.75} aria-hidden="true" />
               </button>
               <button type="button" className="kokemodus-next-button technique-panel-next" onClick={handleNext}>
-                {isLastStep ? `Ferdig – tilbake til ${recipe.title}` : 'Neste steg'}
+                {isLastStep ? t('Ferdig – tilbake til {title}', { title: recipe.title }) : t('Neste steg')}
               </button>
             </div>
           </>

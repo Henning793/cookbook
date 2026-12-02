@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   adjustTimer,
@@ -51,7 +52,7 @@ async function notifyLocally(timer: CookingTimer) {
   if (document.visibilityState === 'visible' || pushState() !== 'granted') return
   try {
     const registration = await navigator.serviceWorker.ready
-    await registration.showNotification('Tiden er ute', {
+    await registration.showNotification(t('Tiden er ute'), {
       body: `${timerLabel(timer)}${timer.recipeTitle ? ` (${timer.recipeTitle})` : ''}`,
       tag: timer.id,
       icon: '/icons/icon-192.png',

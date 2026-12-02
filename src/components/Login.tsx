@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { PasswordField } from './PasswordField'
 import { TurnstileWidget } from './TurnstileWidget'
+import { t } from '../lib/i18n'
 
 type Mode = 'login' | 'signup' | 'forgot'
 
@@ -58,7 +59,7 @@ export function Login() {
     // serveren, uansett om e-post/passord er riktig.
     if (!captchaToken) {
       setStatus('error')
-      setErrorMessage('Bekreft at du ikke er en robot.')
+      setErrorMessage(t('Bekreft at du ikke er en robot.'))
       return
     }
 
@@ -73,7 +74,7 @@ export function Login() {
     if (error) {
       newCaptcha()
       setStatus('error')
-      setErrorMessage(captchaFailed(error) ? 'Robotsjekken gikk ut. Prøv igjen.' : 'Feil e-post eller passord')
+      setErrorMessage(captchaFailed(error) ? t('Robotsjekken gikk ut. Prøv igjen.') : t('Feil e-post eller passord'))
       return
     }
 
@@ -86,7 +87,7 @@ export function Login() {
 
     if (!captchaToken) {
       setStatus('error')
-      setErrorMessage('Bekreft at du ikke er en robot.')
+      setErrorMessage(t('Bekreft at du ikke er en robot.'))
       return
     }
 
@@ -100,7 +101,7 @@ export function Login() {
 
     if (error) {
       setStatus('error')
-      setErrorMessage('Kunne ikke sende e-posten. Prøv igjen om litt.')
+      setErrorMessage(t('Kunne ikke sende e-posten. Prøv igjen om litt.'))
       return
     }
 
@@ -115,13 +116,13 @@ export function Login() {
 
     if (password !== passwordConfirm) {
       setStatus('error')
-      setErrorMessage('Passordene er ikke like. Skriv det samme passordet i begge feltene.')
+      setErrorMessage(t('Passordene er ikke like. Skriv det samme passordet i begge feltene.'))
       return
     }
 
     if (!captchaToken) {
       setStatus('error')
-      setErrorMessage('Bekreft at du ikke er en robot.')
+      setErrorMessage(t('Bekreft at du ikke er en robot.'))
       return
     }
 
@@ -147,7 +148,7 @@ export function Login() {
       if (profileError) {
         setStatus('error')
         setErrorMessage(
-          'Kontoen ble opprettet, men visningsnavnet kunne ikke lagres: ' + profileError.message
+          t('Kontoen ble opprettet, men visningsnavnet kunne ikke lagres: {error}', { error: profileError.message })
         )
         return
       }
@@ -158,7 +159,7 @@ export function Login() {
       // strid med det appen forventer (se README) - brukeren må bekrefte
       // e-posten før de kan logge inn.
       setStatus('idle')
-      setErrorMessage('Konto opprettet. Sjekk e-posten din for å bekrefte kontoen før du logger inn.')
+      setErrorMessage(t('Konto opprettet. Sjekk e-posten din for å bekrefte kontoen før du logger inn.'))
       return
     }
 
@@ -170,11 +171,10 @@ export function Login() {
       return (
         <div key="forgot-sent" className="login-form">
           <p className="login-message">
-            Hvis det finnes en konto for <strong>{email}</strong>, har vi sendt en e-post med en
-            lenke for å lage nytt passord. Sjekk søppelpost-mappen hvis du ikke finner den.
+            {t('Hvis det finnes en konto for {email}, har vi sendt en e-post med en lenke for å lage nytt passord. Sjekk søppelpost-mappen hvis du ikke finner den.', { email })}
           </p>
           <button type="button" className="nav-link" onClick={() => switchMode('login')}>
-            Tilbake til innlogging
+            {t('Tilbake til innlogging')}
           </button>
         </div>
       )
@@ -182,26 +182,26 @@ export function Login() {
 
     return (
       <form key="forgot" className="login-form" onSubmit={handleForgot}>
-        <label htmlFor="forgot-email">Glemt passord</label>
+        <label htmlFor="forgot-email">{t('Glemt passord')}</label>
         <p className="login-hint">
-          Skriv inn e-posten du logger inn med, så sender vi deg en lenke for å lage nytt passord.
+          {t('Skriv inn e-posten du logger inn med, så sender vi deg en lenke for å lage nytt passord.')}
         </p>
         <input
           id="forgot-email"
           type="email"
           required
           autoComplete="email"
-          placeholder="din@epost.no"
+          placeholder={t('din@epost.no')}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
         <TurnstileWidget round={captchaRound} onVerify={setCaptchaToken} onExpire={() => setCaptchaToken(null)} />
         <button type="submit" disabled={status === 'sending'}>
-          {status === 'sending' ? 'Sender...' : 'Send lenke'}
+          {status === 'sending' ? t('Sender...') : t('Send lenke')}
         </button>
         {status === 'error' && <p className="error">{errorMessage}</p>}
         <button type="button" className="nav-link" onClick={() => switchMode('login')}>
-          Tilbake til innlogging
+          {t('Tilbake til innlogging')}
         </button>
       </form>
     )
@@ -210,7 +210,7 @@ export function Login() {
   if (mode === 'signup') {
     return (
       <form key="signup" className="login-form" onSubmit={handleSignup}>
-        <label htmlFor="signup-name">Navn</label>
+        <label htmlFor="signup-name">{t('Navn')}</label>
         <input
           id="signup-name"
           type="text"
@@ -220,17 +220,17 @@ export function Login() {
           value={displayName}
           onChange={(e) => setDisplayName(e.target.value)}
         />
-        <label htmlFor="signup-email">E-post</label>
+        <label htmlFor="signup-email">{t('E-post')}</label>
         <input
           id="signup-email"
           type="email"
           required
           autoComplete="email"
-          placeholder="din@epost.no"
+          placeholder={t('din@epost.no')}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        <label htmlFor="signup-password">Passord</label>
+        <label htmlFor="signup-password">{t('Passord')}</label>
         <PasswordField
           id="signup-password"
           required
@@ -239,7 +239,7 @@ export function Login() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <label htmlFor="signup-password-confirm">Gjenta passord</label>
+        <label htmlFor="signup-password-confirm">{t('Gjenta passord')}</label>
         <PasswordField
           id="signup-password-confirm"
           required
@@ -250,11 +250,11 @@ export function Login() {
         />
         <TurnstileWidget round={captchaRound} onVerify={setCaptchaToken} onExpire={() => setCaptchaToken(null)} />
         <button type="submit" disabled={status === 'sending'}>
-          {status === 'sending' ? 'Oppretter konto...' : 'Opprett konto'}
+          {status === 'sending' ? t('Oppretter konto...') : t('Opprett konto')}
         </button>
         {status === 'error' && <p className="error">{errorMessage}</p>}
         <button type="button" className="nav-link" onClick={() => switchMode('login')}>
-          Har du allerede en konto? Logg inn
+          {t('Har du allerede en konto? Logg inn')}
         </button>
       </form>
     )
@@ -262,17 +262,17 @@ export function Login() {
 
   return (
     <form key="login" className="login-form" onSubmit={handleLogin}>
-      <label htmlFor="email">Logg inn for å legge til oppskrifter</label>
+      <label htmlFor="email">{t('Logg inn for å legge til oppskrifter')}</label>
       <input
         id="email"
         type="email"
         required
         autoComplete="username"
-        placeholder="din@epost.no"
+        placeholder={t('din@epost.no')}
         value={email}
         onChange={(e) => setEmail(e.target.value)}
       />
-      <label htmlFor="password">Passord</label>
+      <label htmlFor="password">{t('Passord')}</label>
       <PasswordField
         id="password"
         required
@@ -281,15 +281,15 @@ export function Login() {
         onChange={(e) => setPassword(e.target.value)}
       />
       <button type="button" className="forgot-link" onClick={() => switchMode('forgot')}>
-        Glemt passord?
+        {t('Glemt passord?')}
       </button>
       <TurnstileWidget round={captchaRound} onVerify={setCaptchaToken} onExpire={() => setCaptchaToken(null)} />
       <button type="submit" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Logger inn...' : 'Logg inn'}
+        {status === 'sending' ? t('Logger inn...') : t('Logg inn')}
       </button>
       {status === 'error' && <p className="error">{errorMessage}</p>}
       <button type="button" className="nav-link" onClick={() => switchMode('signup')}>
-        Ny bruker? Opprett konto
+        {t('Ny bruker? Opprett konto')}
       </button>
     </form>
   )

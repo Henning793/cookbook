@@ -1,7 +1,9 @@
 // Ren logikk for å bytte to dager i ukesmenyen. Alt som hører til dagen
 // (retter, fritekst og porsjoner) følger med, og ukedagene står i ro.
+import { t } from './i18n.ts'
 import type { MenuDay } from '../types'
 import { extraDishes } from './menuDishes.ts'
+import { weekdayName } from './dayCooking.ts'
 
 export type MenuDayContent = Pick<MenuDay, 'entry_type' | 'recipe_id' | 'freetext' | 'servings' | 'extra_dishes' | 'main_servings'>
 
@@ -43,13 +45,11 @@ export function swapDaysLocal(days: MenuDay[], a: number, b: number): MenuDay[] 
   return [...rest, nextA, nextB].sort((x, y) => x.weekday - y.weekday)
 }
 
-const DAY_NAMES = ['mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag', 'søndag']
-
 // Meldingen etter et bytte. `from` er dagen som ble dratt, og `days` er
 // lista slik den så ut før byttet.
 export function swapMessage(days: MenuDay[], from: number, to: number): string {
   const target = days.find((d) => d.weekday === to)
-  if (isEmptyDay(target)) return `Flyttet til ${DAY_NAMES[to]}`
+  if (isEmptyDay(target)) return t('Flyttet til {day}', { day: weekdayName(to, true) })
   const [first, second] = from < to ? [from, to] : [to, from]
-  return `Byttet ${DAY_NAMES[first]} og ${DAY_NAMES[second]}`
+  return t('Byttet {a} og {b}', { a: weekdayName(first, true), b: weekdayName(second, true) })
 }

@@ -1,3 +1,4 @@
+import { t, tn } from '../lib/i18n'
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ChevronLeft, Pencil, Share2 } from 'lucide-react'
@@ -13,10 +14,7 @@ import { FROM_RECIPE_STATE } from '../lib/kokemodusExit'
 import { isFromMenu, parseServingsParam } from '../lib/menuServings'
 import { descriptionParts } from '../lib/descriptionLinks'
 import type { RecipeKind } from '../types'
-
-function formatNumber(value: number) {
-  return value.toLocaleString('nb-NO')
-}
+import { tagLabel } from '../lib/tags'
 
 export function OppskriftPage() {
   const { id } = useParams<{ id: string }>()
@@ -38,7 +36,7 @@ export function OppskriftPage() {
   // Åpnet fra en lenke i beskrivelsen til en annen oppskrift.
   const linkedFromState = (location.state as { linkedFrom?: unknown } | null)?.linkedFrom
   const linkedFrom = typeof linkedFromState === 'string' ? linkedFromState : undefined
-  const backLabel = linkedFrom ?? (fromMenu ? 'Ukesmeny' : fromTag ?? (isTechnique ? 'Teknikker' : 'Kokeboka'))
+  const backLabel = linkedFrom ?? (fromMenu ? t('Ukesmeny') : fromTag ? tagLabel(fromTag) : isTechnique ? t('Teknikker') : 'Kokeboka')
 
   function goBack() {
     // Fra ukesmenyen eller en annen oppskrift ligger forrige side rett under i
@@ -85,7 +83,7 @@ export function OppskriftPage() {
     return (
       <div className="page oppskrift-page">
         <p className="status-message">
-          {loading ? 'Laster oppskrift...' : 'Fant ikke oppskriften.'}
+          {loading ? t('Laster oppskrift...') : t('Fant ikke oppskriften.')}
         </p>
       </div>
     )
@@ -135,19 +133,19 @@ export function OppskriftPage() {
         </nav>
         {confirmingDelete ? (
           <div className="delete-confirm">
-            <p>Er du sikker på at du vil slette denne {isTechnique ? 'teknikken' : 'oppskriften'}?</p>
+            <p>{isTechnique ? t('Er du sikker på at du vil slette denne teknikken?') : t('Er du sikker på at du vil slette denne oppskriften?')}</p>
             <div className="form-actions">
               <button type="button" onClick={() => setConfirmingDelete(false)}>
-                Avbryt
+                {t('Avbryt')}
               </button>
               <button type="button" className="delete-confirm-button" onClick={handleDelete}>
-                {isTechnique ? 'Ja, slett teknikken' : 'Ja, slett oppskriften'}
+                {isTechnique ? t('Ja, slett teknikken') : t('Ja, slett oppskriften')}
               </button>
             </div>
           </div>
         ) : (
           <RecipeForm
-            heading={formKind === 'technique' ? 'Rediger teknikk' : 'Rediger oppskrift'}
+            heading={formKind === 'technique' ? t('Rediger teknikk') : t('Rediger oppskrift')}
             kind={formKind}
             onKindChange={setEditKind}
             initial={{
@@ -160,8 +158,8 @@ export function OppskriftPage() {
               servings: recipe.servings ?? null,
             }}
             availableTags={availableTags}
-            submitLabel="Lagre endringer"
-            savingLabel="Lagrer..."
+            submitLabel={t('Lagre endringer')}
+            savingLabel={t('Lagrer...')}
             onSubmit={handleUpdate}
             onCancel={() => {
               setEditing(false)
@@ -193,13 +191,13 @@ export function OppskriftPage() {
             {canEdit && recipe.family_id && family && (
               <button type="button" className="pill-button" onClick={() => setShowFamilyShareDialog(true)}>
                 <Share2 size={14} strokeWidth={2.5} aria-hidden="true" />
-                Del
+                {t('Del')}
               </button>
             )}
             {canEdit && (
               <button type="button" className="pill-button" onClick={() => setEditing(true)}>
                 <Pencil size={14} strokeWidth={2.5} aria-hidden="true" />
-                Endre
+                {t('Endre')}
               </button>
             )}
           </div>
@@ -209,9 +207,9 @@ export function OppskriftPage() {
       {showFamilyShareDialog && (
         <DelLenkeDialog
           kind="share"
-          title={isTechnique ? 'Del teknikken' : 'Del oppskriften'}
-          body={`Den som åpner lenken og godtar, får se ${isTechnique ? 'teknikken' : 'oppskriften'} i sin kokebok.`}
-          shareText={`Jeg vil dele ${isTechnique ? 'teknikken' : 'oppskriften'} «${recipe.title}» med deg:`}
+          title={isTechnique ? t('Del teknikken') : t('Del oppskriften')}
+          body={isTechnique ? t('Den som åpner lenken og godtar, får se teknikken i sin kokebok.') : t('Den som åpner lenken og godtar, får se oppskriften i sin kokebok.')}
+          shareText={isTechnique ? t('Jeg vil dele teknikken «{title}» med deg:', { title: recipe.title }) : t('Jeg vil dele oppskriften «{title}» med deg:', { title: recipe.title })}
           createToken={() => createShareLink('recipe', recipe.id, null)}
           onClose={() => setShowFamilyShareDialog(false)}
         />
@@ -220,14 +218,14 @@ export function OppskriftPage() {
       <div className={`oppskrift-sheet${recipe.image_url ? '' : ' oppskrift-sheet-plain'}`}>
         {(isTechnique || recipe.tags.length > 0 || (sharedIn && originFamilyName)) && (
           <div className="oppskrift-tags">
-            {isTechnique && <span className="oppskrift-tag">Teknikk</span>}
+            {isTechnique && <span className="oppskrift-tag">{t('Teknikk')}</span>}
             {recipe.tags.map((tag) => (
               <span key={tag} className="oppskrift-tag">
-                {tag}
+                {tagLabel(tag)}
               </span>
             ))}
             {sharedIn && originFamilyName && (
-              <span className="oppskrift-tag oppskrift-tag-origin">Fra {originFamilyName}</span>
+              <span className="oppskrift-tag oppskrift-tag-origin">{t('Fra {name}', { name: originFamilyName })}</span>
             )}
           </div>
         )}
@@ -257,18 +255,18 @@ export function OppskriftPage() {
           <div className="oppskrift-facts">
             {totalMinutes != null && (
               <div className="oppskrift-fact">
-                <span className="oppskrift-fact-label">Tid</span>
-                <span className="oppskrift-fact-value">{totalMinutes} min</span>
+                <span className="oppskrift-fact-label">{t('Tid')}</span>
+                <span className="oppskrift-fact-value">{t('{n} min', { n: totalMinutes })}</span>
               </div>
             )}
             <div className="oppskrift-fact">
               <label className="oppskrift-fact-label" htmlFor="servings-adjust">
-                Porsjoner
+                {t('Porsjoner')}
               </label>
               <span className="servings-stepper">
                 <button
                   type="button"
-                  aria-label="Færre porsjoner"
+                  aria-label={t('Færre porsjoner')}
                   disabled={!(currentServings > 1)}
                   onClick={() => stepServings(-1)}
                 >
@@ -282,14 +280,14 @@ export function OppskriftPage() {
                   value={targetServingsInput}
                   onChange={(e) => setTargetServingsInput(e.target.value)}
                 />
-                <button type="button" aria-label="Flere porsjoner" onClick={() => stepServings(1)}>
+                <button type="button" aria-label={t('Flere porsjoner')} onClick={() => stepServings(1)}>
                   +
                 </button>
               </span>
               {/* Forsvinner når antallet endres her, ellers stemmer den ikke lenger. */}
               {menuServings != null && currentServings === menuServings && (
                 <span className="oppskrift-fact-note">
-                  Fra ukesmenyen: {formatNumber(menuServings)} {menuServings === 1 ? 'porsjon' : 'porsjoner'}
+                  {t('Fra ukesmenyen:')} {tn(menuServings, '{n} porsjon', '{n} porsjoner')}
                 </span>
               )}
             </div>
@@ -309,7 +307,7 @@ export function OppskriftPage() {
             )
           }
         >
-          Start kokemodus
+          {t('Start kokemodus')}
         </button>
 
         <RecipeContent recipe={recipe} scaleFactor={scaleFactor} />

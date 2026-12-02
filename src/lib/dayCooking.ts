@@ -2,11 +2,19 @@
 // rett husker sitt eget steg, så man kan hoppe mellom rettene i kokemodus uten
 // å miste plassen. Fremgangen ligger i kokeøkten (lib/cookingSession) på
 // telefonen, ikke i databasen. Ren modul, så den kan testes med node --test.
+import { getLang, t } from './i18n.ts'
 import type { CookingSession } from './cookingSession.ts'
 import { isRunning, remainingMs, type CookingTimer } from './cookingTimers.ts'
 import { formatClock } from './stepTimer.ts'
 
 export const WEEKDAY_NAMES = ['Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag', 'Søndag']
+
+// Ukedagens navn på valgt språk. inSentence gir liten forbokstav på norsk
+// («Rediger mandag»), mens engelsk beholder stor («Edit Monday»).
+export function weekdayName(weekday: number, inSentence = false): string {
+  const name = t(WEEKDAY_NAMES[weekday])
+  return inSentence && getLang() === 'nb' ? name.toLowerCase() : name
+}
 
 export function dayPath(weekday: number): string {
   return `/ukesmeny/dag/${weekday}`

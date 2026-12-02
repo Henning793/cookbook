@@ -1,9 +1,13 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { supabase } from '../lib/supabaseClient'
 import { Login } from '../components/Login'
 import { useInstallApp } from '../components/InstallApp'
+import { LanguageSheet } from '../components/LanguageSheet'
+import { LANGS, t } from '../lib/i18n'
+import { useLang } from '../lib/useLang'
 
 export function ProfilPage() {
   const navigate = useNavigate()
@@ -13,6 +17,8 @@ export function ProfilPage() {
   // kan installere den (se lib/installApp.ts), også etter at banneret på
   // forsiden er lukket.
   const { method: installMethod, install, guide: installGuide } = useInstallApp()
+  const lang = useLang()
+  const [languageOpen, setLanguageOpen] = useState(false)
 
   async function handleLogout() {
     await supabase.auth.signOut()
@@ -34,13 +40,13 @@ export function ProfilPage() {
   }
 
   const profile = profiles.find((p) => p.id === session.user.id)
-  const name = profile?.display_name ?? session.user.email ?? 'Du'
+  const name = profile?.display_name ?? session.user.email ?? t('Du')
   const initial = name.charAt(0).toUpperCase()
 
   // Raden viser navnet på gruppen man er med i, eller «Opprett gruppe» uten
   // gruppe (gruppesiden viser da skjemaet for å opprette en). Mens gruppen
   // lastes står det «Gruppe», så raden ikke blinker «Opprett gruppe».
-  const groupRowLabel = family ? family.name : familyLoading ? 'Gruppe' : 'Opprett gruppe'
+  const groupRowLabel = family ? family.name : familyLoading ? t('Gruppe') : t('Opprett gruppe')
 
   const usedTags = new Set(recipes.flatMap((recipe) => recipe.tags))
   const collectionCount = availableTags.filter((tag) => usedTags.has(tag)).length
@@ -67,29 +73,29 @@ export function ProfilPage() {
       <div className="profil-stats">
         <div className="profil-stat">
           <p className="profil-stat-value">{recipes.length}</p>
-          <p className="profil-stat-label">Oppskrifter</p>
+          <p className="profil-stat-label">{t('Oppskrifter')}</p>
         </div>
         <div className="profil-stat">
           <p className="profil-stat-value">{collectionCount}</p>
-          <p className="profil-stat-label">Samlinger</p>
+          <p className="profil-stat-label">{t('Samlinger')}</p>
         </div>
         <div className="profil-stat">
           <p className="profil-stat-value">{members.length}</p>
-          <p className="profil-stat-label">Medlemmer</p>
+          <p className="profil-stat-label">{t('Medlemmer')}</p>
         </div>
       </div>
 
-      <p className="profil-kicker">Appen</p>
+      <p className="profil-kicker">{t('Appen')}</p>
       <div className="profil-group">
         <button type="button" className="profil-row profil-row-button" onClick={() => navigate('/tips')}>
-          <span>Tips og triks</span>
+          <span>{t('Tips og triks')}</span>
           <span className="profil-row-chevron" aria-hidden="true">
             <ChevronRight size={14} strokeWidth={2.75} />
           </span>
         </button>
         {/* Samlingene som kan deles med andre grupper. Lenken lå før på forsiden. */}
         <button type="button" className="profil-row profil-row-button" onClick={() => navigate('/samlinger')}>
-          <span>Samlinger</span>
+          <span>{t('Samlinger')}</span>
           <span className="profil-row-chevron" aria-hidden="true">
             <ChevronRight size={14} strokeWidth={2.75} />
           </span>
@@ -100,9 +106,17 @@ export function ProfilPage() {
             <ChevronRight size={14} strokeWidth={2.75} />
           </span>
         </button>
+        {/* Språk for knapper og menyer. Viser valgt språk på det språket. */}
+        <button type="button" className="profil-row profil-row-button" onClick={() => setLanguageOpen(true)}>
+          <span>{t('Språk')}</span>
+          <span className="profil-row-value">{LANGS.find((option) => option.lang === lang)?.name}</span>
+          <span className="profil-row-chevron" aria-hidden="true">
+            <ChevronRight size={14} strokeWidth={2.75} />
+          </span>
+        </button>
         {installMethod !== 'none' && (
           <button type="button" className="profil-row profil-row-button" onClick={install}>
-            <span>Installer appen</span>
+            <span>{t('Installer appen')}</span>
             <span className="profil-row-chevron" aria-hidden="true">
               <ChevronRight size={14} strokeWidth={2.75} />
             </span>
@@ -111,10 +125,11 @@ export function ProfilPage() {
       </div>
 
       <button type="button" className="profil-logout" onClick={handleLogout}>
-        Logg ut
+        {t('Logg ut')}
       </button>
 
       {installGuide}
+      {languageOpen && <LanguageSheet signedIn onClose={() => setLanguageOpen(false)} />}
     </div>
   )
 }

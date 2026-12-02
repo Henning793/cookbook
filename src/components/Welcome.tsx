@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type TouchEvent } from 'react'
 import {
   ArrowDown,
@@ -30,9 +31,9 @@ const d = (seconds: number, extra?: Record<string, string>) =>
 function KokTop({ bell }: { bell?: ReactNode }) {
   return (
     <div className={k('kd-top')}>
-      <span>Avslutt</span>
+      <span>{t('Avslutt')}</span>
       <span className={k('kd-top-right')}>
-        <span className={k('kd-on')}>Skjermen står på</span>
+        <span className={k('kd-on')}>{t('Skjermen står på')}</span>
         {bell}
       </span>
     </div>
@@ -46,7 +47,7 @@ function KokFoot({ pressAt }: { pressAt?: number }) {
         <ChevronLeft />
       </span>
       <span className={k(pressAt != null ? 'kd-next press' : 'kd-next')} style={pressAt != null ? d(pressAt) : undefined}>
-        Neste steg
+        {t('Neste steg')}
       </span>
     </div>
   )
@@ -55,7 +56,7 @@ function KokFoot({ pressAt }: { pressAt?: number }) {
 function NeedPanel({ items }: { items: [string, string][] }) {
   return (
     <div className={k('kd-need')}>
-      <b>Du trenger nå</b>
+      <b>{t('Du trenger nå')}</b>
       {items.map(([name, amount]) => (
         <div key={name}>
           <span>{name}</span>
@@ -71,20 +72,20 @@ function ImportScene() {
     <div className={k('scene run s1')}>
       <div className={k('mini rcard in')} style={d(3.1)}>
         <div className={k('rc-img')} />
-        <h4>Lasagne</h4>
-        <span className={k('tag')}>Middag</span>
+        <h4>{t('Lasagne')}</h4>
+        <span className={k('tag')}>{t('Middag')}</span>
         <ul>
           <li>
-            <span>Kjøttdeig</span>
+            <span>{t('Kjøttdeig')}</span>
             <span>400 g</span>
           </li>
           <li>
-            <span>Løk</span>
-            <span>1 stk</span>
+            <span>{t('Løk')}</span>
+            <span>{t('1 stk')}</span>
           </li>
           <li>
-            <span>Lasagneplater</span>
-            <span>9 stk</span>
+            <span>{t('Lasagneplater')}</span>
+            <span>{t('9 stk')}</span>
           </li>
         </ul>
       </div>
@@ -122,22 +123,22 @@ function CookingScene() {
         </div>
         <div className={k('kd-body')}>
           <div className={k('kd-layer in')} style={d(3.5)}>
-            <span className={k('kd-k')}>Steg 2 av 4</span>
-            <div className={k('kd-t')}>Rør inn tomatene og la det småkoke</div>
+            <span className={k('kd-k')}>{t('Steg 2 av 4')}</span>
+            <div className={k('kd-t')}>{t('Rør inn tomatene og la det småkoke')}</div>
             <NeedPanel
               items={[
-                ['Hermetiske tomater', '2 bokser'],
-                ['Hvitløk', '2 fedd'],
+                [t('Hermetiske tomater'), t('2 bokser')],
+                [t('Hvitløk'), t('2 fedd')],
               ]}
             />
           </div>
           <div className={k('kd-layer out')} style={d(3.2)}>
-            <span className={k('kd-k')}>Steg 1 av 4</span>
-            <div className={k('kd-t')}>Brun kjøttdeigen sammen med løken</div>
+            <span className={k('kd-k')}>{t('Steg 1 av 4')}</span>
+            <div className={k('kd-t')}>{t('Brun kjøttdeigen sammen med løken')}</div>
             <NeedPanel
               items={[
-                ['Kjøttdeig', '400 g'],
-                ['Løk', '1 stk'],
+                [t('Kjøttdeig'), t('400 g')],
+                [t('Løk'), t('1 stk')],
               ]}
             />
           </div>
@@ -170,13 +171,13 @@ function TimerScene() {
         </div>
         <div className={k('kd-body')}>
           <div className={k('kd-layer')}>
-            <span className={k('kd-k')}>Steg 3 av 4</span>
+            <span className={k('kd-k')}>{t('Steg 3 av 4')}</span>
             <div className={k('kd-t')}>
-              Stek i ovnen i <u>12 minutter</u>
+              {t('Stek i ovnen i')} <u>{t('12 minutter')}</u>
             </div>
             <span className={k('kd-start tapout')} style={d(1.9)}>
               <Timer />
-              Start 12 min
+              {t('Start 12 min')}
             </span>
             <div className={k('kd-timer in')} style={d(2.5)}>
               <span className={k('kd-clock')}>
@@ -187,11 +188,11 @@ function TimerScene() {
                   ))}
                 </span>
               </span>
-              <span className={k('kd-pause')}>Pause</span>
+              <span className={k('kd-pause')}>{t('Pause')}</span>
             </div>
             <span className={k('kd-pill in')} style={d(4.4)}>
               <Timer />
-              Ris · 04:10
+              {t('Ris')} · 04:10
             </span>
           </div>
         </div>
@@ -220,27 +221,27 @@ function MenuScene() {
   return (
     <div className={k('scene run s4')}>
       <div className={k('mini menu')}>
-        <h4>Ukesmeny</h4>
+        <h4>{t('Ukesmeny')}</h4>
         <div className={k('day in')} style={d(0.4)}>
-          <small>Man</small>Lasagne
+          <small>{t('Man')}</small>{t('Lasagne')}
         </div>
         <div className={k('day in')} style={d(4.4)}>
-          <small>Tir</small>Fiskesuppe
+          <small>{t('Tir')}</small>{t('Fiskesuppe')}
         </div>
       </div>
       <span className={k('down')}>
         <ArrowDown />
       </span>
-      {fly('Kjøttdeig', 38, 1.3)}
-      {fly('Løk', 138, 1.5)}
-      {fly('Torsk', 20, 5.3)}
-      {fly('Løk', 98, 5.5)}
-      {fly('Fløte', 164, 5.7)}
+      {fly(t('Kjøttdeig'), 38, 1.3)}
+      {fly(t('Løk'), 138, 1.5)}
+      {fly(t('Torsk'), 20, 5.3)}
+      {fly(t('Løk'), 98, 5.5)}
+      {fly(t('Fløte'), 164, 5.7)}
       <div className={k('mini list')}>
-        <h4>Handleliste</h4>
-        <ShoppingRow name="Kjøttdeig" amount="400 g" at={2.3} />
+        <h4>{t('Handleliste')}</h4>
+        <ShoppingRow name={t('Kjøttdeig')} amount="400 g" at={2.3} />
         <ShoppingRow
-          name="Løk"
+          name={t('Løk')}
           at={2.5}
           amount={
             <>
@@ -253,8 +254,8 @@ function MenuScene() {
             </>
           }
         />
-        <ShoppingRow name="Torsk" amount="400 g" at={6.3} />
-        <ShoppingRow name="Fløte" amount="3 dl" at={6.7} />
+        <ShoppingRow name={t('Torsk')} amount="400 g" at={6.3} />
+        <ShoppingRow name={t('Fløte')} amount="3 dl" at={6.7} />
       </div>
     </div>
   )
@@ -281,22 +282,22 @@ function GuestScene() {
       {/* 1: Flere retter legges på samme dag i ukesmenyen. */}
       <div className={k('phase out')} style={d(3.3)}>
         <div className={k('mini menu in')} style={d(0.2)}>
-          <h4>Ukesmeny</h4>
+          <h4>{t('Ukesmeny')}</h4>
           <div className={k('day')}>
-            <small>Fre</small>
-            <span className={k('dishes')}>{menuDish('Taco')}</span>
+            <small>{t('Fre')}</small>
+            <span className={k('dishes')}>{menuDish(t('Taco'))}</span>
           </div>
           <div className={k('day guests')}>
-            <small>Lør</small>
+            <small>{t('Lør')}</small>
             <span className={k('dishes')}>
-              {menuDish('Lammestek')}
-              {menuDish('Grateng', 1.3)}
-              {menuDish('Pavlova', 2.3)}
+              {menuDish(t('Lammestek'))}
+              {menuDish(t('Grateng'), 1.3)}
+              {menuDish(t('Pavlova'), 2.3)}
             </span>
           </div>
           <span className={k('add press2')} style={d(0.9)}>
             <Plus />
-            Legg til rett
+            {t('Legg til rett')}
           </span>
         </div>
       </div>
@@ -304,28 +305,28 @@ function GuestScene() {
       {/* 2: Dagen åpnes med en fane per rett. */}
       <div className={k('phase out')} style={d(6.1)}>
         <div className={k('mini daypage in')} style={d(3.5)}>
-          <span className={k('gk')}>Lørdag</span>
-          <h4>Middag for 6</h4>
+          <span className={k('gk')}>{t('Lørdag')}</span>
+          <h4>{t('Middag for 6')}</h4>
           <div className={k('tabs')}>
-            <span className={k('tab-on')}>Lammestek</span>
-            <span>Grateng</span>
-            <span>Pavlova</span>
+            <span className={k('tab-on')}>{t('Lammestek')}</span>
+            <span>{t('Grateng')}</span>
+            <span>{t('Pavlova')}</span>
           </div>
           <div className={k('dp-head')}>
-            <b>Lammestek</b>
-            <small>6 porsjoner</small>
+            <b>{t('Lammestek')}</b>
+            <small>{t('6 porsjoner')}</small>
           </div>
           <span className={k('dp-cta press')} style={d(5.4)}>
-            Start kokemodus
+            {t('Start kokemodus')}
           </span>
           <ul>
             <li>
-              <span>Lammelår</span>
-              <span>2,5 kg</span>
+              <span>{t('Lammelår')}</span>
+              <span>{t('2,5 kg')}</span>
             </li>
             <li>
-              <span>Rosmarin</span>
-              <span>3 kvister</span>
+              <span>{t('Rosmarin')}</span>
+              <span>{t('3 kvister')}</span>
             </li>
           </ul>
         </div>
@@ -336,42 +337,42 @@ function GuestScene() {
         <KokTop />
         <div className={k('kd-dishes')}>
           <div className={k('kd-row out')} style={d(8.4)}>
-            <DishButton title="Lammestek" status="Steg 2 av 5" active />
-            <DishButton title="Grateng" status="Ikke startet" pressAt={8.0} />
-            <DishButton title="Pavlova" status="Ferdig" />
+            <DishButton title={t('Lammestek')} status={t('Steg 2 av 5')} active />
+            <DishButton title={t('Grateng')} status={t('Ikke startet')} pressAt={8.0} />
+            <DishButton title={t('Pavlova')} status={t('Ferdig')} />
           </div>
           <div className={k('kd-row fade')} style={d(8.4)}>
             <DishButton
-              title="Lammestek"
+              title={t('Lammestek')}
               status={
                 <>
                   <Timer /> 49:12
                 </>
               }
             />
-            <DishButton title="Grateng" status="Steg 1 av 4" active />
-            <DishButton title="Pavlova" status="Ferdig" />
+            <DishButton title={t('Grateng')} status={t('Steg 1 av 4')} active />
+            <DishButton title={t('Pavlova')} status={t('Ferdig')} />
           </div>
         </div>
         <div className={k('kd-body')}>
           <div className={k('kd-layer in')} style={d(8.6)}>
-            <span className={k('kd-k')}>Steg 1 av 4</span>
-            <div className={k('kd-t')}>Skjær potetene i tynne skiver</div>
+            <span className={k('kd-k')}>{t('Steg 1 av 4')}</span>
+            <div className={k('kd-t')}>{t('Skjær potetene i tynne skiver')}</div>
             <NeedPanel
               items={[
-                ['Poteter', '1,5 kg'],
-                ['Fløte', '4 dl'],
+                [t('Poteter'), t('1,5 kg')],
+                [t('Fløte'), t('4 dl')],
               ]}
             />
           </div>
           <div className={k('kd-layer out')} style={d(8.3)}>
-            <span className={k('kd-k')}>Steg 2 av 5</span>
+            <span className={k('kd-k')}>{t('Steg 2 av 5')}</span>
             <div className={k('kd-t')}>
-              Stek lammet i <u>50 minutter</u>
+              {t('Stek lammet i')} <u>{t('50 minutter')}</u>
             </div>
             <span className={k('kd-pill')}>
               <Timer />
-              Lammestek · 49:58
+              {t('Lammestek')} · 49:58
             </span>
           </div>
         </div>
@@ -424,23 +425,23 @@ function ServingsScene() {
       {/* 1: Antall for hele dagen, og for én rett. */}
       <div className={k('phase out')} style={d(6.2)}>
         <div className={k('mini picker in')} style={d(0.2)}>
-          <span className={k('gk')}>Lørdag</span>
-          <div className={k('pk-dish')}>Lammestek</div>
+          <span className={k('gk')}>{t('Lørdag')}</span>
+          <div className={k('pk-dish')}>{t('Lammestek')}</div>
           <div className={k('pk-dish press')} style={d(2.7)}>
-            Pavlova
+            {t('Pavlova')}
             <span className={k('own pop')} style={d(5.0)}>
               · 8
             </span>
           </div>
           <div className={k('pk-edit in')} style={d(3.0)}>
-            <span>Lag til</span>
+            <span>{t('Lag til')}</span>
             <Stepper values={[6, 7, 8]} at={3.6} />
-            <span className={k('pk-reset')}>Som resten</span>
+            <span className={k('pk-reset')}>{t('Som resten')}</span>
           </div>
           <div className={k('pk-shared')}>
             <span>
-              <b>Hvor mange spiser</b>
-              <small>Gjelder alle rettene</small>
+              <b>{t('Hvor mange spiser')}</b>
+              <small>{t('Gjelder alle rettene')}</small>
             </span>
             <Stepper values={[4, 5, 6]} at={0.9} />
           </div>
@@ -449,14 +450,14 @@ function ServingsScene() {
 
       {/* 2: Handlelisten regner om mengdene. */}
       <div className={k('mini list in')} style={d(6.4)}>
-        <h4>Handleliste</h4>
+        <h4>{t('Handleliste')}</h4>
         <div className={k('for')}>
-          <span>Lammestek for 6</span>
-          <span>Pavlova for 8</span>
+          <span>{t('Lammestek for 6')}</span>
+          <span>{t('Pavlova for 8')}</span>
         </div>
-        <ShoppingRow name="Lammelår" at={6.7} amount={amount('1,6 kg', '2,4 kg', 7.7)} />
-        <ShoppingRow name="Eggehviter" at={6.9} amount={amount('4 stk', '8 stk', 8.1)} />
-        <ShoppingRow name="Sukker" at={7.1} amount={amount('2 dl', '4 dl', 8.5)} />
+        <ShoppingRow name={t('Lammelår')} at={6.7} amount={amount(t('1,6 kg'), t('2,4 kg'), 7.7)} />
+        <ShoppingRow name={t('Eggehviter')} at={6.9} amount={amount(t('4 stk'), t('8 stk'), 8.1)} />
+        <ShoppingRow name={t('Sukker')} at={7.1} amount={amount(t('2 dl'), t('4 dl'), 8.5)} />
       </div>
     </div>
   )
@@ -464,9 +465,9 @@ function ServingsScene() {
 
 function GroupScene({ groupName }: { groupName: string }) {
   const shared: [typeof Check, string, number][] = [
-    [CalendarDays, 'Ukesmeny', 4.0],
-    [ShoppingBasket, 'Handleliste', 4.4],
-    [BookOpen, 'Alles oppskrifter', 4.8],
+    [CalendarDays, t('Ukesmeny'), 4.0],
+    [ShoppingBasket, t('Handleliste'), 4.4],
+    [BookOpen, t('Alles oppskrifter'), 4.8],
   ]
   return (
     <div className={k('scene run s5')}>
@@ -484,10 +485,10 @@ function GroupScene({ groupName }: { groupName: string }) {
       </div>
       <span className={k('chip inv in')} style={d(1.1)}>
         <Link />
-        Invitasjonslenke sendt
+        {t('Invitasjonslenke sendt')}
       </span>
       <div className={k('mini sh in')} style={d(3.6)}>
-        <span className={k('gk')}>Felles for gruppen</span>
+        <span className={k('gk')}>{t('Felles for gruppen')}</span>
         {shared.map(([Icon, label, at]) => (
           <div className={k('sr in')} style={d(at)} key={label}>
             <span>
@@ -506,16 +507,16 @@ function GroupScene({ groupName }: { groupName: string }) {
 
 function ShareScene() {
   const received: [string, number][] = [
-    ['Lasagne', 2.0],
-    ['Fiskesuppe', 5.2],
-    ['Taco', 5.4],
-    ['Eplekake', 5.6],
+    [t('Lasagne'), 2.0],
+    [t('Fiskesuppe'), 5.2],
+    [t('Taco'), 5.4],
+    [t('Eplekake'), 5.6],
   ]
   return (
     <div className={k('scene run s6')}>
       <div className={k('mini g gl')}>
-        <span className={k('gk')}>Gruppe</span>
-        <h4>Hansen</h4>
+        <span className={k('gk')}>{t('Gruppe')}</span>
+        <h4>{t('Hansen')}</h4>
         <div className={k('mavs')}>
           <span className={k('av')}>H</span>
           <span className={k('av m')}>M</span>
@@ -531,24 +532,24 @@ function ShareScene() {
       </span>
       <span className={k('chip flyx')} style={d(1, { '--t': '76px' })}>
         <Share2 />
-        Lasagne
+        {t('Lasagne')}
       </span>
       <span className={k('chip flyx')} style={d(4.2, { '--t': '120px' })}>
         <BookOpen />
-        Hele kokeboka
+        {t('Hele kokeboka')}
       </span>
       <div className={k('mini g gr')}>
-        <span className={k('gk')}>Gruppe</span>
-        <h4>Berg</h4>
+        <span className={k('gk')}>{t('Gruppe')}</span>
+        <h4>{t('Berg')}</h4>
         <div className={k('mavs')}>
           <span className={k('av a')}>A</span>
           <span className={k('av k')}>K</span>
         </div>
-        <div className={k('rr')}>Pizza</div>
+        <div className={k('rr')}>{t('Pizza')}</div>
         {received.map(([name, at]) => (
           <div className={k('rr in')} style={d(at)} key={name}>
             {name}
-            <small>Fra Hansen</small>
+            <small>{t('Fra Hansen')}</small>
           </div>
         ))}
       </div>
@@ -578,54 +579,54 @@ interface WelcomeProps {
 export function Welcome({ groupName, onDone, news }: WelcomeProps) {
   const allPages: Page[] = [
     {
-      title: 'Få oppskriftene inn på sekunder',
-      text: 'Ta bilde, lim inn en lenke, eller skriv selv.',
+      title: t('Få oppskriftene inn på sekunder'),
+      text: t('Ta bilde, lim inn en lenke, eller skriv selv.'),
       loopMs: 8500,
       scene: <ImportScene />,
     },
     {
-      title: 'Ett steg om gangen',
-      text: 'Du ser bare det du trenger akkurat nå.',
+      title: t('Ett steg om gangen'),
+      text: t('Du ser bare det du trenger akkurat nå.'),
       loopMs: 7500,
       scene: <CookingScene />,
     },
     {
-      title: 'Klokka er klar når du er',
-      text: 'Står det en tid i steget, dukker klokka opp. Trykk for å starte, og ha flere gående samtidig.',
+      title: t('Klokka er klar når du er'),
+      text: t('Står det en tid i steget, dukker klokka opp. Trykk for å starte, og ha flere gående samtidig.'),
       loopMs: 9000,
       scene: <TimerScene />,
     },
     {
-      title: 'Fra ukesmeny til handleliste',
-      text: 'Legg en rett på en dag, så havner ingrediensene på handlelisten.',
+      title: t('Fra ukesmeny til handleliste'),
+      text: t('Legg en rett på en dag, så havner ingrediensene på handlelisten.'),
       loopMs: 9500,
       scene: <MenuScene />,
     },
     {
-      title: 'Middagsbesøk?',
-      text: 'Legg flere retter på samme dag. I kokemodus bytter du mellom dem, og hver rett husker steget sitt.',
+      title: t('Middagsbesøk?'),
+      text: t('Legg flere retter på samme dag. I kokemodus bytter du mellom dem, og hver rett husker steget sitt.'),
       loopMs: 12000,
       scene: <GuestScene />,
       news: 'flere-retter',
     },
     {
-      title: 'Riktig mengde til alle',
-      text: 'Velg hvor mange som spiser, for alle rettene eller én og én. Handlelisten regner om mengdene.',
+      title: t('Riktig mengde til alle'),
+      text: t('Velg hvor mange som spiser, for alle rettene eller én og én. Handlelisten regner om mengdene.'),
       loopMs: 11000,
       scene: <ServingsScene />,
       news: 'porsjoner',
     },
     {
-      title: groupName ? `Du er med i ${groupName}` : 'Lag mat sammen',
+      title: groupName ? t('Du er med i {name}', { name: groupName }) : t('Lag mat sammen'),
       text: groupName
-        ? 'Dere har felles ukesmeny, handleliste og oppskrifter. Inviter flere med en lenke.'
-        : 'Opprett en gruppe og inviter de du bor med. Da får dere felles ukesmeny, handleliste og oppskrifter.',
+        ? t('Dere har felles ukesmeny, handleliste og oppskrifter. Inviter flere med en lenke.')
+        : t('Opprett en gruppe og inviter de du bor med. Da får dere felles ukesmeny, handleliste og oppskrifter.'),
       loopMs: 8000,
-      scene: <GroupScene groupName={groupName ?? 'Familien Hansen'} />,
+      scene: <GroupScene groupName={groupName ?? t('Familien Hansen')} />,
     },
     {
-      title: 'Del med andre grupper',
-      text: 'Send én oppskrift, en samling eller hele kokeboka til en annen gruppe.',
+      title: t('Del med andre grupper'),
+      text: t('Send én oppskrift, en samling eller hele kokeboka til en annen gruppe.'),
       loopMs: 8500,
       scene: <ShareScene />,
     },
@@ -659,7 +660,7 @@ export function Welcome({ groupName, onDone, news }: WelcomeProps) {
   }
 
   return (
-    <div className={k('welcome')} role="dialog" aria-modal="true" aria-label={news ? 'Nytt i Kokeboka' : 'Velkommen til Kokeboka'}>
+    <div className={k('welcome')} role="dialog" aria-modal="true" aria-label={news ? t('Nytt i Kokeboka') : t('Velkommen til Kokeboka')}>
       <div
         className={k('inner')}
         onTouchStart={(e) => {
@@ -668,10 +669,10 @@ export function Welcome({ groupName, onDone, news }: WelcomeProps) {
         onTouchEnd={handleTouchEnd}
       >
         <div className={k('w-top')}>
-          <span className={k('w-brand')}>{news ? 'Nytt i Kokeboka' : 'Kokeboka'}</span>
+          <span className={k('w-brand')}>{news ? t('Nytt i Kokeboka') : 'Kokeboka'}</span>
           {!isLast && (
             <button type="button" className={k('w-skip')} onClick={() => onDone(false)}>
-              Hopp over
+              {t('Hopp over')}
             </button>
           )}
         </div>
@@ -693,14 +694,14 @@ export function Welcome({ groupName, onDone, news }: WelcomeProps) {
                 type="button"
                 key={p.title}
                 className={i === index ? k('on') : undefined}
-                aria-label={`Side ${i + 1} av ${pages.length}`}
+                aria-label={t('Side {n} av {total}', { n: i + 1, total: pages.length })}
                 aria-current={i === index}
                 onClick={() => go(i)}
               />
             ))}
           </div>
           <button type="button" className="cta-button" onClick={() => (isLast ? onDone(!news) : go(index + 1))}>
-            {isLast ? (news ? 'Ferdig' : 'Legg inn første oppskrift') : 'Neste'}
+            {isLast ? (news ? t('Ferdig') : t('Legg inn første oppskrift')) : t('Neste')}
           </button>
           <button
             type="button"
@@ -708,7 +709,7 @@ export function Welcome({ groupName, onDone, news }: WelcomeProps) {
             style={isLast && !news ? undefined : { visibility: 'hidden' }}
             onClick={() => onDone(false)}
           >
-            Utforsk selv
+            {t('Utforsk selv')}
           </button>
         </div>
       </div>

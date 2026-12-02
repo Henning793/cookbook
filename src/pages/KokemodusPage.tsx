@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Check, ChevronLeft, Timer } from 'lucide-react'
@@ -10,7 +11,7 @@ import { cookingModeTimers } from '../lib/cookingTimers'
 import { StepText } from '../components/StepText'
 import { kokemodusExit } from '../lib/kokemodusExit'
 import {
-  WEEKDAY_NAMES,
+  weekdayName,
   dayKokemodusPath,
   dayStartStep,
   dishProgress,
@@ -122,7 +123,7 @@ function Kokemodus() {
     return (
       <div className="page kokemodus-page">
         <p className="status-message">
-          {loading ? 'Laster oppskrift...' : 'Fant ikke oppskriften.'}
+          {loading ? t('Laster oppskrift...') : t('Fant ikke oppskriften.')}
         </p>
       </div>
     )
@@ -220,15 +221,15 @@ function Kokemodus() {
           {weekday !== null ? (
             <>
               <ChevronLeft size={14} strokeWidth={2.75} aria-hidden="true" />
-              {WEEKDAY_NAMES[weekday]}
+              {weekdayName(weekday)}
             </>
           ) : (
-            'Avslutt'
+            t('Avslutt')
           )}
         </button>
         <div className="kokemodus-nav-right">
           {wakeLockSupported && wakeLockHeld && (
-            <span className="kokemodus-wakelock-label">Skjermen står på</span>
+            <span className="kokemodus-wakelock-label">{t('Skjermen står på')}</span>
           )}
           <KokemodusBell count={inBell.length} open={timerPanelOpen} onToggle={() => setTimerPanelOpen((o) => !o)} />
         </div>
@@ -252,19 +253,19 @@ function Kokemodus() {
                 <span className="kokemodus-dish-title">{dish.recipe.title}</span>
                 <span className={`kokemodus-dish-status${timerLabel && !isCurrent ? ' kokemodus-dish-timer' : ''}`}>
                   {isCurrent ? (
-                    `Steg ${stepIndex + 1} av ${totalSteps}`
+                    t('Steg {step} av {total}', { step: stepIndex + 1, total: totalSteps })
                   ) : timerLabel ? (
                     <>
                       <Timer size={11} strokeWidth={2.75} aria-hidden="true" /> {timerLabel}
                     </>
                   ) : progress?.kind === 'step' ? (
-                    `Steg ${progress.stepIndex + 1} av ${dish.recipe.steps.length}`
+                    t('Steg {step} av {total}', { step: progress.stepIndex + 1, total: dish.recipe.steps.length })
                   ) : progress?.kind === 'done' ? (
                     <>
-                      <Check size={11} strokeWidth={3} aria-hidden="true" /> Ferdig
+                      <Check size={11} strokeWidth={3} aria-hidden="true" /> {t('Ferdig')}
                     </>
                   ) : (
-                    'Ikke startet'
+                    t('Ikke startet')
                   )}
                 </span>
               </button>
@@ -306,7 +307,7 @@ function Kokemodus() {
 
       <div className="kokemodus-step-body">
         <p className="kokemodus-step-kicker">
-          Steg {stepIndex + 1} av {totalSteps}
+          {t('Steg {step} av {total}', { step: stepIndex + 1, total: totalSteps })}
         </p>
         <p className="kokemodus-step-text">
           <StepText
@@ -336,7 +337,7 @@ function Kokemodus() {
 
         {neededGroups.length > 0 && (
           <div className="kokemodus-need-panel">
-            <p className="kokemodus-need-label">Du trenger nå</p>
+            <p className="kokemodus-need-label">{t('Du trenger nå')}</p>
             {neededGroups.map((group, groupIndex) => (
               <div className="kokemodus-need-group" key={groupIndex}>
                 {group.componentName && (
@@ -377,12 +378,12 @@ function Kokemodus() {
           className="kokemodus-back-button"
           disabled={isFirstStep}
           onClick={handleBack}
-          aria-label="Forrige steg"
+          aria-label={t('Forrige steg')}
         >
           <ChevronLeft size={22} strokeWidth={2.75} aria-hidden="true" />
         </button>
         <button type="button" className="kokemodus-next-button" onClick={handleNext}>
-          {isLastStep ? 'Ferdig' : 'Neste steg'}
+          {isLastStep ? t('Ferdig') : t('Neste steg')}
         </button>
       </div>
     </div>

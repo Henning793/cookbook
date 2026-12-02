@@ -1,3 +1,4 @@
+import { dayOfMonth, locale, t } from '../lib/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useApp } from '../context/AppContext'
@@ -7,7 +8,7 @@ import { addWeeks, currentWeekStart, dayDate, isPastDay, isoWeekday, weekNumber,
 import { dayContent } from '../lib/menuSwap'
 import { menuDayItems } from '../lib/menuDishes'
 import { dayHasRecipe, startWeek, togetherWith, withRecipeAdded, withRecipeRemoved } from '../lib/menuAdd'
-import { WEEKDAY_NAMES } from '../lib/dayCooking'
+import { weekdayName } from '../lib/dayCooking'
 import { errorMessage } from '../lib/errorMessage'
 import type { MenuDay, Recipe } from '../types'
 
@@ -49,7 +50,7 @@ export function AddToMenuSheet({ recipe, onClose }: { recipe: Recipe | null; onC
         if (!cancelled) setDays(rows)
       })
       .catch((err) => {
-        if (!cancelled) showNotice(`Kunne ikke hente ukesmenyen: ${errorMessage(err)}`, null)
+        if (!cancelled) showNotice(t('Kunne ikke hente ukesmenyen: {error}', { error: errorMessage(err) }), null)
       })
     return () => {
       cancelled = true
@@ -79,7 +80,7 @@ export function AddToMenuSheet({ recipe, onClose }: { recipe: Recipe | null; onC
     const titles = day ? menuDayItems(day, recipes).map((item) => item.title) : []
     const next = has && day ? withRecipeRemoved(day, recipe.id, recipes) : withRecipeAdded(day, recipe, recipes)
     const pickedWeek = week
-    const label = `${WEEKDAY_NAMES[weekday].toLowerCase()} ${dayDate(pickedWeek, weekday).toLocaleDateString('nb-NO', {
+    const label = `${weekdayName(weekday, true)} ${dayDate(pickedWeek, weekday).toLocaleDateString(locale(), {
       day: 'numeric',
       month: 'long',
     })}`
@@ -97,14 +98,14 @@ export function AddToMenuSheet({ recipe, onClose }: { recipe: Recipe | null; onC
         .catch(() => {})
         .then(() => restoreMenuDay(familyId, pickedWeek, weekday, before))
         .then(() => listMenuDays(familyId, pickedWeek))
-        .then(() => showNotice('Angret', null))
-        .catch((err) => showNotice(`Kunne ikke angre: ${errorMessage(err)}`, null))
+        .then(() => showNotice(t('Angret'), null))
+        .catch((err) => showNotice(t('Kunne ikke angre: {error}', { error: errorMessage(err) }), null))
     }
 
     setChosen(weekday)
-    showNotice(has ? `Fjernet fra ${label}` : `Lagt til ${label}${togetherWith(titles)}`, undo)
+    showNotice(has ? t('Fjernet fra {day}', { day: label }) : t('Lagt til {day}', { day: label }) + togetherWith(titles), undo)
     closeTimer.current = window.setTimeout(onClose, 250)
-    save.catch((err) => showNotice(`Kunne ikke lagre: ${errorMessage(err)}`, null))
+    save.catch((err) => showNotice(t('Kunne ikke lagre: {error}', { error: errorMessage(err) }), null))
   }
 
   const today = isoWeekday(new Date())
@@ -116,7 +117,7 @@ export function AddToMenuSheet({ recipe, onClose }: { recipe: Recipe | null; onC
           <div
             className="del-dialog-sheet add-menu-sheet"
             role="dialog"
-            aria-label={`Legg ${recipe.title} i ukesmenyen`}
+            aria-label={t('Legg {title} i ukesmenyen', { title: recipe.title })}
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="del-dialog-title">{recipe.title}</h2>
@@ -125,7 +126,7 @@ export function AddToMenuSheet({ recipe, onClose }: { recipe: Recipe | null; onC
               <button
                 type="button"
                 className="ukesmeny-weekbar-arrow"
-                aria-label="Forrige uke"
+                aria-label={t('Forrige uke')}
                 disabled={week <= thisWeek}
                 onClick={() => setWeek(addWeeks(week, -1))}
               >
@@ -133,15 +134,15 @@ export function AddToMenuSheet({ recipe, onClose }: { recipe: Recipe | null; onC
               </button>
               <div className="ukesmeny-weekbar-label" aria-live="polite">
                 <span className="ukesmeny-weekbar-week">
-                  Uke {weekNumber(week)}
-                  {week === thisWeek && <span className="ukesmeny-weekbar-now">Nå</span>}
+                  {t('Uke {n}', { n: weekNumber(week) })}
+                  {week === thisWeek && <span className="ukesmeny-weekbar-now">{t('Nå')}</span>}
                 </span>
                 <span className="ukesmeny-weekbar-dates">{weekRangeLabel(week)}</span>
               </div>
               <button
                 type="button"
                 className="ukesmeny-weekbar-arrow"
-                aria-label="Neste uke"
+                aria-label={t('Neste uke')}
                 onClick={() => setWeek(addWeeks(week, 1))}
               >
                 <ChevronRight size={18} strokeWidth={2.5} aria-hidden="true" />
@@ -149,7 +150,7 @@ export function AddToMenuSheet({ recipe, onClose }: { recipe: Recipe | null; onC
             </div>
 
             {days === null ? (
-              <p className="status-message">Laster ukesmeny...</p>
+              <p className="status-message">{t('Laster ukesmeny...')}</p>
             ) : (
               <div className="add-menu-days">
                 {WEEKDAY_LABELS.map((abbr, weekday) => {
@@ -167,11 +168,11 @@ export function AddToMenuSheet({ recipe, onClose }: { recipe: Recipe | null; onC
                   return (
                     <button type="button" key={weekday} className={classes} onClick={() => pick(weekday)}>
                       <span className="ukesmeny-day-abbr">
-                        {abbr}
-                        <span className="ukesmeny-day-date">{dayDate(week, weekday).getDate()}.</span>
+                        {t(abbr)}
+                        <span className="ukesmeny-day-date">{dayOfMonth(dayDate(week, weekday).getDate())}</span>
                       </span>
-                      <span className="add-menu-day-title">{titles.length ? titles.join(' + ') : 'Ledig'}</span>
-                      <span className="add-menu-day-hint">{has ? '✓ Fjern' : titles.length ? '+ ekstra rett' : ''}</span>
+                      <span className="add-menu-day-title">{titles.length ? titles.join(' + ') : t('Ledig')}</span>
+                      <span className="add-menu-day-hint">{has ? t('✓ Fjern') : titles.length ? t('+ ekstra rett') : ''}</span>
                     </button>
                   )
                 })}
@@ -179,7 +180,7 @@ export function AddToMenuSheet({ recipe, onClose }: { recipe: Recipe | null; onC
             )}
 
             <button type="button" className="add-menu-cancel" onClick={onClose}>
-              Avbryt
+              {t('Avbryt')}
             </button>
           </div>
         </div>
@@ -190,7 +191,7 @@ export function AddToMenuSheet({ recipe, onClose }: { recipe: Recipe | null; onC
           <span>{notice.text}</span>
           {notice.undo && (
             <button type="button" className="ukesmeny-notice-undo" onClick={notice.undo}>
-              Angre
+              {t('Angre')}
             </button>
           )}
         </div>

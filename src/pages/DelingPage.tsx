@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
@@ -16,11 +17,11 @@ type State =
 function describe(preview: ShareLinkPreview): string {
   switch (preview.share_type) {
     case 'recipe':
-      return `oppskriften «${preview.title ?? 'uten navn'}»`
+      return t('oppskriften «{title}»', { title: preview.title ?? t('uten navn') })
     case 'collection':
-      return `samlingen «${preview.title ?? 'uten navn'}»`
+      return t('samlingen «{title}»', { title: preview.title ?? t('uten navn') })
     default:
-      return 'hele kokeboka si'
+      return t('hele kokeboka si')
   }
 }
 
@@ -97,9 +98,9 @@ export function DelingPage() {
   if (!session) {
     return (
       <div className="page familie-page">
-        <h1 className="oppskrift-title">Noen har delt noe med deg</h1>
+        <h1 className="oppskrift-title">{t('Noen har delt noe med deg')}</h1>
         <p className="oppskrift-description">
-          Logg inn eller opprett konto for å se hva som er delt og godta det.
+          {t('Logg inn eller opprett konto for å se hva som er delt og godta det.')}
         </p>
         <Login />
       </div>
@@ -109,7 +110,7 @@ export function DelingPage() {
   if (state.kind === 'loading') {
     return (
       <div className="page familie-page">
-        <p className="status-message">Laster deling...</p>
+        <p className="status-message">{t('Laster deling...')}</p>
       </div>
     )
   }
@@ -117,15 +118,15 @@ export function DelingPage() {
   if (state.kind !== 'ready') {
     return (
       <div className="page familie-page">
-        <h1 className="oppskrift-title">Lenken virker ikke</h1>
+        <h1 className="oppskrift-title">{t('Lenken virker ikke')}</h1>
         <p className="oppskrift-description">
           {state.kind === 'invalid'
-            ? 'Delingslenken er utløpt. Be den som delte med deg om en ny lenke.'
-            : 'Kunne ikke hente delingen. Sjekk at du har nett, og åpne lenken på nytt.'}
+            ? t('Delingslenken er utløpt. Be den som delte med deg om en ny lenke.')
+            : t('Kunne ikke hente delingen. Sjekk at du har nett, og åpne lenken på nytt.')}
         </p>
         <div className="familie-footer">
           <button type="button" className="cta-button" onClick={() => leave('/')}>
-            Til kokeboka
+            {t('Til kokeboka')}
           </button>
         </div>
       </div>
@@ -140,13 +141,13 @@ export function DelingPage() {
   if (preview.own_family) {
     return (
       <div className="page familie-page">
-        <h1 className="oppskrift-title">Dette har du allerede</h1>
+        <h1 className="oppskrift-title">{t('Dette har du allerede')}</h1>
         <p className="oppskrift-description">
-          Lenken gjelder {describe(preview)} fra din egen gruppe, så du har tilgang fra før.
+          {t('Lenken gjelder {what} fra din egen gruppe, så du har tilgang fra før.', { what: describe(preview) })}
         </p>
         <div className="familie-footer">
           <button type="button" className="cta-button" onClick={() => leave(destination(preview))}>
-            Åpne
+            {t('Åpne')}
           </button>
         </div>
       </div>
@@ -156,10 +157,10 @@ export function DelingPage() {
   return (
     <div className="page familie-page">
       <h1 className="oppskrift-title">
-        {preview.share_type === 'whole_family' ? `Kokeboka til ${preview.from_family_name}` : preview.title}
+        {preview.share_type === 'whole_family' ? t('Kokeboka til {name}', { name: preview.from_family_name }) : preview.title}
       </h1>
       <p className="oppskrift-description">
-        {sender} vil dele {describe(preview)} med deg. Godtar du, dukker det opp i kokeboka til gruppen din.
+        {t('{sender} vil dele {what} med deg. Godtar du, dukker det opp i kokeboka til gruppen din.', { sender, what: describe(preview) })}
       </p>
 
       {error && <p className="status-message">{error}</p>}
@@ -167,24 +168,23 @@ export function DelingPage() {
       {preview.has_family ? (
         <div className="familie-footer">
           <button type="button" className="cta-button" onClick={() => accept(preview)} disabled={busy}>
-            {busy ? 'Godtar...' : 'Godta'}
+            {busy ? t('Godtar...') : t('Godta')}
           </button>
           <button type="button" className="familie-leave-button" onClick={() => leave('/')} disabled={busy}>
-            Ikke nå
+            {t('Ikke nå')}
           </button>
         </div>
       ) : (
         <>
           <p className="oppskrift-description">
-            Delte oppskrifter ligger i en gruppe. Opprett en gruppe først (det går fint å være alene i
-            den), så kommer du tilbake hit for å godta.
+            {t('Delte oppskrifter ligger i en gruppe. Opprett en gruppe først (det går fint å være alene i den), så kommer du tilbake hit for å godta.')}
           </p>
           <div className="familie-footer">
             <button type="button" className="cta-button" onClick={() => navigate('/familie')}>
-              Opprett gruppe
+              {t('Opprett gruppe')}
             </button>
             <button type="button" className="familie-leave-button" onClick={() => leave('/')}>
-              Ikke nå
+              {t('Ikke nå')}
             </button>
           </div>
         </>

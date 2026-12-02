@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
@@ -93,9 +94,9 @@ export function BliMedPage() {
   if (!session) {
     return (
       <div className="page familie-page">
-        <h1 className="oppskrift-title">Du er invitert til en gruppe</h1>
+        <h1 className="oppskrift-title">{t('Du er invitert til en gruppe')}</h1>
         <p className="oppskrift-description">
-          Logg inn eller opprett konto, så kan du bli med med ett trykk.
+          {t('Logg inn eller opprett konto, så kan du bli med med ett trykk.')}
         </p>
         <Login />
       </div>
@@ -105,7 +106,7 @@ export function BliMedPage() {
   if (state.kind === 'loading') {
     return (
       <div className="page familie-page">
-        <p className="status-message">Laster invitasjon...</p>
+        <p className="status-message">{t('Laster invitasjon...')}</p>
       </div>
     )
   }
@@ -113,15 +114,15 @@ export function BliMedPage() {
   if (state.kind !== 'ready') {
     return (
       <div className="page familie-page">
-        <h1 className="oppskrift-title">Lenken virker ikke</h1>
+        <h1 className="oppskrift-title">{t('Lenken virker ikke')}</h1>
         <p className="oppskrift-description">
           {state.kind === 'invalid'
-            ? 'Invitasjonslenken er utløpt. Be den som inviterte deg om en ny lenke.'
-            : 'Kunne ikke hente invitasjonen. Sjekk at du har nett, og åpne lenken på nytt.'}
+            ? t('Invitasjonslenken er utløpt. Be den som inviterte deg om en ny lenke.')
+            : t('Kunne ikke hente invitasjonen. Sjekk at du har nett, og åpne lenken på nytt.')}
         </p>
         <div className="familie-footer">
           <button type="button" className="cta-button" onClick={() => leave('/')}>
-            Til kokeboka
+            {t('Til kokeboka')}
           </button>
         </div>
       </div>
@@ -136,7 +137,7 @@ export function BliMedPage() {
         <h1 className="oppskrift-title">Du er allerede med i {preview.family_name}</h1>
         <div className="familie-footer">
           <button type="button" className="cta-button" onClick={() => leave('/')}>
-            Til kokeboka
+            {t('Til kokeboka')}
           </button>
         </div>
       </div>
@@ -146,52 +147,49 @@ export function BliMedPage() {
   if (preview.current_family_name) {
     return (
       <div className="page familie-page">
-        <h1 className="oppskrift-title">Bli med i {preview.family_name}</h1>
+        <h1 className="oppskrift-title">{t('Bli med i {name}', { name: preview.family_name })}</h1>
         <p className="oppskrift-description">
-          Du er allerede medlem av {preview.current_family_name}, og man kan bare være med i én gruppe om
-          gangen. Forlat {preview.current_family_name} først, og åpne invitasjonslenken på nytt.
+          {t('Du er allerede medlem av {name}, og man kan bare være med i én gruppe om gangen. Forlat {name} først, og åpne invitasjonslenken på nytt.', { name: preview.current_family_name })}
         </p>
         <div className="familie-footer">
           <button type="button" className="cta-button" onClick={() => navigate('/familie')}>
-            Gå til gruppen min
+            {t('Gå til gruppen min')}
           </button>
           <button type="button" className="familie-leave-button" onClick={() => leave('/')}>
-            Ikke nå
+            {t('Ikke nå')}
           </button>
         </div>
       </div>
     )
   }
 
-  const others = preview.member_count === 1 ? '1 er med fra før.' : `${preview.member_count} er med fra før.`
+  const others = t('{n} er med fra før.', { n: preview.member_count })
 
   return (
     <div className="page familie-page">
-      <h1 className="oppskrift-title">Bli med i {preview.family_name}</h1>
+      <h1 className="oppskrift-title">{t('Bli med i {name}', { name: preview.family_name })}</h1>
       <p className="oppskrift-description">
-        {preview.invited_by ? `${preview.invited_by} har invitert deg. ` : ''}
-        {others} I en gruppe deler dere oppskrifter, ukesmeny og handleliste.
+        {preview.invited_by ? t('{name} har invitert deg.', { name: preview.invited_by }) + ' ' : ''}
+        {others} {t('I en gruppe deler dere oppskrifter, ukesmeny og handleliste.')}
       </p>
 
       {error && <p className="status-message">{error}</p>}
 
       <div className="familie-footer">
         <button type="button" className="cta-button" onClick={handleJoinClick} disabled={busy}>
-          {busy ? 'Blir med...' : `Bli med i ${preview.family_name}`}
+          {busy ? t('Blir med...') : t('Bli med i {name}', { name: preview.family_name })}
         </button>
         <button type="button" className="familie-leave-button" onClick={() => leave('/')} disabled={busy}>
-          Ikke nå
+          {t('Ikke nå')}
         </button>
       </div>
 
       {confirmDiscard && (
         <div className="del-dialog-backdrop" onClick={() => !busy && setConfirmDiscard(false)}>
           <div className="del-dialog-sheet" onClick={(e) => e.stopPropagation()}>
-            <h2 className="del-dialog-title">Forkast personlig ukesmeny?</h2>
+            <h2 className="del-dialog-title">{t('Forkast personlig ukesmeny?')}</h2>
             <p className="del-dialog-body">
-              Du har en aktiv personlig ukesmeny, handleliste og/eller faste varer. Å bli med i en gruppe sletter
-              disse (inkludert egne varer) — de erstattes av gruppens felles ukesmeny og handleliste.
-              Dette kan ikke angres.
+              {t('Du har en aktiv personlig ukesmeny, handleliste og/eller faste varer. Å bli med i en gruppe sletter disse (inkludert egne varer) — de erstattes av gruppens felles ukesmeny og handleliste. Dette kan ikke angres.')}
             </p>
             <div className="del-dialog-actions">
               <button
@@ -200,10 +198,10 @@ export function BliMedPage() {
                 onClick={() => setConfirmDiscard(false)}
                 disabled={busy}
               >
-                Avbryt
+                {t('Avbryt')}
               </button>
               <button type="button" className="del-dialog-submit" disabled={busy} onClick={join}>
-                {busy ? 'Fortsetter...' : 'Fortsett og forkast'}
+                {busy ? t('Fortsetter...') : t('Fortsett og forkast')}
               </button>
             </div>
           </div>

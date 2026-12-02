@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CalendarDays, ChefHat, ChevronRight, CookingPot, Search, type LucideIcon } from 'lucide-react'
 import { useApp } from '../context/AppContext'
-import { UNTAGGED_TAG, UNTAGGED_LABEL } from '../lib/tags'
+import { UNTAGGED_TAG, UNTAGGED_LABEL, tagLabel } from '../lib/tags'
 import { collectionIcon } from '../lib/collectionIcon'
 import { listMenuDays } from '../lib/menuDays'
 import { isRecentCookingSession } from '../lib/cookingSession'
@@ -11,6 +11,7 @@ import { InstallBanner } from '../components/InstallApp'
 import { Welcome } from '../components/Welcome'
 import { isWelcomeSeen, markNewsSeen, markWelcomeSeen, unseenNews } from '../lib/welcome'
 import type { MenuDay } from '../types'
+import { t, tn } from '../lib/i18n'
 
 // Antall fargevarianter for samlingskort uten bilde (.hjem-collection-cover-N).
 const COVER_TINTS = 3
@@ -22,9 +23,9 @@ const BACK_TO_HOME = { linkedFrom: 'Kokeboka' }
 
 function getGreeting() {
   const hour = new Date().getHours()
-  if (hour < 11) return 'God morgen'
-  if (hour < 17) return 'God dag'
-  return 'God kveld'
+  if (hour < 11) return t('God morgen')
+  if (hour < 17) return t('God dag')
+  return t('God kveld')
 }
 
 export function HjemPage() {
@@ -104,7 +105,7 @@ export function HjemPage() {
         <input
           readOnly
           type="text"
-          placeholder={`Søk i ${recipes.length} oppskrifter`}
+          placeholder={t('Søk i {n} oppskrifter', { n: recipes.length })}
           onFocus={() => navigate('/sok')}
         />
       </div>
@@ -115,9 +116,9 @@ export function HjemPage() {
             <button type="button" className="hjem-tonight hjem-tonight-empty" onClick={() => navigate('/ukesmeny')}>
               <span className="hjem-tonight-main">
                 <span className="hjem-tonight-text">
-                  <span className="hjem-tonight-label">I kveld</span>
-                  <span className="hjem-tonight-title">Ingen plan ennå</span>
-                  <span className="hjem-tonight-meta">Planlegg uka</span>
+                  <span className="hjem-tonight-label">{t('I kveld')}</span>
+                  <span className="hjem-tonight-title">{t('Ingen plan ennå')}</span>
+                  <span className="hjem-tonight-meta">{t('Planlegg uka')}</span>
                 </span>
                 <ChevronRight className="hjem-tonight-chevron" size={22} aria-hidden="true" />
               </span>
@@ -129,7 +130,7 @@ export function HjemPage() {
                   <CalendarDays size={26} strokeWidth={1.5} />
                 </span>
                 <span className="hjem-tonight-text">
-                  <span className="hjem-tonight-label">I kveld</span>
+                  <span className="hjem-tonight-label">{t('I kveld')}</span>
                   <span className="hjem-tonight-title">{tonight.title}</span>
                 </span>
                 <ChevronRight className="hjem-tonight-chevron" size={22} aria-hidden="true" />
@@ -137,14 +138,14 @@ export function HjemPage() {
             </button>
           ) : (
             <TonightRecipeCard
-              label="I kveld"
+              label={t('I kveld')}
               title={tonight.title}
               imageUrls={tonight.imageUrls}
               meta={
                 tonight.kind === 'day'
-                  ? `${tonight.dishCount} retter`
+                  ? t('{n} retter', { n: tonight.dishCount })
                   : tonight.servings != null
-                    ? `${tonight.servings.toLocaleString('nb-NO')} ${tonight.servings === 1 ? 'porsjon' : 'porsjoner'}`
+                    ? tn(tonight.servings, '{n} porsjon', '{n} porsjoner')
                     : null
               }
               progress={tonight.progress}
@@ -158,7 +159,7 @@ export function HjemPage() {
           )}
           {other && (
             <TonightRecipeCard
-              label="Sist brukt"
+              label={t('Sist brukt')}
               title={other.recipe.title}
               imageUrls={other.recipe.image_url ? [other.recipe.image_url] : []}
               meta={null}
@@ -171,26 +172,26 @@ export function HjemPage() {
       )}
 
       {loading ? (
-        <p className="status-message">Laster oppskrifter...</p>
+        <p className="status-message">{t('Laster oppskrifter...')}</p>
       ) : recipes.length === 0 && techniques.length === 0 ? (
         <p className="status-message">
-          Kokeboka di er tom. Trykk på + for å legge inn en oppskrift.
+          {t('Kokeboka di er tom. Trykk på + for å legge inn en oppskrift.')}
           <br />
           <button type="button" className="nav-link hjem-tips-link" onClick={() => navigate('/tips')}>
-            Se tips og triks
+            {t('Se tips og triks')}
           </button>
         </p>
       ) : (
         <>
           <div className="hjem-section-head">
-            <h2>Samlinger</h2>
+            <h2>{t('Samlinger')}</h2>
           </div>
           <div className="hjem-grid">
             {collections.map(({ tag, label, count, coverUrls }, index) => (
               <CollectionCard
                 key={tag}
-                label={label}
-                countText={`${count} ${count === 1 ? 'oppskrift' : 'oppskrifter'}`}
+                label={tagLabel(label)}
+                countText={tn(count, '{n} oppskrift', '{n} oppskrifter')}
                 coverUrls={coverUrls}
                 tint={index % COVER_TINTS}
                 Icon={collectionIcon(label)}
@@ -199,8 +200,8 @@ export function HjemPage() {
             ))}
             {techniques.length > 0 && (
               <CollectionCard
-                label="Teknikker"
-                countText={`${techniques.length} ${techniques.length === 1 ? 'teknikk' : 'teknikker'}`}
+                label={t('Teknikker')}
+                countText={tn(techniques.length, '{n} teknikk', '{n} teknikker')}
                 coverUrls={techniqueCovers}
                 tint={collections.length % COVER_TINTS}
                 Icon={ChefHat}
@@ -251,7 +252,7 @@ interface TonightRecipeCardProps {
 function TonightRecipeCard({ label, title, imageUrls, meta, progress, onOpen, onResume }: TonightRecipeCardProps) {
   const stepText =
     progress && progress.totalSteps > 0
-      ? `Steg ${Math.min(progress.stepIndex + 1, progress.totalSteps)} av ${progress.totalSteps}`
+      ? t('Steg {step} av {total}', { step: Math.min(progress.stepIndex + 1, progress.totalSteps), total: progress.totalSteps })
       : null
   // Med flere retter står navnet på retten man er i gang med foran steget.
   const progressText = stepText && progress && progress.recipe.title !== title ? `${progress.recipe.title} · ${stepText}` : stepText
@@ -279,7 +280,7 @@ function TonightRecipeCard({ label, title, imageUrls, meta, progress, onOpen, on
       </button>
       {progress && (
         <button type="button" className="hjem-tonight-cta" onClick={() => onResume(progress.resumePath)}>
-          Fortsett
+          {t('Fortsett')}
         </button>
       )}
     </div>
