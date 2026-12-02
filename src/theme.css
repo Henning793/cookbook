@@ -10,6 +10,23 @@
   --color-accent-2: #5d6b3a;
   --color-on-accent: #fffaf3;
   --color-divider: var(--color-line);
+  /* Fargeflater bak ikonene på samlingskortene (forsiden) og etikettene
+     i en samling. */
+  --color-tint-0-bg: var(--color-accent-2-200);
+  --color-tint-0-fg: var(--color-accent-2-600);
+  --color-tint-1-bg: var(--color-accent-200);
+  --color-tint-1-fg: var(--color-accent-600);
+  --color-tint-2-bg: var(--color-neutral-200);
+  --color-tint-2-fg: var(--color-neutral-600);
+  --color-tag-tint-0-bg: var(--color-accent-100);
+  --color-tag-tint-0-fg: var(--color-accent-700);
+  --color-tag-tint-1-bg: var(--color-accent-2-100);
+  --color-tag-tint-1-fg: var(--color-accent-2-700);
+  --color-tag-tint-2-bg: var(--color-neutral-100);
+  --color-tag-tint-2-fg: var(--color-neutral-800);
+
+  /* Feltnavn i skjemaer og «Avbryt»-lenker. */
+  --color-label: var(--color-neutral-700);
 
   /* Tonal ramps — generated in OKLCH and pinned to the palette above:
      neutral 100/300/700/900 are paper/line/soft text/ink, and step 600 of
@@ -47,6 +64,7 @@
 
   --font-heading: "Fraunces", Georgia, serif;
   --font-heading-weight: 600;
+  --font-heading-tracking: -0.01em;
   --font-body: "Nunito Sans", system-ui, sans-serif;
 
   --space-1: 4.4px;
@@ -65,6 +83,98 @@
   --shadow-sm: 0 1px 2px color-mix(in srgb, #2b1d14 14%, transparent);
   --shadow-md: 0 3px 10px color-mix(in srgb, #2b1d14 16%, transparent);
   --shadow-lg: 0 12px 32px color-mix(in srgb, #2b1d14 22%, transparent);
+
+  /* Signalfarger som er like i alle utseender. */
+  --color-danger: #d1242f;
+  --color-highlight: #fff1c9;
+  --color-highlight-line: #e0a020;
+
+  /* Kokemodus, klokkene og teknikkpanelet: mørk bakgrunn med lys tekst.
+     Gjennomsiktige flater lages med color-mix av --kok-fg. */
+  --kok-bg: #2e2b25;
+  --kok-panel: #3a362f;
+  --kok-fg: #f5ead8;
+  --kok-accent: #c67139;
+  --kok-accent-soft: #f6a06b;
+}
+
+/* «Lys og moderne»: luftig og lys med hvite flater, dempet grønn aksent og
+   Manrope i overskriftene. Valgt under Meg › Utseende (se lib/theme.ts).
+   Bare farger, skrift og skygger byttes; mål og plassering er de samme.
+   Tekstfargene holder minst 4.5:1 mot bakgrunn og kort (aksent 4.6:1); dempet tekst
+   (#434c46) er mørkere enn mockupen, siden den grå ble for svak. */
+:root[data-theme="modern"] {
+  --color-bg: #eef1ec;
+  --color-surface: #f8faf7;
+  --color-card: #ffffff;
+  --color-text: #202824;
+  --color-text-soft: #434c46;
+  /* Feltnavn skal være svarte: grått ble for svakt på de lyse flatene. */
+  --color-label: var(--color-text);
+  --color-line: #dde3dc;
+  --color-accent: #247a57;
+  --color-accent-2: #b3452a;
+  --color-on-accent: #ffffff;
+
+  --color-neutral-100: #fcfdfb;
+  --color-neutral-200: #e2e8e1;
+  --color-neutral-300: #e0e6df;
+  --color-neutral-400: #c4cdc5;
+  --color-neutral-500: #97a29a;
+  --color-neutral-600: #6f7a72;
+  --color-neutral-700: #434c46;
+  --color-neutral-800: #3c463f;
+  --color-neutral-900: #202824;
+
+  --color-accent-100: #dfeee5;
+  --color-accent-200: #cfe5d8;
+  --color-accent-300: #a9d5bc;
+  --color-accent-400: #74ba95;
+  --color-accent-500: #3f9a70;
+  --color-accent-600: #247a57;
+  --color-accent-700: #1b6446;
+  --color-accent-800: #134d35;
+  --color-accent-900: #0b3223;
+
+  --color-accent-2-100: #fff0ea;
+  --color-accent-2-200: #ffe0d4;
+  --color-accent-2-300: #ffc2ab;
+  --color-accent-2-400: #ff9a78;
+  --color-accent-2-500: #f0714d;
+  --color-accent-2-600: #b3452a;
+  --color-accent-2-700: #a33f22;
+  --color-accent-2-800: #7c2e17;
+  --color-accent-2-900: #4f1c0d;
+
+  /* Lekne pastellflater (fersken, lilla, himmel) med mørkere ikon i samme
+     farge, så det ikke blir grønt overalt. Ikonfargene holder 4.5:1. */
+  --color-tint-0-bg: #ffe9dd;
+  --color-tint-0-fg: #b24a22;
+  --color-tint-1-bg: #efe9fb;
+  --color-tint-1-fg: #6a48b0;
+  --color-tint-2-bg: #e3efff;
+  --color-tint-2-fg: #2f5ea8;
+  --color-tag-tint-0-bg: #ffe9dd;
+  --color-tag-tint-0-fg: #b24a22;
+  --color-tag-tint-1-bg: #efe9fb;
+  --color-tag-tint-1-fg: #6a48b0;
+  --color-tag-tint-2-bg: #e3efff;
+  --color-tag-tint-2-fg: #2f5ea8;
+
+  --font-heading: "Manrope", system-ui, sans-serif;
+  --font-heading-weight: 800;
+  --font-heading-tracking: -0.025em;
+  --font-body: "DM Sans", system-ui, sans-serif;
+
+  --shadow-sm: 0 1px 3px color-mix(in srgb, #21392b 10%, transparent);
+  --shadow-md: 0 4px 16px color-mix(in srgb, #21392b 12%, transparent);
+  --shadow-lg: 0 12px 32px color-mix(in srgb, #21392b 16%, transparent);
+
+  --kok-bg: #1f2622;
+  --kok-panel: #2b342e;
+  --kok-fg: #f1f4ef;
+  --kok-accent: #247a57;
+  --kok-accent-soft: #7fd1a8;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -80,7 +190,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: var(--font-heading-weight);
   line-height: 1.12;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--font-heading-tracking);
   margin: 0 0 var(--space-2);
 }
 

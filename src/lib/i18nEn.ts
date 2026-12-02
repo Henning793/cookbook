@@ -621,4 +621,11 @@ export const EN: Record<string, string> = {
   "Dette er allerede en del av din egen gruppe.": "This is already part of your own group.",
   "Kun mottakergruppen kan fjerne en deling.": "Only the receiving group can remove a share.",
   "Lenken er utløpt.": "The link has expired.",
+  "Utseende": "Appearance",
+  "Varm og lun": "Warm and cosy",
+  "Lys og moderne": "Light and modern",
+  "Jordfarger på papir og serif-overskrifter.": "Earthy colours on paper and serif headings.",
+  "Lyse flater, grønn aksent og enkel skrift.": "Light surfaces, green accent and clean type.",
+  "Bytter farger og skrift. Alt annet er som før.": "Changes colours and fonts. Everything else stays the same.",
+  "Utseendet er byttet her, men ble ikke lagret på kontoen din.": "The appearance changed here, but was not saved to your account.",
 }

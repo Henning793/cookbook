@@ -18,9 +18,9 @@ const byTitle = (a: Recipe, b: Recipe) =>
   a.title.localeCompare(b.title, 'nb-NO', { sensitivity: 'base', numeric: true })
 
 const TAG_TINTS = [
-  { bg: 'var(--color-accent-100)', text: 'var(--color-accent-700)' },
-  { bg: 'var(--color-accent-2-100)', text: 'var(--color-accent-2-700)' },
-  { bg: 'var(--color-neutral-100)', text: 'var(--color-neutral-800)' },
+  { bg: 'var(--color-tag-tint-0-bg)', text: 'var(--color-tag-tint-0-fg)' },
+  { bg: 'var(--color-tag-tint-1-bg)', text: 'var(--color-tag-tint-1-fg)' },
+  { bg: 'var(--color-tag-tint-2-bg)', text: 'var(--color-tag-tint-2-fg)' },
 ]
 
 export function SamlingPage() {
