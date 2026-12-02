@@ -6,8 +6,11 @@ import { supabase } from '../lib/supabaseClient'
 import { Login } from '../components/Login'
 import { useInstallApp } from '../components/InstallApp'
 import { LanguageSheet } from '../components/LanguageSheet'
+import { ThemeSheet } from '../components/ThemeSheet'
 import { LANGS, t } from '../lib/i18n'
 import { useLang } from '../lib/useLang'
+import { THEMES } from '../lib/theme'
+import { useTheme } from '../lib/useTheme'
 
 export function ProfilPage() {
   const navigate = useNavigate()
@@ -19,6 +22,8 @@ export function ProfilPage() {
   const { method: installMethod, install, guide: installGuide } = useInstallApp()
   const lang = useLang()
   const [languageOpen, setLanguageOpen] = useState(false)
+  const theme = useTheme()
+  const [themeOpen, setThemeOpen] = useState(false)
 
   async function handleLogout() {
     await supabase.auth.signOut()
@@ -114,6 +119,14 @@ export function ProfilPage() {
             <ChevronRight size={14} strokeWidth={2.75} />
           </span>
         </button>
+        {/* Farger og skrift. Standard er «Varm og lun». */}
+        <button type="button" className="profil-row profil-row-button" onClick={() => setThemeOpen(true)}>
+          <span>{t('Utseende')}</span>
+          <span className="profil-row-value">{t(THEMES.find((option) => option.theme === theme)?.name ?? '')}</span>
+          <span className="profil-row-chevron" aria-hidden="true">
+            <ChevronRight size={14} strokeWidth={2.75} />
+          </span>
+        </button>
         {installMethod !== 'none' && (
           <button type="button" className="profil-row profil-row-button" onClick={install}>
             <span>{t('Installer appen')}</span>
@@ -130,6 +143,7 @@ export function ProfilPage() {
 
       {installGuide}
       {languageOpen && <LanguageSheet signedIn onClose={() => setLanguageOpen(false)} />}
+      {themeOpen && <ThemeSheet signedIn onClose={() => setThemeOpen(false)} />}
     </div>
   )
 }

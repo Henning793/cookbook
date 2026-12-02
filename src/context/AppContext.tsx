@@ -19,6 +19,7 @@ import { clearMenuCache } from '../lib/menuCache'
 import { clearSupabaseCache, removeLegacyCache } from '../lib/offlineCache'
 import { clearShoppingCache } from '../lib/shoppingCache'
 import { isLang, setLang } from '../lib/i18n'
+import { isTheme, setTheme } from '../lib/theme'
 import type { Family, FamilyMember, FamilyRole, FamilyShare, Profile, Recipe } from '../types'
 
 interface Filters {
@@ -88,6 +89,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (isLang(savedLang)) setLang(savedLang)
   }, [savedLang])
+
+  // Det samme for utseendet (valgt under Meg › Utseende).
+  const savedTheme = session?.user.user_metadata?.theme
+  useEffect(() => {
+    if (isTheme(savedTheme)) setTheme(savedTheme)
+  }, [savedTheme])
 
   const recipeLoadGeneration = useRef(0)
 

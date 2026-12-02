@@ -335,8 +335,7 @@
   align-self: flex-start;
   background: none;
   border: none;
-  /* no token for this in the design system */
-  color: #d1242f;
+  color: var(--color-danger);
   cursor: pointer;
   padding: 4px 0;
   margin-top: 4px;
@@ -351,8 +350,7 @@
   padding: 10px 14px;
   border-radius: 8px;
   border: none;
-  /* no token for this in the design system */
-  background: #d1242f;
+  background: var(--color-danger);
   color: var(--color-bg);
   cursor: pointer;
 }
@@ -1158,12 +1156,12 @@
 /* --- Kokemodus --- */
 
 .kokemodus-page {
-  /* Kokemodus har sitt eget rolige uttrykk i koksgrått og kremhvitt, uavhengig
-  av jordfargene i resten av appen. */
-  --color-bg: #f5ead8;
-  --color-neutral-900: #2e2b25;
-  --color-accent: #c67139;
-  --color-accent-400: #f6a06b;
+  /* Kokemodus har sitt eget mørke, rolige uttrykk (--kok-* i theme.css),
+  uavhengig av fargene i resten av appen. */
+  --color-bg: var(--kok-fg);
+  --color-neutral-900: var(--kok-bg);
+  --color-accent: var(--kok-accent);
+  --color-accent-400: var(--kok-accent-soft);
   max-width: none;
   padding: 0;
   min-height: 100svh;
@@ -1202,7 +1200,7 @@
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid rgba(245, 234, 216, 0.3);
+  border: 1px solid color-mix(in srgb, var(--kok-fg) 30%, transparent);
   border-radius: 999px;
   background: none;
   color: var(--color-bg);
@@ -1217,8 +1215,8 @@
   height: 18px;
   padding: 0 5px;
   border-radius: 999px;
-  background: #c67139;
-  color: #f5ead8;
+  background: var(--kok-accent);
+  color: var(--kok-fg);
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 700;
@@ -1236,7 +1234,7 @@
   flex: 1;
   height: 4px;
   border-radius: 999px;
-  background: rgba(245, 234, 216, 0.2);
+  background: color-mix(in srgb, var(--kok-fg) 20%, transparent);
 }
 
 .kokemodus-progress-pill-active {
@@ -1271,7 +1269,7 @@
 .kokemodus-need-panel {
   margin-top: auto;
   margin-bottom: 20px;
-  background: rgba(245, 234, 216, 0.08);
+  background: color-mix(in srgb, var(--kok-fg) 8%, transparent);
   border-radius: var(--radius-lg);
   padding: 18px 20px;
 }
@@ -1302,7 +1300,7 @@
   width: 62px;
   height: 62px;
   border-radius: 50%;
-  border: 1px solid rgba(245, 234, 216, 0.3);
+  border: 1px solid color-mix(in srgb, var(--kok-fg) 30%, transparent);
   background: none;
   color: var(--color-bg);
   font-size: 22px;
@@ -2249,8 +2247,8 @@ button.hjem-tonight {
 }
 
 .add-menu-day-chosen {
-  background: #fff1c9;
-  border: 1px solid #e0a020;
+  background: var(--color-highlight);
+  border: 1px solid var(--color-highlight-line);
 }
 
 .add-menu-cancel {
@@ -2399,7 +2397,7 @@ button.hjem-tonight {
 .del-dialog-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(43, 29, 20, 0.42);
+  background: color-mix(in srgb, var(--color-neutral-900) 42%, transparent);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -3569,16 +3567,16 @@ button.hjem-tonight {
    kjennes igjen også utenfor kokemodus. */
 
 .cooking-timer {
-  --timer-bg: #2e2b25;
-  --timer-text: #f5ead8;
-  --timer-accent: #c67139;
-  --timer-accent-soft: #f6a06b;
+  --timer-bg: var(--kok-bg);
+  --timer-text: var(--kok-fg);
+  --timer-accent: var(--kok-accent);
+  --timer-accent-soft: var(--kok-accent-soft);
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 10px 12px 10px 16px;
   border-radius: var(--radius-md);
-  background: rgba(245, 234, 216, 0.08);
+  background: color-mix(in srgb, var(--kok-fg) 8%, transparent);
   color: var(--timer-text);
 }
 
@@ -3633,7 +3631,7 @@ button.hjem-tonight {
   min-width: 40px;
   height: 40px;
   padding: 0 8px;
-  border: 1px solid rgba(245, 234, 216, 0.3);
+  border: 1px solid color-mix(in srgb, var(--kok-fg) 30%, transparent);
   border-radius: 999px;
   background: none;
   color: var(--timer-text);
@@ -3660,8 +3658,8 @@ button.hjem-tonight {
 }
 
 @keyframes cooking-timer-pulse {
-  from { box-shadow: 0 0 0 0 rgba(198, 113, 57, 0.6); }
-  to { box-shadow: 0 0 0 8px rgba(198, 113, 57, 0); }
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--kok-accent) 60%, transparent); }
+  to { box-shadow: 0 0 0 8px color-mix(in srgb, var(--kok-accent) 0%, transparent); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3695,8 +3693,8 @@ button.hjem-tonight {
   padding: 0 16px;
   border: none;
   border-radius: 999px;
-  background: #2e2b25;
-  color: #f5ead8;
+  background: var(--kok-bg);
+  color: var(--kok-fg);
   font-family: var(--font-body);
   font-size: 17px;
   font-weight: 700;
@@ -3718,8 +3716,8 @@ body:has(.form-save-bar) .timer-fab {
   height: 22px;
   padding: 0 6px;
   border-radius: 999px;
-  background: #c67139;
-  color: #f5ead8;
+  background: var(--kok-accent);
+  color: var(--kok-fg);
   font-size: 13px;
   line-height: 22px;
   text-align: center;
@@ -3727,12 +3725,12 @@ body:has(.form-save-bar) .timer-fab {
 }
 
 .timer-fab-ringing {
-  background: #c67139;
+  background: var(--kok-accent);
   animation: cooking-timer-pulse 1s ease-in-out infinite alternate;
 }
 
 .timer-fab-ringing .timer-fab-badge {
-  background: #2e2b25;
+  background: var(--kok-bg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3752,7 +3750,7 @@ body.has-timer-button {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(43, 29, 20, 0.42);
+  background: color-mix(in srgb, var(--color-neutral-900) 42%, transparent);
 }
 
 .timer-panel {
@@ -3765,7 +3763,7 @@ body.has-timer-button {
   gap: 6px;
   padding: 12px 12px calc(env(safe-area-inset-bottom, 0px) + 20px);
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  background: #2e2b25;
+  background: var(--kok-bg);
   box-shadow: var(--shadow-md);
 }
 
@@ -3774,7 +3772,7 @@ body.has-timer-button {
   align-items: center;
   justify-content: space-between;
   padding: 4px 4px 6px 4px;
-  color: #f5ead8;
+  color: var(--kok-fg);
 }
 
 .timer-panel-header h2 {
@@ -3782,14 +3780,14 @@ body.has-timer-button {
   font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 500;
-  color: #f5ead8;
+  color: var(--kok-fg);
 }
 
 .timer-push-hint {
   margin: 0;
   font-size: 12px;
   line-height: 1.4;
-  color: #f5ead8;
+  color: var(--kok-fg);
   opacity: 0.6;
   text-align: center;
 }
@@ -3816,10 +3814,10 @@ body.has-timer-button {
   max-width: 100%;
   height: 36px;
   padding: 0 14px;
-  border: 1px solid #c67139;
+  border: 1px solid var(--kok-accent);
   border-radius: 999px;
-  background: rgba(245, 234, 216, 0.08);
-  color: #f5ead8;
+  background: color-mix(in srgb, var(--kok-fg) 8%, transparent);
+  color: var(--kok-fg);
   font-family: var(--font-body);
   font-size: 13px;
   cursor: pointer;
@@ -3836,7 +3834,7 @@ body.has-timer-button {
   font-size: 14px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: #f6a06b;
+  color: var(--kok-accent-soft);
   animation: kokemodus-pill-blink 1s ease-in-out infinite alternate;
 }
 
@@ -3863,9 +3861,9 @@ body.has-timer-button {
   gap: 8px;
   margin-top: 24px;
   padding: 12px 20px;
-  border: 1px solid rgba(245, 234, 216, 0.3);
+  border: 1px solid color-mix(in srgb, var(--kok-fg) 30%, transparent);
   border-radius: 999px;
-  background: rgba(245, 234, 216, 0.08);
+  background: color-mix(in srgb, var(--kok-fg) 8%, transparent);
   color: var(--color-bg);
   font-family: var(--font-body);
   font-weight: 700;
@@ -4183,8 +4181,8 @@ body.has-timer-button {
   padding: 8px 10px;
   border: none;
   border-radius: 14px;
-  background: rgba(245, 234, 216, 0.08);
-  color: rgba(245, 234, 216, 0.75);
+  background: color-mix(in srgb, var(--kok-fg) 8%, transparent);
+  color: color-mix(in srgb, var(--kok-fg) 75%, transparent);
   text-align: left;
   cursor: pointer;
 }
@@ -4353,8 +4351,8 @@ body.has-bottom-nav .ukesmeny-notice {
   display: flex;
   flex-direction: column;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  background: #3a362f;
-  color: #f5ead8;
+  background: var(--kok-panel);
+  color: var(--kok-fg);
   box-shadow: var(--shadow-md);
 }
 
@@ -4381,7 +4379,7 @@ body.has-bottom-nav .ukesmeny-notice {
   font-size: 26px;
   font-weight: 600;
   line-height: 1.15;
-  color: #f5ead8;
+  color: var(--kok-fg);
 }
 
 .technique-panel-meta {
@@ -4396,8 +4394,8 @@ body.has-bottom-nav .ukesmeny-notice {
   height: 40px;
   border: none;
   border-radius: 50%;
-  background: rgba(245, 234, 216, 0.1);
-  color: #f5ead8;
+  background: color-mix(in srgb, var(--kok-fg) 10%, transparent);
+  color: var(--kok-fg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4449,7 +4447,7 @@ body.has-bottom-nav .ukesmeny-notice {
   justify-content: space-between;
   gap: 12px;
   padding: 7px 0;
-  border-bottom: 1px solid rgba(245, 234, 216, 0.12);
+  border-bottom: 1px solid color-mix(in srgb, var(--kok-fg) 12%, transparent);
   font-size: 16px;
 }
 
@@ -4489,7 +4487,7 @@ body.has-bottom-nav .ukesmeny-notice {
   margin: 0 -10px;
   padding: 8px 10px;
   border-radius: 14px;
-  background: rgba(245, 234, 216, 0.08);
+  background: color-mix(in srgb, var(--kok-fg) 8%, transparent);
 }
 
 .technique-panel-step-text {
@@ -4522,16 +4520,16 @@ body.has-bottom-nav .ukesmeny-notice {
 }
 
 .technique-panel-secondary {
-  border: 1px solid rgba(245, 234, 216, 0.3);
+  border: 1px solid color-mix(in srgb, var(--kok-fg) 30%, transparent);
   background: none;
-  color: #f5ead8;
+  color: var(--kok-fg);
 }
 
 .technique-panel-primary {
   flex: 1.4;
   border: none;
   background: var(--color-accent);
-  color: #f5ead8;
+  color: var(--kok-fg);
 }
 
 .technique-panel-next {
@@ -4698,6 +4696,24 @@ body.has-bottom-nav .ukesmeny-notice {
 .language-options .handleliste-range-choice {
   width: 100%;
   padding: 3px 0;
+}
+
+/* Utseende (ThemeSheet.tsx): tre fargeprøver til høyre for hvert valg. */
+.theme-swatches {
+  display: flex;
+  margin-left: auto;
+}
+
+.theme-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-card);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.theme-swatch + .theme-swatch {
+  margin-left: -5px;
 }
 
 .profil-row-value {

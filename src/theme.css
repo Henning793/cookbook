@@ -65,6 +65,79 @@
   --shadow-sm: 0 1px 2px color-mix(in srgb, #2b1d14 14%, transparent);
   --shadow-md: 0 3px 10px color-mix(in srgb, #2b1d14 16%, transparent);
   --shadow-lg: 0 12px 32px color-mix(in srgb, #2b1d14 22%, transparent);
+
+  /* Signalfarger som er like i alle utseender. */
+  --color-danger: #d1242f;
+  --color-highlight: #fff1c9;
+  --color-highlight-line: #e0a020;
+
+  /* Kokemodus, klokkene og teknikkpanelet: mørk bakgrunn med lys tekst.
+     Gjennomsiktige flater lages med color-mix av --kok-fg. */
+  --kok-bg: #2e2b25;
+  --kok-panel: #3a362f;
+  --kok-fg: #f5ead8;
+  --kok-accent: #c67139;
+  --kok-accent-soft: #f6a06b;
+}
+
+/* «Lys og moderne»: luftig og lys med hvite flater, dempet grønn aksent og
+   Manrope i overskriftene. Valgt under Meg › Utseende (se lib/theme.ts).
+   Bare farger, skrift og skygger byttes; mål og plassering er de samme.
+   Tekstfargene holder minst 4.5:1 mot bakgrunn og kort. */
+:root[data-theme="modern"] {
+  --color-bg: #f7f8f5;
+  --color-surface: #fcfdfb;
+  --color-card: #ffffff;
+  --color-text: #202824;
+  --color-text-soft: #5f6a62;
+  --color-line: #e0e6df;
+  --color-accent: #247a57;
+  --color-accent-2: #517460;
+  --color-on-accent: #ffffff;
+
+  --color-neutral-100: #fcfdfb;
+  --color-neutral-200: #eef2ed;
+  --color-neutral-300: #e0e6df;
+  --color-neutral-400: #c4cdc5;
+  --color-neutral-500: #97a29a;
+  --color-neutral-600: #6f7a72;
+  --color-neutral-700: #5f6a62;
+  --color-neutral-800: #3c463f;
+  --color-neutral-900: #202824;
+
+  --color-accent-100: #e8f4ed;
+  --color-accent-200: #d4eadd;
+  --color-accent-300: #a9d5bc;
+  --color-accent-400: #74ba95;
+  --color-accent-500: #3f9a70;
+  --color-accent-600: #247a57;
+  --color-accent-700: #1b6446;
+  --color-accent-800: #134d35;
+  --color-accent-900: #0b3223;
+
+  --color-accent-2-100: #eef3ef;
+  --color-accent-2-200: #e1eae3;
+  --color-accent-2-300: #c3d6c9;
+  --color-accent-2-400: #a1bdaa;
+  --color-accent-2-500: #83a58c;
+  --color-accent-2-600: #517460;
+  --color-accent-2-700: #415e4d;
+  --color-accent-2-800: #2e4437;
+  --color-accent-2-900: #1d2b22;
+
+  --font-heading: "Manrope", system-ui, sans-serif;
+  --font-heading-weight: 700;
+  --font-body: "DM Sans", system-ui, sans-serif;
+
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #21392b 8%, transparent);
+  --shadow-md: 0 3px 14px color-mix(in srgb, #21392b 10%, transparent);
+  --shadow-lg: 0 12px 32px color-mix(in srgb, #21392b 16%, transparent);
+
+  --kok-bg: #1f2622;
+  --kok-panel: #2b342e;
+  --kok-fg: #f1f4ef;
+  --kok-accent: #247a57;
+  --kok-accent-soft: #7fd1a8;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
