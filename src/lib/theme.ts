@@ -22,7 +22,7 @@ export const THEMES: { theme: Theme; name: string; description: string; swatches
     theme: 'modern',
     name: N('Lys og moderne'),
     description: N('Lyse flater, grønn aksent og enkel skrift.'),
-    swatches: ['#f7f8f5', '#247a57', '#83a58c'],
+    swatches: ['#eef1ec', '#247a57', '#b3452a'],
   },
 ]
 
@@ -30,12 +30,12 @@ export const DEFAULT_THEME: Theme = 'warm'
 export const STORAGE_KEY = 'kokeboka:utseende'
 
 // Fargen på statuslinjen i mobilen (meta theme-color) følger bakgrunnen.
-const THEME_COLOR: Record<Theme, string> = { warm: '#efe4d2', modern: '#f7f8f5' }
+const THEME_COLOR: Record<Theme, string> = { warm: '#efe4d2', modern: '#eef1ec' }
 
 // Skrifter som bare trengs i et annet tema enn standard, så de som bruker
 // standard ikke laster dem ned.
 const THEME_FONTS: Partial<Record<Theme, string>> = {
-  modern: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@600;700&display=swap',
+  modern: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap',
 }
 
 export function isTheme(value: unknown): value is Theme {
