@@ -10,6 +10,23 @@
   --color-accent-2: #5d6b3a;
   --color-on-accent: #fffaf3;
   --color-divider: var(--color-line);
+  /* Fargeflater bak ikonene på samlingskortene (forsiden) og etikettene
+     i en samling. */
+  --color-tint-0-bg: var(--color-accent-2-200);
+  --color-tint-0-fg: var(--color-accent-2-600);
+  --color-tint-1-bg: var(--color-accent-200);
+  --color-tint-1-fg: var(--color-accent-600);
+  --color-tint-2-bg: var(--color-neutral-200);
+  --color-tint-2-fg: var(--color-neutral-600);
+  --color-tag-tint-0-bg: var(--color-accent-100);
+  --color-tag-tint-0-fg: var(--color-accent-700);
+  --color-tag-tint-1-bg: var(--color-accent-2-100);
+  --color-tag-tint-1-fg: var(--color-accent-2-700);
+  --color-tag-tint-2-bg: var(--color-neutral-100);
+  --color-tag-tint-2-fg: var(--color-neutral-800);
+
+  /* Feltnavn i skjemaer og «Avbryt»-lenker. */
+  --color-label: var(--color-neutral-700);
 
   /* Tonal ramps — generated in OKLCH and pinned to the palette above:
      neutral 100/300/700/900 are paper/line/soft text/ink, and step 600 of
@@ -83,13 +100,16 @@
 /* «Lys og moderne»: luftig og lys med hvite flater, dempet grønn aksent og
    Manrope i overskriftene. Valgt under Meg › Utseende (se lib/theme.ts).
    Bare farger, skrift og skygger byttes; mål og plassering er de samme.
-   Tekstfargene holder minst 4.5:1 mot bakgrunn og kort. */
+   Tekstfargene holder minst 4.5:1 mot bakgrunn og kort; dempet tekst
+   (#434c46) er mørkere enn mockupen, siden den grå ble for svak. */
 :root[data-theme="modern"] {
   --color-bg: #f7f8f5;
   --color-surface: #fcfdfb;
   --color-card: #ffffff;
   --color-text: #202824;
-  --color-text-soft: #5f6a62;
+  --color-text-soft: #434c46;
+  /* Feltnavn skal være svarte: grått ble for svakt på de lyse flatene. */
+  --color-label: var(--color-text);
   --color-line: #e0e6df;
   --color-accent: #247a57;
   --color-accent-2: #517460;
@@ -101,12 +121,12 @@
   --color-neutral-400: #c4cdc5;
   --color-neutral-500: #97a29a;
   --color-neutral-600: #6f7a72;
-  --color-neutral-700: #5f6a62;
+  --color-neutral-700: #434c46;
   --color-neutral-800: #3c463f;
   --color-neutral-900: #202824;
 
-  --color-accent-100: #e8f4ed;
-  --color-accent-200: #d4eadd;
+  --color-accent-100: #edf4ef;
+  --color-accent-200: #dcebe1;
   --color-accent-300: #a9d5bc;
   --color-accent-400: #74ba95;
   --color-accent-500: #3f9a70;
@@ -115,15 +135,30 @@
   --color-accent-800: #134d35;
   --color-accent-900: #0b3223;
 
-  --color-accent-2-100: #eef3ef;
-  --color-accent-2-200: #e1eae3;
-  --color-accent-2-300: #c3d6c9;
+  --color-accent-2-100: #f1f1ed;
+  --color-accent-2-200: #e7e8e3;
+  --color-accent-2-300: #d3d6cf;
   --color-accent-2-400: #a1bdaa;
   --color-accent-2-500: #83a58c;
   --color-accent-2-600: #517460;
   --color-accent-2-700: #415e4d;
   --color-accent-2-800: #2e4437;
   --color-accent-2-900: #1d2b22;
+
+  /* Grønt brukes bare som aksent. Fargeflatene er dempede nøytrale toner
+     (stein, sand, dis) med mørke ikoner, så det ikke blir grønt overalt. */
+  --color-tint-0-bg: #eceee9;
+  --color-tint-0-fg: #3c463f;
+  --color-tint-1-bg: #f1ece4;
+  --color-tint-1-fg: #5b4d3d;
+  --color-tint-2-bg: #e6ebed;
+  --color-tint-2-fg: #3d4d55;
+  --color-tag-tint-0-bg: #eceee9;
+  --color-tag-tint-0-fg: #3c463f;
+  --color-tag-tint-1-bg: #f1ece4;
+  --color-tag-tint-1-fg: #5b4d3d;
+  --color-tag-tint-2-bg: #e6ebed;
+  --color-tag-tint-2-fg: #3d4d55;
 
   --font-heading: "Manrope", system-ui, sans-serif;
   --font-heading-weight: 700;
