@@ -1,6 +1,8 @@
 // Uker i ukesmenyen. En uke identifiseres av mandagen sin som 'YYYY-MM-DD'
 // (menu_days.week_start), regnet i lokal tid.
 
+import { getLang } from './i18n.ts'
+
 const MONTHS = [
   'januar', 'februar', 'mars', 'april', 'mai', 'juni',
   'juli', 'august', 'september', 'oktober', 'november', 'desember',
@@ -63,6 +65,13 @@ export function weekNumber(weekStart: string): number {
 export function weekRangeLabel(weekStart: string): string {
   const first = dayDate(weekStart, 0)
   const last = dayDate(weekStart, 6)
+  if (getLang() === 'en') {
+    // «12–18 October», «26 October–1 November»
+    const month = (date: Date) => date.toLocaleDateString('en-GB', { month: 'long' })
+    return first.getMonth() === last.getMonth()
+      ? `${first.getDate()}–${last.getDate()} ${month(last)}`
+      : `${first.getDate()} ${month(first)}–${last.getDate()} ${month(last)}`
+  }
   if (first.getMonth() === last.getMonth()) {
     return `${first.getDate()}.–${last.getDate()}. ${MONTHS[last.getMonth()]}`
   }

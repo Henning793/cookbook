@@ -1,3 +1,4 @@
+import { dayOfMonth, locale, t, tn } from '../lib/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Ellipsis } from 'lucide-react'
@@ -22,7 +23,7 @@ import { draftDishes, menuDayItems } from '../lib/menuDishes'
 import type { MenuDayDishes, PlannedDish } from '../lib/menuDishes'
 import { Login } from '../components/Login'
 import { FROM_MENU_STATE, menuRecipePath } from '../lib/menuServings'
-import { WEEKDAY_NAMES, dayPath } from '../lib/dayCooking'
+import { weekdayName, dayPath } from '../lib/dayCooking'
 import type { MenuDay } from '../types'
 
 const WEEKDAY_LABELS = ['Man', 'Tir', 'Ons', 'Tor', 'Fre', 'Lør', 'Søn']
@@ -146,7 +147,7 @@ export function UkesmenyPage() {
   // Bytter to dager: vises med en gang, lagres i bakgrunnen. Å bytte samme
   // par igjen er angre.
   function handleSwap(from: number, to: number, isUndo = false) {
-    const message = isUndo ? 'Byttet tilbake' : swapMessage(days, from, to)
+    const message = isUndo ? t('Byttet tilbake') : swapMessage(days, from, to)
     setDays((current) => swapDaysLocal(current, from, to))
     setFlash([from, to])
     window.setTimeout(() => setFlash([]), 1100)
@@ -154,7 +155,7 @@ export function UkesmenyPage() {
     pendingSaves.current += 1
     saveQueue.current = saveQueue.current
       .then(() => swapMenuDays(familyId, week, from, to))
-      .catch((err) => showNotice(`Kunne ikke bytte: ${errorMessage(err)}`, null))
+      .catch((err) => showNotice(t('Kunne ikke bytte: {error}', { error: errorMessage(err) }), null))
       .finally(() => {
         pendingSaves.current -= 1
         if (pendingSaves.current === 0) reload().catch(() => {})
@@ -204,7 +205,7 @@ export function UkesmenyPage() {
             <button
               type="button"
               className="ukesmeny-more-button"
-              aria-label="Flere valg for uken"
+              aria-label={t('Flere valg for uken')}
               aria-expanded={showMenu}
               onClick={() => setShowMenu((open) => !open)}
             >
@@ -222,7 +223,7 @@ export function UkesmenyPage() {
                       setShowCopy(true)
                     }}
                   >
-                    Kopier uken til …
+                    {t('Kopier uken til …')}
                   </button>
                   <button
                     type="button"
@@ -233,7 +234,7 @@ export function UkesmenyPage() {
                       setShowConfirm(true)
                     }}
                   >
-                    Tøm uken
+                    {t('Tøm uken')}
                   </button>
                 </div>
               </>
@@ -242,39 +243,39 @@ export function UkesmenyPage() {
         )}
       </nav>
 
-      <h1 className="oppskrift-title">Ukesmeny</h1>
+      <h1 className="oppskrift-title">{t('Ukesmeny')}</h1>
 
       <div className="ukesmeny-weekbar">
-        <button type="button" className="ukesmeny-weekbar-arrow" aria-label="Forrige uke" onClick={() => goToWeek(addWeeks(week, -1))}>
+        <button type="button" className="ukesmeny-weekbar-arrow" aria-label={t('Forrige uke')} onClick={() => goToWeek(addWeeks(week, -1))}>
           <ChevronLeft size={18} strokeWidth={2.5} aria-hidden="true" />
         </button>
         <div className="ukesmeny-weekbar-label" aria-live="polite">
           <span className="ukesmeny-weekbar-week">
-            Uke {weekNumber(week)}
-            {isThisWeek && <span className="ukesmeny-weekbar-now">Nå</span>}
+            {t('Uke {n}', { n: weekNumber(week) })}
+            {isThisWeek && <span className="ukesmeny-weekbar-now">{t('Nå')}</span>}
           </span>
           <span className="ukesmeny-weekbar-dates">{weekRangeLabel(week)}</span>
         </div>
-        <button type="button" className="ukesmeny-weekbar-arrow" aria-label="Neste uke" onClick={() => goToWeek(addWeeks(week, 1))}>
+        <button type="button" className="ukesmeny-weekbar-arrow" aria-label={t('Neste uke')} onClick={() => goToWeek(addWeeks(week, 1))}>
           <ChevronRight size={18} strokeWidth={2.5} aria-hidden="true" />
         </button>
       </div>
       {!isThisWeek && (
         <button type="button" className="ukesmeny-back-to-now" onClick={() => goToWeek(thisWeek)}>
-          {week < thisWeek ? 'Til denne uken →' : '← Til denne uken'}
+          {week < thisWeek ? t('Til denne uken →') : t('← Til denne uken')}
         </button>
       )}
 
       {loading ? (
-        <p className="status-message">Laster ukesmeny...</p>
+        <p className="status-message">{t('Laster ukesmeny...')}</p>
       ) : (
         <div className="ukesmeny-days">
           {WEEKDAY_LABELS.map((abbr, weekday) => {
             const day = dayFor(weekday)
             const label = (
               <>
-                {abbr}
-                <span className="ukesmeny-day-date">{dayDate(week, weekday).getDate()}.</span>
+                {t(abbr)}
+                <span className="ukesmeny-day-date">{dayOfMonth(dayDate(week, weekday).getDate())}</span>
               </>
             )
             const swapClasses = [
@@ -286,7 +287,7 @@ export function UkesmenyPage() {
             ].join(' ')
             const swapHint =
               swap.target === weekday ? (
-                <span className="ukesmeny-day-swap-hint">{isEmptyDay(day) ? 'Flytt hit' : 'Bytt hit'}</span>
+                <span className="ukesmeny-day-swap-hint">{isEmptyDay(day) ? t('Flytt hit') : t('Bytt hit')}</span>
               ) : null
             if (!day || !day.entry_type) {
               return (
@@ -298,7 +299,7 @@ export function UkesmenyPage() {
                   onClick={() => setEditingWeekday(weekday)}
                 >
                   <span className="ukesmeny-day-abbr">{label}</span>
-                  <span className="ukesmeny-day-empty-text">Legg til oppskrift eller skriv noe</span>
+                  <span className="ukesmeny-day-empty-text">{t('Legg til oppskrift eller skriv noe')}</span>
                   <span aria-hidden="true">+</span>
                   {swapHint}
                 </button>
@@ -328,7 +329,7 @@ export function UkesmenyPage() {
                   })
             const servingsChip = customServings !== null && (
               <span className={`ukesmeny-day-servings${sides.length > 0 ? ' ukesmeny-day-servings-multi' : ''}`}>
-                {customServings.toLocaleString('nb-NO')} {customServings === 1 ? 'porsjon' : 'porsjoner'}
+                {tn(customServings, '{n} porsjon', '{n} porsjoner')}
               </span>
             )
             return (
@@ -346,7 +347,7 @@ export function UkesmenyPage() {
                       <span className="ukesmeny-day-title">
                         {main.title}
                         {mainDish.own && (
-                          <span className="ukesmeny-day-side-own"> · {mainDish.servings.toLocaleString('nb-NO')}</span>
+                          <span className="ukesmeny-day-side-own"> · {mainDish.servings.toLocaleString(locale())}</span>
                         )}
                         {sides.length === 0 && servingsChip}
                       </span>
@@ -357,8 +358,8 @@ export function UkesmenyPage() {
                       onClick={openDay}
                     >
                       <span className="ukesmeny-day-abbr">{label}</span>
-                      <span className="ukesmeny-day-title">{main?.title ?? 'Slettet oppskrift'}</span>
-                      {main && <span className="ukesmeny-day-freetext-tag">fritekst</span>}
+                      <span className="ukesmeny-day-title">{main?.title ?? t('Slettet oppskrift')}</span>
+                      {main && <span className="ukesmeny-day-freetext-tag">{t('fritekst')}</span>}
                     </div>
                   )}
                   {sides.map((item, index) =>
@@ -371,7 +372,7 @@ export function UkesmenyPage() {
                       >
                         {item.title}
                         {item.dish.own && (
-                          <span className="ukesmeny-day-side-own"> · {item.dish.servings.toLocaleString('nb-NO')}</span>
+                          <span className="ukesmeny-day-side-own"> · {item.dish.servings.toLocaleString(locale())}</span>
                         )}
                       </button>
                     ) : (
@@ -391,10 +392,10 @@ export function UkesmenyPage() {
                   type="button"
                   data-swap-ignore
                   className="ukesmeny-day-edit"
-                  aria-label={`Rediger ${WEEKDAY_NAMES[weekday].toLowerCase()}`}
+                  aria-label={t('Rediger {day}', { day: weekdayName(weekday, true) })}
                   onClick={() => setEditingWeekday(weekday)}
                 >
-                  Rediger
+                  {t('Rediger')}
                 </button>
               </div>
             )
@@ -416,7 +417,7 @@ export function UkesmenyPage() {
                 handleSwap(a, b, true)
               }}
             >
-              Angre
+              {t('Angre')}
             </button>
           )}
         </div>
@@ -424,11 +425,11 @@ export function UkesmenyPage() {
 
       {editingWeekday !== null && (() => {
         const editingDay = dayFor(editingWeekday)
-        const dayName = WEEKDAY_NAMES[editingWeekday].toLowerCase()
+        const dayName = weekdayName(editingWeekday, true)
         return (
           <RecipePickerDialog
-            title={editingDay?.entry_type ? `Rediger ${dayName}` : `Velg for ${dayName}`}
-            submitLabel={editingDay?.entry_type ? 'Lagre' : `Legg til ${dayName}`}
+            title={editingDay?.entry_type ? t('Rediger {day}', { day: dayName }) : t('Velg for {day}', { day: dayName })}
+            submitLabel={editingDay?.entry_type ? t('Lagre') : t('Legg til {day}', { day: dayName })}
             recipes={recipes}
             initialDishes={draftDishes(editingDay)}
             initialServings={editingDay?.servings}
@@ -448,7 +449,7 @@ export function UkesmenyPage() {
           onCopied={(to) => {
             setShowCopy(false)
             goToWeek(to)
-            showNotice(`Uke ${weekNumber(week)} er kopiert til uke ${weekNumber(to)}`, null)
+            showNotice(t('Uke {from} er kopiert til uke {to}', { from: weekNumber(week), to: weekNumber(to) }), null)
           }}
         />
       )}
@@ -456,18 +457,18 @@ export function UkesmenyPage() {
       {showConfirm && (
         <div className="del-dialog-backdrop" onClick={() => !busy && setShowConfirm(false)}>
           <div className="del-dialog-sheet" onClick={(e) => e.stopPropagation()}>
-            <h2 className="del-dialog-title">{isThisWeek ? 'Tømme denne uken?' : `Tømme uke ${weekNumber(week)}?`}</h2>
+            <h2 className="del-dialog-title">{isThisWeek ? t('Tømme denne uken?') : t('Tømme uke {n}?', { n: weekNumber(week) })}</h2>
             <p className="del-dialog-body">
               {isThisWeek
-                ? 'Dette tømmer alle dagene denne uken og handlelisten. Egne varer blir stående, og faste kjøp legges til. Du kan ikke angre.'
-                : `Alle dagene i uke ${weekNumber(week)} blir tomme. Du kan ikke angre.`}
+                ? t('Dette tømmer alle dagene denne uken og handlelisten. Egne varer blir stående, og faste kjøp legges til. Du kan ikke angre.')
+                : t('Alle dagene i uke {n} blir tomme. Du kan ikke angre.', { n: weekNumber(week) })}
             </p>
             <div className="del-dialog-actions">
               <button type="button" className="del-dialog-cancel" onClick={() => setShowConfirm(false)} disabled={busy}>
-                Avbryt
+                {t('Avbryt')}
               </button>
               <button type="button" className="del-dialog-submit" onClick={handleClearWeek} disabled={busy}>
-                {busy ? 'Tømmer...' : 'Tøm uken'}
+                {busy ? t('Tømmer...') : t('Tøm uken')}
               </button>
             </div>
           </div>

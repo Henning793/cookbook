@@ -1,8 +1,9 @@
+import { locale, t } from '../lib/i18n'
 import { Timer } from 'lucide-react'
 import { formatDuration, guessStepSeconds, timerOverride } from '../lib/stepTimer'
 
 function minutesText(seconds: number): string {
-  return (Math.round((seconds / 60) * 10) / 10).toLocaleString('nb-NO')
+  return (Math.round((seconds / 60) * 10) / 10).toLocaleString(locale())
 }
 
 // Nedtelling for ett steg i redigeringsskjemaet. Har steget en tid (gjettet
@@ -29,7 +30,7 @@ export function StepTimerField({
   if (!open) {
     if (seconds != null) {
       return (
-        <button type="button" className="step-timer-chip" onClick={onOpen} aria-label={`Nedtelling ${formatDuration(seconds)}, endre`}>
+        <button type="button" className="step-timer-chip" onClick={onOpen} aria-label={t('Nedtelling {time}, endre', { time: formatDuration(seconds) })}>
           <Timer size={14} strokeWidth={2.5} aria-hidden="true" />
           {formatDuration(seconds)}
         </button>
@@ -40,7 +41,7 @@ export function StepTimerField({
       return (
         <button type="button" className="step-timer-chip step-timer-chip-off" onClick={onOpen}>
           <Timer size={14} strokeWidth={2.5} aria-hidden="true" />
-          Ingen nedtelling
+          {t('Ingen nedtelling')}
         </button>
       )
     }
@@ -51,7 +52,7 @@ export function StepTimerField({
     <div className="step-timer-field">
       <label className="step-timer-label">
         <Timer size={14} strokeWidth={2.5} aria-hidden="true" />
-        Nedtelling
+        {t('Nedtelling')}
         <input
           type="number"
           inputMode="decimal"
@@ -72,12 +73,12 @@ export function StepTimerField({
             }
           }}
         />
-        min
+        {t('min')}
       </label>
-      {override === undefined && guess != null && <span className="step-timer-hint">fra teksten</span>}
+      {override === undefined && guess != null && <span className="step-timer-hint">{t('fra teksten')}</span>}
       {override === null ? (
         <button type="button" className="step-timer-link" onClick={() => onChange(undefined)}>
-          Bruk tiden fra teksten
+          {t('Bruk tiden fra teksten')}
         </button>
       ) : (
         (override !== undefined || guess != null) && (
@@ -89,12 +90,12 @@ export function StepTimerField({
               onClose()
             }}
           >
-            Fjern
+            {t('Fjern')}
           </button>
         )
       )}
       <button type="button" className="step-timer-link" onClick={onClose}>
-        Ferdig
+        {t('Ferdig')}
       </button>
     </div>
   )

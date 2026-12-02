@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { useEffect, useRef, useState, type ReactNode, type PointerEvent as ReactPointerEvent } from 'react'
 import { CalendarPlus } from 'lucide-react'
 
@@ -125,11 +126,11 @@ export function SwipeToMenuRow({ title, onClick, onAddToMenu, children }: Props)
       <button
         type="button"
         className="samling-swipe-action"
-        aria-label={`Legg ${title} i ukesmenyen`}
+        aria-label={t('Legg {title} i ukesmenyen', { title })}
         onClick={onAddToMenu}
       >
         <CalendarPlus size={20} strokeWidth={2} aria-hidden="true" />
-        Ukesmeny
+        {t('Ukesmeny')}
       </button>
       <button
         type="button"

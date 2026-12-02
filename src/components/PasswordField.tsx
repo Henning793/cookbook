@@ -1,5 +1,6 @@
 import { useState, type InputHTMLAttributes } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
+import { t } from '../lib/i18n'
 
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>
 
@@ -13,7 +14,7 @@ export function PasswordField(props: Props) {
       <button
         type="button"
         className="password-toggle"
-        aria-label={visible ? 'Skjul passord' : 'Vis passord'}
+        aria-label={visible ? t('Skjul passord') : t('Vis passord')}
         aria-pressed={visible}
         onClick={() => setVisible((v) => !v)}
       >

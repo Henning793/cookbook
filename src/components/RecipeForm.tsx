@@ -1,3 +1,5 @@
+import { tagLabel } from '../lib/tags'
+import { t } from '../lib/i18n'
 import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { StepTimerField } from './StepTimerField'
 import { stripTimerMarker, timerOverride, withTimerOverride } from '../lib/stepTimer'
@@ -320,7 +322,7 @@ export function RecipeForm({
     if (!isTechnique && servingsInput.trim() !== '') {
       const parsed = Number(servingsInput.replace(',', '.'))
       if (Number.isNaN(parsed) || parsed <= 0) {
-        setError('Antall porsjoner må være et tall større enn 0')
+        setError(t('Antall porsjoner må være et tall større enn 0'))
         return
       }
       servings = Math.round(parsed * 10) / 10
@@ -335,12 +337,12 @@ export function RecipeForm({
 
     const totalRows = filledGroups.reduce((sum, group) => sum + group.rows.length, 0)
     if (!isTechnique && totalRows === 0) {
-      setError('Legg til minst én ingrediens')
+      setError(t('Legg til minst én ingrediens'))
       return
     }
     const emptyComponent = filledGroups.slice(1).find((group) => group.rows.length === 0)
     if (emptyComponent) {
-      setError(`Komponenten «${emptyComponent.name?.trim() || 'uten navn'}» trenger minst én ingrediens`)
+      setError(t('Komponenten «{name}» trenger minst én ingrediens', { name: emptyComponent.name?.trim() || t('uten navn') }))
       return
     }
 
@@ -385,7 +387,7 @@ export function RecipeForm({
         servings,
       })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Noe gikk galt')
+      setError(err instanceof Error ? t(err.message) : t('Noe gikk galt'))
     } finally {
       setSaving(false)
     }
@@ -426,7 +428,7 @@ export function RecipeForm({
               }}
             >
               {name}
-              {technique && <span className="step-mention-kind">Teknikk</span>}
+              {technique && <span className="step-mention-kind">{t('Teknikk')}</span>}
             </button>
           </li>
         ))}
@@ -455,7 +457,7 @@ export function RecipeForm({
         <input
           className="ingredient-name"
           required={!isTechnique}
-          placeholder={isTechnique ? 'Utstyr eller råvare' : 'Ingrediens, f.eks. løk'}
+          placeholder={isTechnique ? t('Utstyr eller råvare') : t('Ingrediens, f.eks. løk')}
           value={row.name}
           onChange={(e) => updateIngredientRow(groupIndex, rowIndex, { name: e.target.value })}
         />
@@ -464,7 +466,7 @@ export function RecipeForm({
           type="number"
           min="0"
           step="any"
-          placeholder="Mengde"
+          placeholder={t('Mengde')}
           value={row.amount}
           onChange={(e) => updateIngredientRow(groupIndex, rowIndex, { amount: e.target.value })}
         />
@@ -472,7 +474,7 @@ export function RecipeForm({
           <button
             type="button"
             className="ingredient-unit-chip"
-            aria-label="Rediger egendefinert enhet"
+            aria-label={t('Rediger egendefinert enhet')}
             onClick={() => setCustomUnitTarget({ group: groupIndex, row: rowIndex })}
           >
             <span className="ingredient-unit-chip-text">{row.customUnit || '–'}</span>
@@ -493,14 +495,14 @@ export function RecipeForm({
                 {unit}
               </option>
             ))}
-            <option value="annet">annet</option>
+            <option value="annet">{t('annet')}</option>
           </select>
         )}
         <div className="row-actions">
           <button
             type="button"
             className="row-remove"
-            aria-label="Fjern ingrediens"
+            aria-label={t('Fjern ingrediens')}
             onClick={() => removeIngredientRow(groupIndex, rowIndex)}
           >
             ✕
@@ -515,14 +517,14 @@ export function RecipeForm({
     <form className="add-recipe-form" onSubmit={handleSubmit}>
       <h2>{heading}</h2>
 
-      <div className="kind-switch" role="group" aria-label="Type">
+      <div className="kind-switch" role="group" aria-label={t('Type')}>
         <button
           type="button"
           className={isTechnique ? 'kind-switch-option' : 'kind-switch-option kind-switch-option-active'}
           aria-pressed={!isTechnique}
           onClick={() => onKindChange('recipe')}
         >
-          Oppskrift
+          {t('Oppskrift')}
         </button>
         <button
           type="button"
@@ -530,11 +532,11 @@ export function RecipeForm({
           aria-pressed={isTechnique}
           onClick={() => onKindChange('technique')}
         >
-          Teknikk
+          {t('Teknikk')}
         </button>
       </div>
 
-      <label htmlFor="title">Tittel</label>
+      <label htmlFor="title">{t('Tittel')}</label>
       <input
         id="title"
         required
@@ -543,7 +545,7 @@ export function RecipeForm({
       />
 
       <label htmlFor="description">
-        {isTechnique ? 'Hva er det, og når bruker du det? (valgfritt)' : 'Beskrivelse (valgfritt)'}
+        {isTechnique ? t('Hva er det, og når bruker du det? (valgfritt)') : t('Beskrivelse (valgfritt)')}
       </label>
       <div className="step-input description-input">
         <textarea
@@ -552,8 +554,8 @@ export function RecipeForm({
           ref={descriptionRef}
           placeholder={
             isTechnique
-              ? 'En kort forklaring av teknikken'
-              : 'En kort beskrivelse av retten. Skriv @ for å lenke til en annen oppskrift.'
+              ? t('En kort forklaring av teknikken')
+              : t('En kort beskrivelse av retten. Skriv @ for å lenke til en annen oppskrift.')
           }
           value={description}
           onChange={(e) => {
@@ -563,12 +565,12 @@ export function RecipeForm({
           onKeyDown={(e) => handleStepKeyDown(DESCRIPTION, e)}
           onBlur={() => setMention(null)}
         />
-        {renderMentionList(DESCRIPTION, 'Oppskrifter')}
+        {renderMentionList(DESCRIPTION, t('Oppskrifter'))}
       </div>
 
       {!isTechnique && (
         <>
-          <label htmlFor="servings">Antall porsjoner</label>
+          <label htmlFor="servings">{t('Antall porsjoner')}</label>
           <input
             id="servings"
             type="number"
@@ -581,7 +583,7 @@ export function RecipeForm({
         </>
       )}
 
-      <label>{isTechnique ? 'Du trenger (valgfritt)' : 'Ingredienser'}</label>
+      <label>{isTechnique ? t('Du trenger (valgfritt)') : t('Ingredienser')}</label>
       {(groups[0].rows.length > 0 || ingredientDrag.dragging) && (
         <div
           className={
@@ -597,10 +599,10 @@ export function RecipeForm({
       )}
       <div className="row-add-group">
         <button type="button" className="row-add" onClick={() => addIngredientRow(0)}>
-          {isTechnique ? '+ Legg til rad' : '+ Legg til ingrediens'}
+          {isTechnique ? t('+ Legg til rad') : t('+ Legg til ingrediens')}
         </button>
         <button type="button" className="row-add" onClick={addComponent}>
-          + Legg til komponent
+          {t('+ Legg til komponent')}
         </button>
       </div>
 
@@ -624,8 +626,8 @@ export function RecipeForm({
               <input
                 className="ingredient-heading-input"
                 required
-                aria-label="Navn på komponent"
-                placeholder="Komponent, f.eks. Marinade"
+                aria-label={t('Navn på komponent')}
+                placeholder={t('Komponent, f.eks. Marinade')}
                 value={group.name ?? ''}
                 onChange={(e) => renameComponent(groupIndex, e.target.value)}
               />
@@ -633,7 +635,7 @@ export function RecipeForm({
                 <button
                   type="button"
                   className="row-remove"
-                  aria-label="Fjern komponent"
+                  aria-label={t('Fjern komponent')}
                   onClick={() => removeComponent(groupIndex)}
                 >
                   ✕
@@ -652,21 +654,21 @@ export function RecipeForm({
               {group.rows.map((row, rowIndex) => renderIngredientRow(groupIndex, rowIndex, row))}
             </div>
             <button type="button" className="row-add" onClick={() => addIngredientRow(groupIndex)}>
-              + Legg til ingrediens i {group.name?.trim() || 'komponenten'}
+              {t('+ Legg til ingrediens i {name}', { name: group.name?.trim() || t('komponenten') })}
             </button>
           </div>
         )
       })}
       </div>
 
-      <label>Fremgangsmåte</label>
+      <label>{t('Fremgangsmåte')}</label>
       {(!isTechnique || componentNames.length > 0) && (
         <details className="step-mention-hint">
-          <summary>Koble et steg med @</summary>
+          <summary>{t('Koble et steg med @')}</summary>
           <p>
             {isTechnique
-              ? 'Skriv @ og navnet på en komponent i et steg, for eksempel @Saus. Da viser kokemodus bare ingrediensene og mengdene fra den komponenten i det steget.'
-              : 'Skriv @ og navnet på en komponent i et steg, for eksempel @Saus. Da viser kokemodus bare ingrediensene og mengdene fra den komponenten i det steget. Skriv @ og navnet på en teknikk for å lenke til den.'}
+              ? t('Skriv @ og navnet på en komponent i et steg, for eksempel @Saus. Da viser kokemodus bare ingrediensene og mengdene fra den komponenten i det steget.')
+              : t('Skriv @ og navnet på en komponent i et steg, for eksempel @Saus. Da viser kokemodus bare ingrediensene og mengdene fra den komponenten i det steget. Skriv @ og navnet på en teknikk for å lenke til den.')}
           </p>
         </details>
       )}
@@ -692,7 +694,7 @@ export function RecipeForm({
                 onKeyDown={(e) => handleStepKeyDown(index, e)}
                 onBlur={() => setMention(null)}
               />
-              {renderMentionList(index, 'Komponenter og teknikker')}
+              {renderMentionList(index, t('Komponenter og teknikker'))}
               <StepTimerField
                 step={step}
                 open={openTimer === index}
@@ -705,7 +707,7 @@ export function RecipeForm({
               <button
                 type="button"
                 className="row-remove"
-                aria-label="Fjern steg"
+                aria-label={t('Fjern steg')}
                 onClick={() => {
                   setOpenTimer(null)
                   removeStep(index)
@@ -719,13 +721,13 @@ export function RecipeForm({
         ))}
       </div>
       <button type="button" className="row-add" onClick={addStep}>
-        + Legg til steg
+        {t('+ Legg til steg')}
       </button>
 
       {!isTechnique && (
         <>
           <label id="tags-label" ref={tagLabelRef} className={showTagError ? 'field-label-invalid' : undefined}>
-            Etiketter (velg minst én)
+            {t('Etiketter (velg minst én)')}
           </label>
           <div
             className={showTagError ? 'tag-picker tag-picker-invalid' : 'tag-picker'}
@@ -747,20 +749,20 @@ export function RecipeForm({
                   {selected && (
                     <Check size={12} strokeWidth={2.75} className="tag-option-check" aria-hidden="true" />
                   )}
-                  {tag}
+                  {tagLabel(tag)}
                 </button>
               )
             })}
           </div>
           {showTagError && (
             <p className="error field-error" id="tags-error" role="alert">
-              Du må velge minst én etikett før oppskriften kan lagres.
+              {t('Du må velge minst én etikett før oppskriften kan lagres.')}
             </p>
           )}
           <div className="tag-add-row">
             <input
               ref={customTagInputRef}
-              placeholder="Legg til egen etikett"
+              placeholder={t('Legg til egen etikett')}
               value={customTagInput}
               onChange={(e) => setCustomTagInput(e.target.value)}
               onKeyDown={(e) => {
@@ -771,7 +773,7 @@ export function RecipeForm({
               }}
             />
             <button type="button" className="row-add" onClick={addCustomTag}>
-              + Legg til
+              {t('+ Legg til')}
             </button>
           </div>
         </>
@@ -785,8 +787,8 @@ export function RecipeForm({
           {imageFile
             ? imageFile.name
             : initial
-              ? 'Nytt bilde (valgfritt, beholder eksisterende hvis tomt)'
-              : 'Legg til bilde'}
+              ? t('Nytt bilde (valgfritt, beholder eksisterende hvis tomt)')
+              : t('Legg til bilde')}
         </span>
         <input
           id="image"
@@ -801,7 +803,7 @@ export function RecipeForm({
 
       <div className="form-actions">
         <button type="button" onClick={onCancel} disabled={saving}>
-          Avbryt
+          {t('Avbryt')}
         </button>
         {!saveAtBottom && (
           <button type="submit" disabled={saving}>
@@ -820,7 +822,7 @@ export function RecipeForm({
 
       {onDelete && (
         <button type="button" className="delete-recipe-button" onClick={onDelete} disabled={saving}>
-          {isTechnique ? 'Slett teknikk' : 'Slett oppskrift'}
+          {isTechnique ? t('Slett teknikk') : t('Slett oppskrift')}
         </button>
       )}
     </form>

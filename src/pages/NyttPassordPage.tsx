@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
@@ -24,7 +25,7 @@ export function NyttPassordPage() {
 
     if (password !== passwordConfirm) {
       setStatus('error')
-      setErrorMessage('Passordene er ikke like. Skriv det samme passordet i begge feltene.')
+      setErrorMessage(t('Passordene er ikke like. Skriv det samme passordet i begge feltene.'))
       return
     }
 
@@ -36,8 +37,8 @@ export function NyttPassordPage() {
       setStatus('error')
       setErrorMessage(
         error.code === 'same_password'
-          ? 'Det nye passordet må være forskjellig fra det gamle.'
-          : 'Kunne ikke lagre passordet: ' + error.message
+          ? t('Det nye passordet må være forskjellig fra det gamle.')
+          : t('Kunne ikke lagre passordet: {error}', { error: error.message })
       )
       return
     }
@@ -52,12 +53,12 @@ export function NyttPassordPage() {
     <div className="page landing-page">
       <div className="landing-hero">
         <img className="landing-icon" src="/icons/icon-192.png" alt="" width={72} height={72} />
-        <h1 className="hjem-title">Nytt passord</h1>
+        <h1 className="hjem-title">{t('Nytt passord')}</h1>
       </div>
 
       {session ? (
         <form className="login-form" onSubmit={handleSubmit}>
-          <label htmlFor="new-password">Nytt passord</label>
+          <label htmlFor="new-password">{t('Nytt passord')}</label>
           <PasswordField
             id="new-password"
             required
@@ -66,7 +67,7 @@ export function NyttPassordPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
-          <label htmlFor="new-password-confirm">Gjenta passord</label>
+          <label htmlFor="new-password-confirm">{t('Gjenta passord')}</label>
           <PasswordField
             id="new-password-confirm"
             required
@@ -76,18 +77,17 @@ export function NyttPassordPage() {
             onChange={(e) => setPasswordConfirm(e.target.value)}
           />
           <button type="submit" disabled={status === 'sending'}>
-            {status === 'sending' ? 'Lagrer...' : 'Lagre nytt passord'}
+            {status === 'sending' ? t('Lagrer...') : t('Lagre nytt passord')}
           </button>
           {status === 'error' && <p className="error">{errorMessage}</p>}
         </form>
       ) : (
         <div className="login-form">
           <p className="login-message">
-            Lenken er utløpt eller allerede brukt. Be om en ny lenke under «Glemt passord?» på
-            innloggingssiden.
+            {t('Lenken er utløpt eller allerede brukt. Be om en ny lenke under «Glemt passord?» på innloggingssiden.')}
           </p>
           <button type="button" className="nav-link" onClick={() => navigate('/', { replace: true })}>
-            Til innlogging
+            {t('Til innlogging')}
           </button>
         </div>
       )}

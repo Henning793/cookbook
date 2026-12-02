@@ -1,3 +1,4 @@
+import { locale, t } from '../lib/i18n'
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Check, ChevronLeft, Timer } from 'lucide-react'
 import { useApp } from '../context/AppContext'
@@ -8,7 +9,7 @@ import { useMenuDay } from '../components/useMenuDay'
 import { menuDayItems, sharedServings } from '../lib/menuDishes'
 import { isFromMenu } from '../lib/menuServings'
 import {
-  WEEKDAY_NAMES,
+  weekdayName,
   dayKokemodusPath,
   dishProgress,
   dishTimerLabel,
@@ -18,7 +19,7 @@ import {
 import { FROM_RECIPE_STATE } from '../lib/kokemodusExit'
 
 function formatNumber(value: number) {
-  return value.toLocaleString('nb-NO')
+  return value.toLocaleString(locale())
 }
 
 // Egen side for en dag i ukesmenyen med flere oppskrifter: én fane per
@@ -44,7 +45,7 @@ export function DagPage() {
     <nav className="nav-bar">
       <button type="button" className="nav-link" onClick={goBack}>
         <ChevronLeft size={14} strokeWidth={2.75} aria-hidden="true" />
-        Ukesmeny
+        {t('Ukesmeny')}
       </button>
     </nav>
   )
@@ -96,7 +97,7 @@ export function DagPage() {
   return (
     <div className="page dag-page">
       {backButton}
-      <p className="dag-kicker">{WEEKDAY_NAMES[weekday]}</p>
+      <p className="dag-kicker">{weekdayName(weekday)}</p>
       <h1 className="dag-title">{shared != null ? `Middag for ${formatNumber(shared)}` : 'Middag'}</h1>
 
       {dishes.length > 0 && (
@@ -121,11 +122,11 @@ export function DagPage() {
                   </span>
                 ) : tabProgress?.kind === 'step' ? (
                   <span className="dag-tab-status">
-                    Steg {tabProgress.stepIndex + 1}/{dish.recipe.steps.length}
+                    {t('Steg {step}/{total}', { step: tabProgress.stepIndex + 1, total: dish.recipe.steps.length })}
                   </span>
                 ) : tabProgress?.kind === 'done' ? (
                   <span className="dag-tab-status">
-                    <Check size={11} strokeWidth={3} aria-hidden="true" /> Ferdig
+                    <Check size={11} strokeWidth={3} aria-hidden="true" /> {t('Ferdig')}
                   </span>
                 ) : null}
               </button>
@@ -136,7 +137,7 @@ export function DagPage() {
 
       {freetexts.length > 0 && (
         <p className="dag-also">
-          Også: <b>{freetexts.join(', ')}</b>
+          {t('Også:')} <b>{freetexts.join(', ')}</b>
         </p>
       )}
 
@@ -155,13 +156,13 @@ export function DagPage() {
             disabled={selected.recipe.steps.length === 0}
             onClick={startCooking}
           >
-            {progress?.kind === 'step' ? 'Fortsett kokemodus' : 'Start kokemodus'}
+            {progress?.kind === 'step' ? t('Fortsett kokemodus') : t('Start kokemodus')}
           </button>
 
           <RecipeContent recipe={selected.recipe} scaleFactor={selected.servings / selected.base} />
         </div>
       ) : (
-        <p className="status-message">Dagen har ingen oppskrifter.</p>
+        <p className="status-message">{t('Dagen har ingen oppskrifter.')}</p>
       )}
     </div>
   )

@@ -1,3 +1,4 @@
+import { t, tn } from '../lib/i18n'
 import { useEffect, useState } from 'react'
 import { copyMenuWeek, listMenuDaysBetween } from '../lib/menuDays'
 import { addWeeks, copyTargetWeeks, currentWeekStart, weekNumber, weekRangeLabel } from '../lib/menuWeeks'
@@ -41,7 +42,7 @@ export function CopyWeekDialog({ familyId, from, onClose, onCopied }: Props) {
       await copyMenuWeek(familyId, from, selected)
       onCopied(selected)
     } catch (err) {
-      setError(`Kunne ikke kopiere: ${errorMessage(err)}`)
+      setError(t('Kunne ikke kopiere: {error}', { error: errorMessage(err) }))
       setBusy(false)
     }
   }
@@ -51,9 +52,9 @@ export function CopyWeekDialog({ familyId, from, onClose, onCopied }: Props) {
   return (
     <div className="del-dialog-backdrop" onClick={() => !busy && onClose()}>
       <div className="del-dialog-sheet" onClick={(e) => e.stopPropagation()}>
-        <h2 className="del-dialog-title">Kopier uke {weekNumber(from)}</h2>
-        <p className="del-dialog-body">Middagene og porsjonene kopieres til uken du velger.</p>
-        <div className="copy-week-options" role="radiogroup" aria-label="Kopier til">
+        <h2 className="del-dialog-title">{t('Kopier uke {n}', { n: weekNumber(from) })}</h2>
+        <p className="del-dialog-body">{t('Middagene og porsjonene kopieres til uken du velger.')}</p>
+        <div className="copy-week-options" role="radiogroup" aria-label={t('Kopier til')}>
           {weeks.map((week) => {
             const count = planned?.get(week) ?? 0
             return (
@@ -68,15 +69,15 @@ export function CopyWeekDialog({ familyId, from, onClose, onCopied }: Props) {
                 <span className="copy-week-radio" aria-hidden="true" />
                 <span className="copy-week-text">
                   <span className="copy-week-title">
-                    Uke {weekNumber(week)}
-                    {week === thisWeek && ' · denne uken'}
+                    {t('Uke {n}', { n: weekNumber(week) })}
+                    {week === thisWeek && t(' · denne uken')}
                   </span>
                   <span className="copy-week-sub">
                     {weekRangeLabel(week)}
                     {planned &&
                       (count > 0
-                        ? ` · ${count} ${count === 1 ? 'dag er planlagt og blir' : 'dager er planlagt og blir'} overskrevet`
-                        : ' · tom')}
+                        ? tn(count, ' · {n} dag er planlagt og blir overskrevet', ' · {n} dager er planlagt og blir overskrevet')
+                        : t(' · tom'))}
                   </span>
                 </span>
               </button>
@@ -86,10 +87,10 @@ export function CopyWeekDialog({ familyId, from, onClose, onCopied }: Props) {
         {error && <p className="del-dialog-body">{error}</p>}
         <div className="del-dialog-actions">
           <button type="button" className="del-dialog-cancel" onClick={onClose} disabled={busy}>
-            Avbryt
+            {t('Avbryt')}
           </button>
           <button type="button" className="del-dialog-submit" onClick={handleCopy} disabled={busy}>
-            {busy ? 'Kopierer...' : 'Kopier'}
+            {busy ? t('Kopierer...') : t('Kopier')}
           </button>
         </div>
       </div>

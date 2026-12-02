@@ -1,3 +1,4 @@
+import { N, t } from '../lib/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { X } from 'lucide-react'
@@ -17,14 +18,14 @@ import { DEFAULT_SHOPPING_RANGE, rangeEnd, rangeEndLabel, type ShoppingRange } f
 const TABS: { kind: StandingKind; label: string; description: string }[] = [
   {
     kind: 'always_home',
-    label: 'Alltid hjemme',
-    description: 'Legg til varer du alltid har hjemme, så blir handlelisten kortere.',
+    label: N('Alltid hjemme'),
+    description: N('Legg til varer du alltid har hjemme, så blir handlelisten kortere.'),
   },
   {
     kind: 'weekly',
-    label: 'Faste kjøp',
+    label: N('Faste kjøp'),
     description:
-      'Legg til varer du kjøper hver uke, så dukker de opp på handlelisten når du oppretter en ny ukesmeny.',
+      N('Legg til varer du kjøper hver uke, så dukker de opp på handlelisten når du oppretter en ny ukesmeny.'),
   },
 ]
 
@@ -74,7 +75,7 @@ export function FasteVarerPage() {
     if (!session) return
     getShoppingRange()
       .then(setRange)
-      .catch((err) => setRangeError(err instanceof Error ? err.message : 'Noe gikk galt'))
+      .catch((err) => setRangeError(err instanceof Error ? t(err.message) : t('Noe gikk galt')))
   }, [session])
 
   useEffect(() => {
@@ -85,7 +86,7 @@ export function FasteVarerPage() {
         setLoading(false)
       })
       .catch((err) => {
-        setError(err instanceof Error ? err.message : 'Noe gikk galt')
+        setError(err instanceof Error ? t(err.message) : t('Noe gikk galt'))
         setLoading(false)
       })
   }, [familyId, familyLoading, session])
@@ -95,7 +96,7 @@ export function FasteVarerPage() {
       <div className="page faste-varer-page">
         <nav className="nav-bar">
           <button type="button" className="nav-link" onClick={() => navigate('/handleliste')}>
-            Ferdig
+            {t('Ferdig')}
           </button>
         </nav>
         <Login />
@@ -103,7 +104,7 @@ export function FasteVarerPage() {
     )
   }
 
-  const tab = TABS.find((t) => t.kind === activeKind)!
+  const tab = TABS.find((option) => option.kind === activeKind)!
   const isWeekly = range !== 'month'
 
   // Lagres med en gang, som resten av handlelisten.
@@ -116,7 +117,7 @@ export function FasteVarerPage() {
       await setShoppingRange(next)
     } catch (err) {
       setRange(previous)
-      setRangeError(err instanceof Error ? err.message : 'Noe gikk galt')
+      setRangeError(err instanceof Error ? t(err.message) : t('Noe gikk galt'))
     }
   }
   const activeItems = items[activeKind]
@@ -128,8 +129,8 @@ export function FasteVarerPage() {
   }
 
   function errorMessage(err: unknown) {
-    const message = err instanceof Error ? err.message : 'Noe gikk galt'
-    return message.includes('duplicate') ? 'Varen ligger allerede i listen.' : message
+    const message = err instanceof Error ? err.message : t('Noe gikk galt')
+    return message.includes('duplicate') ? t('Varen ligger allerede i listen.') : t(message)
   }
 
   // Lagrer det som står i den nye linjen nå: oppretter varen første gang,
@@ -227,7 +228,7 @@ export function FasteVarerPage() {
         [activeKind]: current[activeKind].filter((item) => item.id !== id),
       }))
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Noe gikk galt')
+      setError(err instanceof Error ? t(err.message) : t('Noe gikk galt'))
     } finally {
       setBusy(false)
     }
@@ -237,15 +238,15 @@ export function FasteVarerPage() {
     <div className="page faste-varer-page">
       <nav className="nav-bar">
         <button type="button" className="nav-link" onClick={() => navigate('/handleliste')}>
-          Ferdig
+          {t('Ferdig')}
         </button>
       </nav>
 
-      <h1 className="oppskrift-title">Personaliser handlelisten</h1>
+      <h1 className="oppskrift-title">{t('Personaliser handlelisten')}</h1>
 
       <section className="handleliste-range" aria-labelledby="handleliste-range-title">
         <h2 className="handleliste-range-title" id="handleliste-range-title">
-          Hvor langt frem handler du?
+          {t('Hvor langt frem handler du?')}
         </h2>
         <div className={`handleliste-range-option${isWeekly ? ' handleliste-range-option-active' : ''}`}>
           <button
@@ -256,11 +257,11 @@ export function FasteVarerPage() {
             onClick={() => chooseRange('week')}
           >
             <span className="handleliste-range-radio" aria-hidden="true" />
-            <span className="handleliste-range-name">Ukeshandling</span>
+            <span className="handleliste-range-name">{t('Ukeshandling')}</span>
           </button>
           {isWeekly && (
             <>
-              <div className="handleliste-range-segment" role="radiogroup" aria-label="Ukeshandling">
+              <div className="handleliste-range-segment" role="radiogroup" aria-label={t('Ukeshandling')}>
                 <button
                   type="button"
                   role="radio"
@@ -268,7 +269,7 @@ export function FasteVarerPage() {
                   className={range === 'week' ? 'handleliste-range-segment-active' : ''}
                   onClick={() => chooseRange('week')}
                 >
-                  Denne uken
+                  {t('Denne uken')}
                 </button>
                 <button
                   type="button"
@@ -277,10 +278,10 @@ export function FasteVarerPage() {
                   className={range === 'next7' ? 'handleliste-range-segment-active' : ''}
                   onClick={() => chooseRange('next7')}
                 >
-                  Neste 7 dager
+                  {t('Neste 7 dager')}
                 </button>
               </div>
-              <p className="handleliste-range-note">Nå {rangeEndLabel(rangeEnd(range))}</p>
+              <p className="handleliste-range-note">{t('Nå {end}', { end: rangeEndLabel(rangeEnd(range)) })}</p>
             </>
           )}
         </div>
@@ -294,38 +295,38 @@ export function FasteVarerPage() {
           >
             <span className="handleliste-range-radio" aria-hidden="true" />
             <span className="handleliste-range-name">
-              Månedshandling
-              <small>Denne uken + 4 uker · nå {rangeEndLabel(rangeEnd('month'))}</small>
+              {t('Månedshandling')}
+              <small>{t('Denne uken + 4 uker · nå {end}', { end: rangeEndLabel(rangeEnd('month')) })}</small>
             </span>
           </button>
         </div>
-        <p className="handleliste-range-note">Gjelder bare for deg. Resten av familien velger selv.</p>
+        <p className="handleliste-range-note">{t('Gjelder bare for deg. Resten av familien velger selv.')}</p>
         {rangeError && <p className="error">{rangeError}</p>}
       </section>
 
-      <h2 className="section-kicker">Faste varer</h2>
+      <h2 className="section-kicker">{t('Faste varer')}</h2>
 
       <div className="faste-varer-tabs" role="tablist">
-        {TABS.map((t) => (
+        {TABS.map((option) => (
           <button
             type="button"
             role="tab"
-            aria-selected={t.kind === activeKind}
-            key={t.kind}
-            className={`faste-varer-tab${t.kind === activeKind ? ' faste-varer-tab-active' : ''}`}
-            onClick={() => switchTab(t.kind)}
+            aria-selected={option.kind === activeKind}
+            key={option.kind}
+            className={`faste-varer-tab${option.kind === activeKind ? ' faste-varer-tab-active' : ''}`}
+            onClick={() => switchTab(option.kind)}
           >
-            {t.label}
+            {t(option.label)}
           </button>
         ))}
       </div>
 
-      <p className="oppskrift-description">{tab.description}</p>
+      <p className="oppskrift-description">{t(tab.description)}</p>
 
       {error && <p className="error">{error}</p>}
 
       {loading ? (
-        <p className="status-message">Laster...</p>
+        <p className="status-message">{t('Laster...')}</p>
       ) : (
         <div className="handleliste-rows faste-varer-list">
           {visibleItems.map((item) => (
@@ -334,7 +335,7 @@ export function FasteVarerPage() {
               <button
                 type="button"
                 className="faste-varer-remove"
-                aria-label={`Fjern ${item.name}`}
+                aria-label={t('Fjern {name}', { name: item.name })}
                 onClick={() => handleRemove(item.id)}
                 disabled={busy}
               >
@@ -353,8 +354,8 @@ export function FasteVarerPage() {
                 key={draft.key}
                 type="text"
                 className="handleliste-inline-input"
-                aria-label="Ny vare"
-                placeholder="Ny vare"
+                aria-label={t('Ny vare')}
+                placeholder={t('Ny vare')}
                 autoFocus
                 enterKeyHint="enter"
                 value={draft.name}
@@ -380,7 +381,7 @@ export function FasteVarerPage() {
           <span className="handleliste-add-icon" aria-hidden="true">
             +
           </span>
-          <span className="handleliste-add-label">Legg til vare</span>
+          <span className="handleliste-add-label">{t('Legg til vare')}</span>
         </button>
       </div>
     </div>

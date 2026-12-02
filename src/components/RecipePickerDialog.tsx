@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { linkedSuggestions, recipeBaseServings, toMenuDayDishes } from '../lib/menuDishes'
@@ -164,11 +165,11 @@ export function RecipePickerDialog({
 
         {mode === 'freetext' && (
           <>
-            <p className="del-dialog-body">Skriv noe fritt (teller ikke med i handlelisten):</p>
+            <p className="del-dialog-body">{t('Skriv noe fritt (teller ikke med i handlelisten):')}</p>
             <input
               type="text"
               className="del-dialog-input"
-              placeholder={dishes.length > 0 ? 'F.eks. Salat, Brød' : 'F.eks. Taco, Rester'}
+              placeholder={dishes.length > 0 ? t('F.eks. Salat, Brød') : t('F.eks. Taco, Rester')}
               autoFocus
               value={freetext}
               onChange={(e) => setFreetext(e.target.value)}
@@ -179,7 +180,7 @@ export function RecipePickerDialog({
                 className="del-dialog-cancel"
                 onClick={() => setMode(dishes.length > 0 ? 'list' : 'search')}
               >
-                {dishes.length > 0 ? 'Tilbake' : 'Velg oppskrift'}
+                {dishes.length > 0 ? t('Tilbake') : t('Velg oppskrift')}
               </button>
               <button
                 type="button"
@@ -187,7 +188,7 @@ export function RecipePickerDialog({
                 disabled={!freetext.trim()}
                 onClick={submitFreetext}
               >
-                {dishes.length === 0 ? 'Bruk fritekst' : freetextIndex !== null ? 'Lagre' : 'Legg til'}
+                {dishes.length === 0 ? t('Bruk fritekst') : freetextIndex !== null ? t('Lagre') : t('Legg til')}
               </button>
             </div>
           </>
@@ -198,7 +199,7 @@ export function RecipePickerDialog({
             <input
               type="text"
               className="del-dialog-input"
-              placeholder="Søk etter oppskrift"
+              placeholder={t('Søk etter oppskrift')}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -220,7 +221,7 @@ export function RecipePickerDialog({
                 className="del-dialog-cancel"
                 onClick={() => (dishes.length > 0 ? setMode('list') : onClose())}
               >
-                {dishes.length > 0 ? 'Tilbake' : 'Avbryt'}
+                {dishes.length > 0 ? t('Tilbake') : t('Avbryt')}
               </button>
             </div>
           </>
@@ -236,12 +237,12 @@ export function RecipePickerDialog({
                       <div className="menu-dish-head">
                         <button type="button" className="menu-dish-name" onClick={() => openFreetext(index)}>
                           <span className="menu-dish-title">{dish.freetext}</span>
-                          <span className="menu-dish-note">Uten oppskrift</span>
+                          <span className="menu-dish-note">{t('Uten oppskrift')}</span>
                         </button>
                         <button
                           type="button"
                           className="menu-dish-remove"
-                          aria-label={`Fjern ${dish.freetext}`}
+                          aria-label={t('Fjern {name}', { name: dish.freetext })}
                           onClick={() => removeDish(index)}
                         >
                           ×
@@ -256,9 +257,9 @@ export function RecipePickerDialog({
                 const fixed = recipeIds.length < 2
                 const isOpen = openDish === index
                 const note = recipe?.servings
-                  ? `Oppskriften er for ${formatServings(recipe.servings)}`
+                  ? t('Oppskriften er for {n}', { n: formatServings(recipe.servings) })
                   : recipe
-                    ? 'Oppskriften har ikke antall'
+                    ? t('Oppskriften har ikke antall')
                     : ''
                 return (
                   <li key={index} className={`menu-dish-row${isOpen ? ' menu-dish-row-open' : ''}`}>
@@ -270,12 +271,12 @@ export function RecipePickerDialog({
                         aria-expanded={fixed ? undefined : isOpen}
                         onClick={() => setOpenDish(isOpen ? null : index)}
                       >
-                        <span className="menu-dish-title">{recipe?.title ?? 'Slettet oppskrift'}</span>
+                        <span className="menu-dish-title">{recipe?.title ?? t('Slettet oppskrift')}</span>
                         <span className="menu-dish-note">
                           {note}
                           {dish.servings !== null && !fixed && !isOpen && (
                             <span className="menu-dish-own">
-                              {note ? ' · ' : ''}lages til {formatServings(dish.servings)}
+                              {note ? ' · ' : ''}{t('lages til {n}', { n: formatServings(dish.servings) })}
                             </span>
                           )}
                         </span>
@@ -283,7 +284,7 @@ export function RecipePickerDialog({
                       <button
                         type="button"
                         className="menu-dish-remove"
-                        aria-label={`Fjern ${recipe?.title ?? 'retten'}`}
+                        aria-label={t('Fjern {name}', { name: recipe?.title ?? t('retten') })}
                         onClick={() => removeDish(index)}
                       >
                         ×
@@ -291,23 +292,23 @@ export function RecipePickerDialog({
                     </div>
                     {isOpen && (
                       <div className="menu-dish-edit">
-                        <span>Lag til</span>
+                        <span>{t('Lag til')}</span>
                         <span className="servings-stepper">
                           <button
                             type="button"
-                            aria-label="Færre porsjoner"
+                            aria-label={t('Færre porsjoner')}
                             disabled={!((dish.servings ?? shared) > 1)}
                             onClick={() => stepDish(index, -1)}
                           >
                             &minus;
                           </button>
                           <span className="menu-dish-edit-value">{formatServings(dish.servings ?? shared)}</span>
-                          <button type="button" aria-label="Flere porsjoner" onClick={() => stepDish(index, 1)}>
+                          <button type="button" aria-label={t('Flere porsjoner')} onClick={() => stepDish(index, 1)}>
                             +
                           </button>
                         </span>
                         <button type="button" className="menu-dish-reset" onClick={() => followShared(index)}>
-                          Som resten
+                          {t('Som resten')}
                         </button>
                       </div>
                     )}
@@ -319,36 +320,36 @@ export function RecipePickerDialog({
             {suggestions.map((recipe) => (
               <div className="menu-dish-suggestion" key={recipe.id}>
                 <span>
-                  Lenket i beskrivelsen: <b>{recipe.title}</b>. Ta den med?
+                  {t('Lenket i beskrivelsen:')} <b>{recipe.title}</b>. {t('Ta den med?')}
                 </span>
                 <button type="button" onClick={() => addDish(recipe)}>
-                  + Ta med
+                  {t('+ Ta med')}
                 </button>
               </div>
             ))}
 
             <button type="button" className="menu-dish-add" onClick={() => setMode('search')}>
-              + Legg til rett
+              {t('+ Legg til rett')}
             </button>
 
             {hasRecipe && (
             <div className="recipe-picker-servings">
               <div>
                 <label className="recipe-picker-servings-label" htmlFor="picker-servings">
-                  Hvor mange spiser
+                  {t('Hvor mange spiser')}
                 </label>
                 <p className="recipe-picker-servings-note">
                   {recipeIds.length > 1
-                    ? 'Gjelder alle rettene'
+                    ? t('Gjelder alle rettene')
                     : firstRecipe?.servings
-                      ? `Oppskriften er for ${formatServings(firstRecipe.servings)}`
-                      : 'Oppskriften har ikke antall'}
+                      ? t('Oppskriften er for {n}', { n: formatServings(firstRecipe.servings) })
+                      : t('Oppskriften har ikke antall')}
                 </p>
               </div>
               <span className="servings-stepper">
                 <button
                   type="button"
-                  aria-label="Færre porsjoner"
+                  aria-label={t('Færre porsjoner')}
                   disabled={!(shared > 1)}
                   onClick={() => stepShared(-1)}
                 >
@@ -362,7 +363,7 @@ export function RecipePickerDialog({
                   value={servingsInput}
                   onChange={(e) => setServingsInput(e.target.value)}
                 />
-                <button type="button" aria-label="Flere porsjoner" onClick={() => stepShared(1)}>
+                <button type="button" aria-label={t('Flere porsjoner')} onClick={() => stepShared(1)}>
                   +
                 </button>
               </span>
@@ -371,7 +372,7 @@ export function RecipePickerDialog({
 
             <div className="del-dialog-actions">
               <button type="button" className="del-dialog-cancel" onClick={onClose}>
-                Avbryt
+                {t('Avbryt')}
               </button>
               <button
                 type="button"
@@ -388,12 +389,12 @@ export function RecipePickerDialog({
         <div className="recipe-picker-links">
           {mode !== 'freetext' && (
             <button type="button" className="nav-link" onClick={() => openFreetext(null)}>
-              {dishes.length > 0 ? 'Legg til uten oppskrift' : 'Eller skriv noe fritt'}
+              {dishes.length > 0 ? t('Legg til uten oppskrift') : t('Eller skriv noe fritt')}
             </button>
           )}
           {onClear && (
             <button type="button" className="nav-link" onClick={onClear}>
-              Tøm dagen
+              {t('Tøm dagen')}
             </button>
           )}
         </div>

@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Camera, Images, X } from 'lucide-react'
@@ -63,7 +64,7 @@ export function NyOppskriftPage() {
     e.target.value = ''
     if (files.length === 0) return
     const room = MAX_RECIPE_IMAGES - photos.length
-    setPhotoError(files.length > room ? `Du kan legge til maks ${MAX_RECIPE_IMAGES} bilder per oppskrift.` : '')
+    setPhotoError(files.length > room ? t('Du kan legge til maks {n} bilder per oppskrift.', { n: MAX_RECIPE_IMAGES }) : '')
     setPhotos((current) => [
       ...current,
       ...files.slice(0, Math.max(0, room)).map((file) => ({ file, url: URL.createObjectURL(file) })),
@@ -86,7 +87,7 @@ export function NyOppskriftPage() {
       setImportedValues({ ...scanned, image_url: null, tags: [] })
       setView('form')
     } catch (err) {
-      setPhotoError(errorMessage(err, 'Noe gikk galt'))
+      setPhotoError(errorMessage(err, t('Noe gikk galt')))
     } finally {
       setReading(false)
     }
@@ -120,7 +121,7 @@ export function NyOppskriftPage() {
       })
       setView('form')
     } catch (err) {
-      setImportError(err instanceof Error ? err.message : 'Noe gikk galt')
+      setImportError(err instanceof Error ? t(err.message) : t('Noe gikk galt'))
     } finally {
       setImporting(false)
     }
@@ -131,23 +132,23 @@ export function NyOppskriftPage() {
       <div className="page ny-oppskrift-page">
         <nav className="nav-bar">
           <button type="button" className="nav-link nav-link-muted" onClick={() => navigate('/')}>
-            Avbryt
+            {t('Avbryt')}
           </button>
         </nav>
-        <h1 className="ny-oppskrift-title">Ny oppskrift</h1>
-        <p className="ny-oppskrift-subline">Skriv selv, importer fra en lenke, eller ta bilde av en oppskrift.</p>
+        <h1 className="ny-oppskrift-title">{t('Ny oppskrift')}</h1>
+        <p className="ny-oppskrift-subline">{t('Skriv selv, importer fra en lenke, eller ta bilde av en oppskrift.')}</p>
         <div className="entry-cards">
           <button type="button" className="entry-card entry-card-accent2" onClick={() => setView('form')}>
-            <span className="entry-card-title">Skriv selv</span>
-            <span className="entry-card-subtitle">Tomt skjema</span>
+            <span className="entry-card-title">{t('Skriv selv')}</span>
+            <span className="entry-card-subtitle">{t('Tomt skjema')}</span>
           </button>
           <button type="button" className="entry-card entry-card-accent" onClick={() => setView('import')}>
-            <span className="entry-card-title">Importer fra URL</span>
-            <span className="entry-card-subtitle">Hent fra en lenke</span>
+            <span className="entry-card-title">{t('Importer fra URL')}</span>
+            <span className="entry-card-subtitle">{t('Hent fra en lenke')}</span>
           </button>
           <button type="button" className="entry-card entry-card-neutral entry-card-wide" onClick={() => setView('photo')}>
-            <span className="entry-card-title">Fra bilde</span>
-            <span className="entry-card-subtitle">Ta bilde av en oppskrift, eller velg fra galleriet</span>
+            <span className="entry-card-title">{t('Fra bilde')}</span>
+            <span className="entry-card-subtitle">{t('Ta bilde av en oppskrift, eller velg fra galleriet')}</span>
           </button>
         </div>
       </div>
@@ -159,13 +160,13 @@ export function NyOppskriftPage() {
       <div className="page ny-oppskrift-page">
         <nav className="nav-bar">
           <button type="button" className="nav-link nav-link-muted" onClick={resetToChoose}>
-            Avbryt
+            {t('Avbryt')}
           </button>
         </nav>
         <form className="add-recipe-form" onSubmit={handleImport}>
-          <h2>Importer oppskrift fra URL</h2>
+          <h2>{t('Importer oppskrift fra URL')}</h2>
 
-          <label htmlFor="import-url">Lenke til oppskrift</label>
+          <label htmlFor="import-url">{t('Lenke til oppskrift')}</label>
           <input
             id="import-url"
             type="url"
@@ -179,10 +180,10 @@ export function NyOppskriftPage() {
 
           <div className="form-actions">
             <button type="button" onClick={resetToChoose} disabled={importing}>
-              Avbryt
+              {t('Avbryt')}
             </button>
             <button type="submit" disabled={importing}>
-              {importing ? 'Henter...' : 'Hent oppskrift'}
+              {importing ? t('Henter...') : t('Hent oppskrift')}
             </button>
           </div>
         </form>
@@ -196,27 +197,26 @@ export function NyOppskriftPage() {
       <div className="page ny-oppskrift-page">
         <nav className="nav-bar">
           <button type="button" className="nav-link nav-link-muted" onClick={resetToChoose} disabled={reading}>
-            Avbryt
+            {t('Avbryt')}
           </button>
         </nav>
         <form className="add-recipe-form photo-import-form" onSubmit={handleReadPhotos}>
-          <h2>Oppskrift fra bilde</h2>
+          <h2>{t('Oppskrift fra bilde')}</h2>
           <p className="photo-import-hint">
-            Ta bilde av oppskriften, eller velg bilder fra galleriet. Går oppskriften over flere sider, legger du til
-            ett bilde per side. Du får se over og rette alt før den lagres.
+            {t('Ta bilde av oppskriften, eller velg bilder fra galleriet. Går oppskriften over flere sider, legger du til ett bilde per side. Du får se over og rette alt før den lagres.')}
           </p>
 
           {photos.length > 0 && (
             <ul className="photo-import-list">
               {photos.map((photo, index) => (
                 <li key={photo.url}>
-                  <img src={photo.url} alt={`Bilde ${index + 1}`} />
+                  <img src={photo.url} alt={t('Bilde {n}', { n: index + 1 })} />
                   <button
                     type="button"
                     className="photo-import-remove"
                     onClick={() => removePhoto(index)}
                     disabled={reading}
-                    aria-label={`Fjern bilde ${index + 1}`}
+                    aria-label={t('Fjern bilde {n}', { n: index + 1 })}
                   >
                     <X size={16} aria-hidden="true" />
                   </button>
@@ -228,11 +228,11 @@ export function NyOppskriftPage() {
           <div className="photo-import-buttons">
             <button type="button" onClick={() => cameraInput.current?.click()} disabled={reading || full}>
               <Camera size={18} aria-hidden="true" />
-              Ta bilde
+              {t('Ta bilde')}
             </button>
             <button type="button" onClick={() => galleryInput.current?.click()} disabled={reading || full}>
               <Images size={18} aria-hidden="true" />
-              Velg fra galleriet
+              {t('Velg fra galleriet')}
             </button>
           </div>
           <input ref={cameraInput} type="file" accept="image/*" capture="environment" hidden onChange={addPhotos} />
@@ -242,10 +242,10 @@ export function NyOppskriftPage() {
 
           <div className="form-actions">
             <button type="button" onClick={resetToChoose} disabled={reading}>
-              Avbryt
+              {t('Avbryt')}
             </button>
             <button type="submit" disabled={reading || photos.length === 0}>
-              {reading ? 'Leser oppskriften...' : 'Les oppskrift'}
+              {reading ? t('Leser oppskriften...') : t('Les oppskrift')}
             </button>
           </div>
         </form>
@@ -256,14 +256,14 @@ export function NyOppskriftPage() {
   return (
     <div className="page ny-oppskrift-page ny-oppskrift-form-page">
       <RecipeForm
-        heading={kind === 'technique' ? 'Ny teknikk' : 'Ny oppskrift'}
+        heading={kind === 'technique' ? t('Ny teknikk') : t('Ny oppskrift')}
         kind={kind}
         onKindChange={setKind}
         initial={importedValues ?? undefined}
         availableTags={availableTags}
-        submitLabel={kind === 'technique' ? 'Lagre teknikk' : 'Lagre oppskrift'}
+        submitLabel={kind === 'technique' ? t('Lagre teknikk') : t('Lagre oppskrift')}
         saveAtBottom
-        savingLabel="Lagrer..."
+        savingLabel={t('Lagrer...')}
         onSubmit={handleSubmit}
         onCancel={resetToChoose}
       />

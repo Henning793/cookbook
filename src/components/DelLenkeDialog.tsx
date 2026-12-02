@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { useEffect, useState } from 'react'
 import { Share2 } from 'lucide-react'
 import { errorMessage } from '../lib/errorMessage'
@@ -65,26 +66,26 @@ export function DelLenkeDialog({ kind, title, body, shareText, createToken, onCl
     <div className="del-dialog-backdrop" onClick={onClose}>
       <div className="del-dialog-sheet" onClick={(e) => e.stopPropagation()}>
         <h2 className="del-dialog-title">{title}</h2>
-        <p className="del-dialog-body">{body} Lenken varer i 24 timer.</p>
+        <p className="del-dialog-body">{body} {t('Lenken varer i 24 timer.')}</p>
 
         {error ? (
           <p className="status-message">{error}</p>
         ) : (
           <div className="familie-invite-row">
-            <span className="del-dialog-link">{link ?? 'Lager lenke...'}</span>
+            <span className="del-dialog-link">{link ?? t('Lager lenke...')}</span>
             <button type="button" className="familie-invite-copy" onClick={copy} disabled={!link}>
-              {copied ? 'Kopiert!' : 'Kopier'}
+              {copied ? t('Kopiert!') : t('Kopier')}
             </button>
           </div>
         )}
 
         <div className="del-dialog-actions">
           <button type="button" className="del-dialog-cancel" onClick={onClose}>
-            Lukk
+            {t('Lukk')}
           </button>
           {canShare && !error && (
             <button type="button" className="del-dialog-submit" onClick={share} disabled={!link}>
-              <Share2 size={15} strokeWidth={2.5} aria-hidden="true" /> Send
+              <Share2 size={15} strokeWidth={2.5} aria-hidden="true" /> {t('Send')}
             </button>
           )}
         </div>

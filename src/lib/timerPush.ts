@@ -1,3 +1,4 @@
+import { t } from './i18n.ts'
 import { supabase } from './supabaseClient'
 import { timerLabel, type CookingTimer } from './cookingTimers'
 import { timerPath } from './dayCooking'
@@ -70,7 +71,7 @@ export async function syncTimerToServer(timer: CookingTimer | null, id: string):
     if (timer && timer.endsAt !== null && !timer.ringing) {
       await supabase.from('cooking_timers').upsert({
         id,
-        title: 'Tiden er ute',
+        title: t('Tiden er ute'),
         body: `${timerLabel(timer)}${timer.recipeTitle ? ` (${timer.recipeTitle})` : ''}`,
         url: timerPath(timer),
         ends_at: new Date(timer.endsAt).toISOString(),

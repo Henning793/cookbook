@@ -4686,3 +4686,32 @@ body.has-bottom-nav .ukesmeny-notice {
   font-size: 12.5px;
   color: var(--color-neutral-700);
 }
+
+/* Språkvalg (LanguageSheet.tsx). Gjenbruker radioknappene fra
+   «Personaliser handlelisten». */
+.language-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.language-options .handleliste-range-choice {
+  width: 100%;
+  padding: 3px 0;
+}
+
+.profil-row-value {
+  margin-left: auto;
+  color: var(--color-neutral-700);
+}
+
+.language-link {
+  display: block;
+  margin: 18px auto 0;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  font: 600 13px var(--font-body);
+  color: var(--color-accent-700);
+  cursor: pointer;
+}

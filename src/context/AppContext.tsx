@@ -18,6 +18,7 @@ import { readCookingSession, writeCookingSession, type CookingSession } from '..
 import { clearMenuCache } from '../lib/menuCache'
 import { clearSupabaseCache, removeLegacyCache } from '../lib/offlineCache'
 import { clearShoppingCache } from '../lib/shoppingCache'
+import { isLang, setLang } from '../lib/i18n'
 import type { Family, FamilyMember, FamilyRole, FamilyShare, Profile, Recipe } from '../types'
 
 interface Filters {
@@ -80,6 +81,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     return () => listener.subscription.unsubscribe()
   }, [])
+
+  // Språket som er lagret på brukeren (valgt under Meg, kanskje på en annen
+  // enhet) gjelder fremfor nettleserens språk.
+  const savedLang = session?.user.user_metadata?.language
+  useEffect(() => {
+    if (isLang(savedLang)) setLang(savedLang)
+  }, [savedLang])
 
   const recipeLoadGeneration = useRef(0)
 

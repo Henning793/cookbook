@@ -1,3 +1,4 @@
+import { t } from './i18n.ts'
 import { FunctionsHttpError } from '@supabase/supabase-js'
 import { supabase } from './supabaseClient'
 import { scannedToFormValues, type ScannedFormValues } from './scannedRecipe'
@@ -42,7 +43,7 @@ async function encodeImage(file: File): Promise<EncodedImage> {
   try {
     image = await loadImage(file)
   } catch {
-    throw new Error(`Klarte ikke å åpne «${file.name}». Prøv et annet bilde.`)
+    throw new Error(t('Klarte ikke å åpne «{name}». Prøv et annet bilde.', { name: file.name }))
   }
   try {
     const scale = Math.min(1, MAX_EDGE_PX / Math.max(image.width, image.height))

@@ -6,6 +6,7 @@ import type { CookingSession } from './cookingSession.ts'
 import { dayKokemodusPath, dayPath } from './dayCooking.ts'
 import { menuDayItems } from './menuDishes.ts'
 import { menuRecipePath } from './menuServings.ts'
+import { joinList } from './i18n.ts'
 
 // Hvor man er kommet i kokemodus, og adressen «Fortsett» går til.
 export interface CookingProgress {
@@ -43,7 +44,7 @@ export type TonightCard =
 // «Lasagne», «Lasagne og salat», «Taco, salat og nachos».
 export function joinTitles(titles: string[]): string {
   if (titles.length <= 1) return titles[0] ?? ''
-  return `${titles.slice(0, -1).join(', ')} og ${titles[titles.length - 1]}`
+  return joinList(titles)
 }
 
 // Kokeøkten der man kom til, med adressen tilbake til samme sted. null når

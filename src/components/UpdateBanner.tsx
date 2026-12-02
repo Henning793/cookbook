@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { useEffect, useRef } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { startUpdateChecks } from '../lib/swUpdateChecks'
@@ -30,7 +31,7 @@ export function UpdateBanner() {
       role="status"
       onClick={() => void updateServiceWorker(true)}
     >
-      Ny oppdatering tilgjengelig: <span className="update-banner-action">Oppdater</span>
+      {t('Ny oppdatering tilgjengelig:')} <span className="update-banner-action">{t('Oppdater')}</span>
     </button>
   )
 }

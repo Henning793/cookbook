@@ -1,8 +1,9 @@
+import { t } from '../lib/i18n'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams, useLocation } from 'react-router-dom'
 import { ChevronLeft, Share2 } from 'lucide-react'
 import { useApp } from '../context/AppContext'
-import { UNTAGGED_TAG, UNTAGGED_LABEL } from '../lib/tags'
+import { UNTAGGED_TAG, UNTAGGED_LABEL, tagLabel } from '../lib/tags'
 import { listRecipeIdsInCollection, getCollection } from '../lib/collections'
 import { DelLenkeDialog } from '../components/DelLenkeDialog'
 import { SwipeToMenuRow } from '../components/SwipeToMenuRow'
@@ -56,22 +57,22 @@ export function SamlingPage() {
         <nav className="nav-bar">
           <button type="button" className="nav-link" onClick={() => navigate('/samlinger')}>
             <ChevronLeft size={14} strokeWidth={2.75} aria-hidden="true" />
-            Samlinger
+            {t('Samlinger')}
           </button>
           {canShareCollection && (
             <button type="button" className="nav-link" onClick={() => setShowFamilyShareDialog(true)}>
               <Share2 size={14} strokeWidth={2.75} aria-hidden="true" />
-              Del
+              {t('Del')}
             </button>
           )}
         </nav>
 
-        <h1 className="samling-title">{collection?.name ?? ''}</h1>
+        <h1 className="samling-title">{tagLabel(collection?.name ?? '')}</h1>
 
         {collectionRecipeIds === null || loading ? (
-          <p className="status-message">Laster samling...</p>
+          <p className="status-message">{t('Laster samling...')}</p>
         ) : collectionRecipes.length === 0 ? (
-          <p className="status-message">Ingen oppskrifter i denne samlingen enda.</p>
+          <p className="status-message">{t('Ingen oppskrifter i denne samlingen enda.')}</p>
         ) : (
           <div className="samling-recipe-list">
             {collectionRecipes.map((recipe) => {
@@ -92,7 +93,7 @@ export function SamlingPage() {
                         color: 'var(--color-neutral-800)',
                       }}
                     >
-                      Delt
+                      {t('Delt')}
                     </span>
                   )}
                 </SwipeToMenuRow>
@@ -104,9 +105,9 @@ export function SamlingPage() {
         {showFamilyShareDialog && family && collectionId && (
           <DelLenkeDialog
             kind="share"
-            title="Del samlingen"
-            body="Den som åpner lenken og godtar, får se oppskriftene i samlingen."
-            shareText={`Jeg vil dele samlingen «${collection?.name ?? ''}» med deg:`}
+            title={t('Del samlingen')}
+            body={t('Den som åpner lenken og godtar, får se oppskriftene i samlingen.')}
+            shareText={t('Jeg vil dele samlingen «{name}» med deg:', { name: collection?.name ?? '' })}
             createToken={() => createShareLink('collection', null, collectionId)}
             onClose={() => setShowFamilyShareDialog(false)}
           />
@@ -119,7 +120,7 @@ export function SamlingPage() {
 
   const tag = params.tag ? decodeURIComponent(params.tag) : ''
   const isUntagged = tag === UNTAGGED_TAG
-  const displayLabel = isUntagged ? UNTAGGED_LABEL : tag
+  const displayLabel = tagLabel(isUntagged ? UNTAGGED_LABEL : tag)
 
   // Samme utledning som HjemPage sin collections-liste, slik at fargen på
   // etikettbrikkene alltid stemmer overens med Hjem sitt grid.
@@ -148,9 +149,9 @@ export function SamlingPage() {
       <h1 className="samling-title">{displayLabel}</h1>
 
       {loading ? (
-        <p className="status-message">Laster oppskrifter...</p>
+        <p className="status-message">{t('Laster oppskrifter...')}</p>
       ) : tagRecipes.length === 0 ? (
-        <p className="status-message">Ingen oppskrifter i denne samlingen enda.</p>
+        <p className="status-message">{t('Ingen oppskrifter i denne samlingen enda.')}</p>
       ) : (
         <div className="samling-recipe-list">
           {tagRecipes.map((recipe) => {
@@ -167,7 +168,7 @@ export function SamlingPage() {
                 <span className="samling-recipe-info">
                   <span className="samling-recipe-title">{recipe.title}</span>
                   {recipe.total_minutes != null && (
-                    <span className="samling-recipe-meta">{recipe.total_minutes} min</span>
+                    <span className="samling-recipe-meta">{t('{n} min', { n: recipe.total_minutes })}</span>
                   )}
                 </span>
                 {otherTag && (

@@ -1,3 +1,4 @@
+import { t } from './i18n.ts'
 // Klokkene i kokemodus. Ren modul (ingen supabase-/Vite-import) slik at den
 // kan enhetstestes med vanlig `node --test`.
 //
@@ -124,7 +125,7 @@ export function cookingModeTimers(others: CookingTimer[], now: number): {
 export function timerLabel(timer: Pick<CookingTimer, 'stepIndex' | 'stepText'>): string {
   const text = timer.stepText.trim()
   const short = text.length > 48 ? text.slice(0, 47).trimEnd() + '…' : text
-  return short ? `Steg ${timer.stepIndex + 1}: ${short}` : `Steg ${timer.stepIndex + 1}`
+  return short ? t('Steg {n}: {text}', { n: timer.stepIndex + 1, text: short }) : t('Steg {n}', { n: timer.stepIndex + 1 })
 }
 
 // Tolker det som ligger i localStorage. Ugyldige oppføringer hoppes over.

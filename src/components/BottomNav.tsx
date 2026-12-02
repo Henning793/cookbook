@@ -6,6 +6,7 @@ import { countShoppingItemsLeft } from '../lib/shoppingCount'
 import { cachedShopping, onShoppingRemembered } from '../lib/shoppingCache'
 import { loadShoppingData } from '../lib/shoppingLoad'
 import { currentWeekStart } from '../lib/menuWeeks'
+import { N, t, tn } from '../lib/i18n'
 
 type Tab = 'oppskrifter' | 'ukesmeny' | 'handleliste' | 'meg'
 
@@ -30,10 +31,10 @@ function activeTab(pathname: string): Tab {
 }
 
 const TABS: { tab: Tab; label: string; path: string; Icon: LucideIcon }[] = [
-  { tab: 'oppskrifter', label: 'Oppskrifter', path: '/', Icon: BookOpen },
-  { tab: 'ukesmeny', label: 'Ukesmeny', path: '/ukesmeny', Icon: CalendarDays },
-  { tab: 'handleliste', label: 'Handleliste', path: '/handleliste', Icon: ShoppingCart },
-  { tab: 'meg', label: 'Meg', path: '/meg', Icon: User },
+  { tab: 'oppskrifter', label: N('Oppskrifter'), path: '/', Icon: BookOpen },
+  { tab: 'ukesmeny', label: N('Ukesmeny'), path: '/ukesmeny', Icon: CalendarDays },
+  { tab: 'handleliste', label: N('Handleliste'), path: '/handleliste', Icon: ShoppingCart },
+  { tab: 'meg', label: N('Meg'), path: '/meg', Icon: User },
 ]
 
 export function BottomNav() {
@@ -101,20 +102,20 @@ export function BottomNav() {
       <span className="bottom-nav-icon">
         <Icon size={22} strokeWidth={tab === current ? 2.25 : 1.75} aria-hidden="true" />
         {tab === 'handleliste' && itemsLeft > 0 && (
-          <span className="bottom-nav-badge" aria-label={`${itemsLeft} ${itemsLeft === 1 ? 'vare' : 'varer'} igjen`}>
+          <span className="bottom-nav-badge" aria-label={tn(itemsLeft, '{n} vare igjen', '{n} varer igjen')}>
             {itemsLeft > 99 ? '99+' : itemsLeft}
           </span>
         )}
       </span>
-      <span className="bottom-nav-label">{label}</span>
+      <span className="bottom-nav-label">{t(label)}</span>
     </button>
   )
 
   return (
-    <nav className="bottom-nav" aria-label="Hovedmeny">
+    <nav className="bottom-nav" aria-label={t('Hovedmeny')}>
       {button(TABS[0])}
       {button(TABS[1])}
-      <button type="button" className="bottom-nav-add" aria-label="Ny oppskrift" onClick={() => navigate('/ny')}>
+      <button type="button" className="bottom-nav-add" aria-label={t('Ny oppskrift')} onClick={() => navigate('/ny')}>
         <Plus size={26} strokeWidth={2.5} aria-hidden="true" />
       </button>
       {button(TABS[2])}

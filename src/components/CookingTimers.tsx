@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown, Minus, Pause, Play, Plus, Timer, X } from 'lucide-react'
@@ -40,38 +41,38 @@ export function TimerCard({ timer, large = false, showLabel = true }: { timer: C
           </Link>
         )}
         <span className="cooking-timer-clock" aria-live={timer.ringing ? 'assertive' : 'off'}>
-          {timer.ringing ? 'Tiden er ute!' : formatClock(remainingMs(timer, now))}
-          {paused && <span className="cooking-timer-state"> på pause</span>}
+          {timer.ringing ? t('Tiden er ute!') : formatClock(remainingMs(timer, now))}
+          {paused && <span className="cooking-timer-state">{' '}{t('på pause')}</span>}
         </span>
       </div>
 
       <div className="cooking-timer-actions">
         {timer.ringing ? (
           <>
-            <button type="button" className="cooking-timer-button" onClick={() => adjust(timer.id, MINUTE)} aria-label="Ett minutt til">
+            <button type="button" className="cooking-timer-button" onClick={() => adjust(timer.id, MINUTE)} aria-label={t('Ett minutt til')}>
               <Plus size={18} strokeWidth={2.5} aria-hidden="true" />1
             </button>
             <button type="button" className="cooking-timer-stop" onClick={() => remove(timer.id)}>
-              <Timer size={18} strokeWidth={2.5} aria-hidden="true" /> Stopp
+              <Timer size={18} strokeWidth={2.5} aria-hidden="true" /> {t('Stopp')}
             </button>
           </>
         ) : (
           <>
-            <button type="button" className="cooking-timer-button" onClick={() => adjust(timer.id, -MINUTE)} aria-label="Ett minutt mindre">
+            <button type="button" className="cooking-timer-button" onClick={() => adjust(timer.id, -MINUTE)} aria-label={t('Ett minutt mindre')}>
               <Minus size={18} strokeWidth={2.5} aria-hidden="true" />
             </button>
-            <button type="button" className="cooking-timer-button" onClick={() => adjust(timer.id, MINUTE)} aria-label="Ett minutt mer">
+            <button type="button" className="cooking-timer-button" onClick={() => adjust(timer.id, MINUTE)} aria-label={t('Ett minutt mer')}>
               <Plus size={18} strokeWidth={2.5} aria-hidden="true" />
             </button>
             <button
               type="button"
               className="cooking-timer-button"
               onClick={() => (paused ? resume(timer.id) : pause(timer.id))}
-              aria-label={paused ? 'Fortsett' : 'Pause'}
+              aria-label={paused ? t('Fortsett') : t('Pause')}
             >
               {paused ? <Play size={18} strokeWidth={2.5} aria-hidden="true" /> : <Pause size={18} strokeWidth={2.5} aria-hidden="true" />}
             </button>
-            <button type="button" className="cooking-timer-button" onClick={() => remove(timer.id)} aria-label="Avbryt nedtelling">
+            <button type="button" className="cooking-timer-button" onClick={() => remove(timer.id)} aria-label={t('Avbryt nedtelling')}>
               <X size={18} strokeWidth={2.5} aria-hidden="true" />
             </button>
           </>
@@ -115,10 +116,10 @@ export function TimerTray() {
 
   const label =
     ringingCount > 0
-      ? `Tiden er ute: ${ringing.map(timerLabel).join(', ')}`
+      ? t('Tiden er ute: {list}', { list: ringing.map(timerLabel).join(', ') })
       : count === 1
-        ? 'Én nedtelling går. Vis nedtellingen'
-        : `${count} nedtellinger går. Vis nedtellingene`
+        ? t('Én nedtelling går. Vis nedtellingen')
+        : t('{n} nedtellinger går. Vis nedtellingene', { n: count })
 
   return (
     <>
@@ -158,12 +159,12 @@ export function TimerPanel({ timers, pushState, onClose }: { timers: CookingTime
         id="timer-panel"
         className="timer-panel"
         role="dialog"
-        aria-label="Nedtellinger"
+        aria-label={t('Nedtellinger')}
         onClick={(event) => event.stopPropagation()}
       >
         <div className="timer-panel-header">
-          <h2>Nedtellinger</h2>
-          <button type="button" className="cooking-timer-button" onClick={onClose} aria-label="Lukk">
+          <h2>{t('Nedtellinger')}</h2>
+          <button type="button" className="cooking-timer-button" onClick={onClose} aria-label={t('Lukk')}>
             <ChevronDown size={20} strokeWidth={2.5} aria-hidden="true" />
           </button>
         </div>
@@ -185,7 +186,7 @@ export function KokemodusBell({ count, open, onToggle }: { count: number; open: 
       type="button"
       className="kokemodus-bell"
       onClick={onToggle}
-      aria-label={count === 1 ? 'Én nedtelling går. Vis nedtellingen' : `${count} nedtellinger går. Vis nedtellingene`}
+      aria-label={count === 1 ? t('Én nedtelling går. Vis nedtellingen') : t('{n} nedtellinger går. Vis nedtellingene', { n: count })}
       aria-expanded={open}
       aria-controls="timer-panel"
     >
@@ -199,7 +200,7 @@ export function KokemodusBell({ count, open, onToggle }: { count: number; open: 
 export function TimerPill({ timer, onOpen }: { timer: CookingTimer; onOpen: () => void }) {
   const { now } = useTimers()
   return (
-    <button type="button" className="kokemodus-timer-pill" onClick={onOpen} aria-label={`${timer.recipeTitle || timerLabel(timer)}: ${formatClock(remainingMs(timer, now))} igjen. Vis nedtellingene`}>
+    <button type="button" className="kokemodus-timer-pill" onClick={onOpen} aria-label={t('{name}: {time} igjen. Vis nedtellingene', { name: timer.recipeTitle || timerLabel(timer), time: formatClock(remainingMs(timer, now)) })}>
       <span className="kokemodus-timer-pill-name">{timer.recipeTitle || `Steg ${timer.stepIndex + 1}`}</span>
       <span className="kokemodus-timer-pill-clock">{formatClock(remainingMs(timer, now))}</span>
     </button>
@@ -209,10 +210,10 @@ export function TimerPill({ timer, onOpen }: { timer: CookingTimer; onOpen: () =
 // Sier fra når varsel på låst skjerm ikke er mulig.
 export function PushHint({ state }: { state: string }) {
   if (state === 'denied') {
-    return <p className="timer-push-hint">Varsler er slått av for appen, så alarmen ringer bare når appen er åpen.</p>
+    return <p className="timer-push-hint">{t('Varsler er slått av for appen, så alarmen ringer bare når appen er åpen.')}</p>
   }
   if (state === 'unsupported') {
-    return <p className="timer-push-hint">Alarmen ringer bare når appen er åpen. På iPhone må appen ligge på hjemskjermen for å varsle.</p>
+    return <p className="timer-push-hint">{t('Alarmen ringer bare når appen er åpen. På iPhone må appen ligge på hjemskjermen for å varsle.')}</p>
   }
   return null
 }

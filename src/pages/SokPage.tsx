@@ -1,3 +1,5 @@
+import { tagLabel } from '../lib/tags'
+import { t } from '../lib/i18n'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ChevronLeft, Search } from 'lucide-react'
@@ -116,7 +118,7 @@ export function SokPage() {
           type="text"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder={`Søk i ${recipes.length} oppskrifter`}
+          placeholder={t('Søk i {n} oppskrifter', { n: recipes.length })}
         />
       </div>
 
@@ -130,7 +132,7 @@ export function SokPage() {
             }
             onClick={() => setFilters({ tag: filters.tag === tag ? null : tag })}
           >
-            {tag}
+            {tagLabel(tag)}
           </button>
         ))}
         {ownersWithRecipes.map((profile) => (
@@ -148,20 +150,20 @@ export function SokPage() {
           </button>
         ))}
         <button type="button" className="sok-chip" disabled>
-          Under 30 min
+          {t('Under 30 min')}
         </button>
         <button type="button" className="sok-chip" disabled>
-          Har bilde
+          {t('Har bilde')}
         </button>
       </div>
 
       {showResults && (
         <div className="sok-results">
-          <p className="sok-results-count">{results.length} treff</p>
+          <p className="sok-results-count">{t('{n} treff', { n: results.length })}</p>
 
           {results.length === 0 ? (
             <p className="status-message">
-              {hasQuery ? `Ingen treff på "${trimmedQuery}"` : 'Ingen oppskrifter matcher filteret'}
+              {hasQuery ? t('Ingen treff på "{query}"', { query: trimmedQuery }) : t('Ingen oppskrifter matcher filteret')}
             </p>
           ) : (
             <div className="sok-result-list">
@@ -175,7 +177,7 @@ export function SokPage() {
                     onClick={() => navigate(`/oppskrift/${recipe.id}`)}
                   >
                     <span className="sok-card-title">{recipe.title}</span>
-                    {recipe.kind === 'technique' && <span className="sok-card-kind">Teknikk</span>}
+                    {recipe.kind === 'technique' && <span className="sok-card-kind">{t('Teknikk')}</span>}
                     {snippet && (
                       <span className="sok-snippet">
                         {snippet.prefix}

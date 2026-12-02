@@ -2,6 +2,7 @@
 // velger selv under «Personaliser handlelisten» (se shoppingPreferences.ts).
 // Alle valgene starter på mandag denne uken, så det som ikke er krysset av
 // tidligere i uken blir med.
+import { dayOfMonth, getLang, t } from './i18n.ts'
 import { addWeeks, currentWeekStart, dayDate, menuDayDate, toIsoDate } from './menuWeeks.ts'
 
 // week: ut denne uken (mandag–søndag), som før.
@@ -53,17 +54,21 @@ export function daysInRange<T extends { week_start?: string; weekday: number }>(
 }
 
 export function rangeLabel(range: ShoppingRange): string {
-  return range === 'month' ? 'Månedshandling' : 'Ukeshandling'
+  return range === 'month' ? t('Månedshandling') : t('Ukeshandling')
 }
 
 // «Tor 15.»
 export function shortDayLabel(isoDate: string): string {
   const date = parseIsoDate(isoDate)
-  return `${WEEKDAYS_SHORT[(date.getDay() + 6) % 7]} ${date.getDate()}.`
+  return `${t(WEEKDAYS_SHORT[(date.getDay() + 6) % 7])} ${dayOfMonth(date.getDate())}`
 }
 
 // «t.o.m. ons 21. okt»
 export function rangeEndLabel(end: string): string {
   const date = parseIsoDate(end)
+  if (getLang() === 'en') {
+    // «until Wed 21 Oct»
+    return `until ${t(WEEKDAYS_SHORT[(date.getDay() + 6) % 7])} ${date.getDate()} ${date.toLocaleDateString('en-GB', { month: 'short' })}`
+  }
   return `t.o.m. ${WEEKDAYS_SHORT[(date.getDay() + 6) % 7].toLowerCase()} ${date.getDate()}. ${MONTHS_SHORT[date.getMonth()]}`
 }
