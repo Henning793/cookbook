@@ -159,7 +159,7 @@ export function SokPage() {
 
       {showResults && (
         <div className="sok-results">
-          <p className="sok-results-count">{results.length} treff</p>
+          <p className="sok-results-count">{t('{n} treff', { n: results.length })}</p>
 
           {results.length === 0 ? (
             <p className="status-message">

@@ -654,7 +654,7 @@ export function RecipeForm({
               {group.rows.map((row, rowIndex) => renderIngredientRow(groupIndex, rowIndex, row))}
             </div>
             <button type="button" className="row-add" onClick={() => addIngredientRow(groupIndex)}>
-              + Legg til ingrediens i {group.name?.trim() || 'komponenten'}
+              {t('+ Legg til ingrediens i {name}', { name: group.name?.trim() || t('komponenten') })}
             </button>
           </div>
         )

@@ -134,7 +134,7 @@ export function BliMedPage() {
   if (preview.already_member) {
     return (
       <div className="page familie-page">
-        <h1 className="oppskrift-title">Du er allerede med i {preview.family_name}</h1>
+        <h1 className="oppskrift-title">{t('Du er allerede med i {name}', { name: preview.family_name })}</h1>
         <div className="familie-footer">
           <button type="button" className="cta-button" onClick={() => leave('/')}>
             {t('Til kokeboka')}

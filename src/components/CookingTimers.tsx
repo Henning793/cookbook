@@ -53,7 +53,7 @@ export function TimerCard({ timer, large = false, showLabel = true }: { timer: C
               <Plus size={18} strokeWidth={2.5} aria-hidden="true" />1
             </button>
             <button type="button" className="cooking-timer-stop" onClick={() => remove(timer.id)}>
-              <Timer size={18} strokeWidth={2.5} aria-hidden="true" /> Stopp
+              <Timer size={18} strokeWidth={2.5} aria-hidden="true" /> {t('Stopp')}
             </button>
           </>
         ) : (

@@ -56,7 +56,14 @@ function initialLang(): Lang {
 let current: Lang = initialLang()
 const listeners = new Set<() => void>()
 
-if (typeof document !== 'undefined') document.documentElement.lang = current
+// Språket og tittelen på fanen (index.html har den norske tittelen).
+function applyToDocument(lang: Lang) {
+  if (typeof document === 'undefined') return
+  document.documentElement.lang = lang
+  document.title = translate(lang, 'Mine oppskrifter')
+}
+
+applyToDocument(current)
 
 export function getLang(): Lang {
   return current
@@ -72,7 +79,7 @@ export function setLang(lang: Lang) {
   } catch {
     // Valget gjelder da bare til appen lukkes, med mindre det er lagret på brukeren.
   }
-  if (typeof document !== 'undefined') document.documentElement.lang = lang
+  applyToDocument(lang)
   listeners.forEach((listener) => listener())
 }
 

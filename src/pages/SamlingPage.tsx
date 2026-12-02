@@ -67,7 +67,7 @@ export function SamlingPage() {
           )}
         </nav>
 
-        <h1 className="samling-title">{collection?.name ?? ''}</h1>
+        <h1 className="samling-title">{tagLabel(collection?.name ?? '')}</h1>
 
         {collectionRecipeIds === null || loading ? (
           <p className="status-message">{t('Laster samling...')}</p>
@@ -168,7 +168,7 @@ export function SamlingPage() {
                 <span className="samling-recipe-info">
                   <span className="samling-recipe-title">{recipe.title}</span>
                   {recipe.total_minutes != null && (
-                    <span className="samling-recipe-meta">{recipe.total_minutes} min</span>
+                    <span className="samling-recipe-meta">{t('{n} min', { n: recipe.total_minutes })}</span>
                   )}
                 </span>
                 {otherTag && (

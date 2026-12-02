@@ -330,7 +330,7 @@ function Kokemodus() {
           stepSeconds != null && (
             <button type="button" className="kokemodus-timer-start" onClick={() => handleStartTimer(stepSeconds)}>
               <Timer size={20} strokeWidth={2.5} aria-hidden="true" />
-              Start {formatDuration(stepSeconds)}
+              {t('Start {time}', { time: formatDuration(stepSeconds) })}
             </button>
           )
         )}

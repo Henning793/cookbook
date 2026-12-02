@@ -1,10 +1,11 @@
-import { t } from '../lib/i18n'
+import { locale, t } from '../lib/i18n'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ChevronLeft } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { listCollections } from '../lib/collections'
 import type { Collection } from '../types'
+import { tagLabel } from '../lib/tags'
 
 export function SamlingerPage() {
   const navigate = useNavigate()
@@ -42,14 +43,16 @@ export function SamlingerPage() {
         <p className="status-message">{t('Ingen samlinger enda. Legg en etikett på en oppskrift for å opprette en.')}</p>
       ) : (
         <div className="samling-recipe-list">
-          {collections.map((collection) => (
+          {[...collections]
+            .sort((a, b) => tagLabel(a.name).localeCompare(tagLabel(b.name), locale()))
+            .map((collection) => (
             <button
               type="button"
               key={collection.id}
               className="samling-recipe-row"
               onClick={() => navigate(`/samlinger/${collection.id}`)}
             >
-              <span className="samling-recipe-title">{collection.name}</span>
+              <span className="samling-recipe-title">{tagLabel(collection.name)}</span>
             </button>
           ))}
         </div>

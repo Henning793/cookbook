@@ -69,3 +69,37 @@ test('språk fra nettleseren: norsk først gir norsk, engelsk gir engelsk, eller
   assert.equal(langFromBrowser(['sv-SE']), 'nb')
   assert.equal(langFromBrowser([]), 'nb')
 })
+
+test('etiketter: faste og vanlige navn oversettes, egne navn står som de er', async () => {
+  const { setLang } = await import('./i18n.ts')
+  const { tagLabel } = await import('./tags.ts')
+  assert.equal(tagLabel('Middag'), 'Middag')
+  setLang('en')
+  try {
+    assert.equal(tagLabel('Middag'), 'Dinner')
+    assert.equal(tagLabel('Asiatisk'), 'Asian')
+    assert.equal(tagLabel('kaker'), 'Cakes')
+    assert.equal(tagLabel('Bestemors beste'), 'Bestemors beste')
+  } finally {
+    setLang('nb')
+  }
+})
+
+test('ingen norsk tekst står rett i JSX uten t()', async () => {
+  const ts = (await import('typescript')).default
+  // Navn og tegn som skal stå likt på begge språk.
+  const allowed = new Set(['Kokeboka', '&minus;', 'coop.no/oppskrifter/lasagne', '×', 'M', 'A'])
+  const found: string[] = []
+  for (const file of sourceFiles('src').filter((f) => f.endsWith('.tsx'))) {
+    const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+    const visit = (node: import('typescript').Node) => {
+      if (node.kind === ts.SyntaxKind.JsxText) {
+        const text = node.getText().trim().replace(/\s+/g, ' ')
+        if (/[A-Za-zÆØÅæøå]{2,}/.test(text) && !allowed.has(text) && !text.startsWith('Mangler VITE_')) found.push(`${file}: ${text}`)
+      }
+      ts.forEachChild(node, visit)
+    }
+    visit(source)
+  }
+  assert.deepEqual(found, [])
+})

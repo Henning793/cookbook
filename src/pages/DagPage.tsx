@@ -126,7 +126,7 @@ export function DagPage() {
                   </span>
                 ) : tabProgress?.kind === 'done' ? (
                   <span className="dag-tab-status">
-                    <Check size={11} strokeWidth={3} aria-hidden="true" /> Ferdig
+                    <Check size={11} strokeWidth={3} aria-hidden="true" /> {t('Ferdig')}
                   </span>
                 ) : null}
               </button>

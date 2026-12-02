@@ -1,3 +1,4 @@
+import { tagLabel } from '../lib/tags'
 import { t } from '../lib/i18n'
 import { useNavigate } from 'react-router-dom'
 import { ChevronLeft } from 'lucide-react'
@@ -104,7 +105,7 @@ export function FamiliePage() {
     }
     if (share.share_type === 'collection') {
       const name = share.collection_id ? collectionNames[share.collection_id] : ''
-      return name ? t('Samlingen «{name}»', { name }) : t('Samling')
+      return name ? t('Samlingen «{name}»', { name: tagLabel(name) }) : t('Samling')
     }
     return t('Hele kokeboka')
   }
@@ -316,7 +317,7 @@ export function FamiliePage() {
           {t('Send en invitasjonslenke til den du vil ha med i gruppen, for eksempel på SMS.')}
         </p>
         <button type="button" className="cta-button" onClick={() => setShowInviteDialog(true)}>
-          Inviter til {family.name}
+          {t('Inviter til {name}', { name: family.name })}
         </button>
       </div>
 

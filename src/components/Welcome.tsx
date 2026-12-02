@@ -246,10 +246,10 @@ function MenuScene() {
           amount={
             <>
               <span className={k('old out')} style={d(6.5)}>
-                1 stk
+                {t('1 stk')}
               </span>
               <span className={k('new pop')} style={d(6.6)}>
-                2 stk
+                {t('2 stk')}
               </span>
             </>
           }
