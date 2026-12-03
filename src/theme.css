@@ -120,7 +120,7 @@
   --color-label: var(--color-text);
   --color-line: #e4e2d3;
   --color-accent: #2a5a12;
-  --color-accent-2: #5546c2;
+  --color-accent-2: #0f2d00;
   --color-on-accent: #fdfdf7;
 
   --color-neutral-100: #fdfdf7;
@@ -143,33 +143,34 @@
   --color-accent-800: #173a08;
   --color-accent-900: #0f2d00;
 
-  /* Lavendel som andrefarge, som hjertet og låsen hos MatPrat. */
-  --color-accent-2-100: #f1eefe;
-  --color-accent-2-200: #e6e2fd;
-  --color-accent-2-300: #cdc6fb;
-  --color-accent-2-400: #a99ff5;
-  --color-accent-2-500: #7d70e0;
-  --color-accent-2-600: #5546c2;
-  --color-accent-2-700: #4a3fae;
-  --color-accent-2-800: #362d85;
-  --color-accent-2-900: #221c55;
+  /* Andrefargen er også grønn (ikke lilla): limegrønt i flatene og
+     mørkegrønt i tekst og merker. */
+  --color-accent-2-100: #dcf1bd;
+  --color-accent-2-200: #c3e88d;
+  --color-accent-2-300: #a9d86b;
+  --color-accent-2-400: #7fb546;
+  --color-accent-2-500: #4c7f22;
+  --color-accent-2-600: #0f2d00;
+  --color-accent-2-700: #0f2d00;
+  --color-accent-2-800: #0b2200;
+  --color-accent-2-900: #071600;
 
   /* Merkelappene på oppskrifter: limegrønne piller med mørk tekst. */
   --color-tag-bg: var(--color-accent-300);
   --color-tag-fg: var(--color-text);
 
-  /* Flatene bak ikonene: lime, lavendel og fersken, med mørkere ikon i samme
+  /* Flatene bak ikonene: lime, beige og fersken, med mørkere ikon i samme
      farge. Ikonfargene holder 4.5:1. */
   --color-tint-0-bg: #dcf1bd;
-  --color-tint-0-fg: #3a6a14;
-  --color-tint-1-bg: #e9e5fd;
-  --color-tint-1-fg: #5546c2;
+  --color-tint-0-fg: #2a5a12;
+  --color-tint-1-bg: #eceadd;
+  --color-tint-1-fg: #2a5a12;
   --color-tint-2-bg: #fde6d3;
   --color-tint-2-fg: #a2461b;
   --color-tag-tint-0-bg: #dcf1bd;
-  --color-tag-tint-0-fg: #3a6a14;
-  --color-tag-tint-1-bg: #e9e5fd;
-  --color-tag-tint-1-fg: #5546c2;
+  --color-tag-tint-0-fg: #2a5a12;
+  --color-tag-tint-1-bg: #eceadd;
+  --color-tag-tint-1-fg: #2a5a12;
   --color-tag-tint-2-bg: #fde6d3;
   --color-tag-tint-2-fg: #a2461b;
 
