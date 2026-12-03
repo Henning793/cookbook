@@ -822,7 +822,7 @@
 }
 
 .section-kicker {
-  font-family: var(--font-body);
+  font-family: var(--font-label);
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -937,12 +937,13 @@
 }
 
 .oppskrift-tag {
+  font-family: var(--font-label);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-accent-2-700);
-  background: var(--color-accent-2-200);
+  color: var(--color-tag-fg);
+  background: var(--color-tag-bg);
   padding: 4px 10px;
   border-radius: 999px;
 }
@@ -998,6 +999,7 @@
 }
 
 .oppskrift-fact-label {
+  font-family: var(--font-label);
   display: block;
   font-size: 11px;
   letter-spacing: 0.1em;
@@ -1249,7 +1251,7 @@
 }
 
 .kokemodus-step-kicker {
-  font-family: var(--font-body);
+  font-family: var(--font-label);
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -1275,6 +1277,7 @@
 }
 
 .kokemodus-need-label {
+  font-family: var(--font-label);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.09em;
@@ -1712,7 +1715,7 @@
 }
 
 .profil-kicker {
-  font-family: var(--font-body);
+  font-family: var(--font-label);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
@@ -2026,6 +2029,7 @@ button.hjem-tonight {
 }
 
 .hjem-tonight-label {
+  font-family: var(--font-label);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -2545,6 +2549,7 @@ button.hjem-tonight {
 }
 
 .ukesmeny-day-abbr {
+  font-family: var(--font-label);
   width: 34px;
   text-align: center;
   font-size: 11px;
@@ -2569,6 +2574,7 @@ button.hjem-tonight {
 }
 
 .ukesmeny-day-freetext-tag {
+  font-family: var(--font-label);
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -2739,7 +2745,7 @@ button.hjem-tonight {
   display: inline-block;
   margin-left: 6px;
   vertical-align: 2px;
-  font: 700 10.5px/1 var(--font-body);
+  font: 700 10.5px/1 var(--font-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   background: var(--color-accent-2);
@@ -2911,6 +2917,7 @@ button.hjem-tonight {
 }
 
 .recipe-picker-servings-label {
+  font-family: var(--font-label);
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -3251,7 +3258,7 @@ button.hjem-tonight {
 
 .handleliste-freetext-title,
 .handleliste-basket-title {
-  font-family: var(--font-body);
+  font-family: var(--font-label);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;

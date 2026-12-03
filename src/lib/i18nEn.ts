@@ -625,7 +625,7 @@ export const EN: Record<string, string> = {
   "Varm og lun": "Warm and cosy",
   "Lys og moderne": "Light and modern",
   "Jordfarger på papir og serif-overskrifter.": "Earthy colours on paper and serif headings.",
-  "Lyse flater, grønn aksent og enkel skrift.": "Light surfaces, green accent and clean type.",
+  "Kremhvitt og grønt med smal, fet skrift.": "Cream and green with narrow, bold type.",
   "Bytter farger og skrift. Alt annet er som før.": "Changes colours and fonts. Everything else stays the same.",
   "Utseendet er byttet her, men ble ikke lagret på kontoen din.": "The appearance changed here, but was not saved to your account.",
 }
