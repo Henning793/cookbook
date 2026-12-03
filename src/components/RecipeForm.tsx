@@ -5,7 +5,7 @@ import { StepTimerField } from './StepTimerField'
 import { stripTimerMarker, timerOverride, withTimerOverride } from '../lib/stepTimer'
 import { Check, GripVertical, Plus } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
-import { UNITS } from '../lib/units'
+import { UNITS, unitLabel } from '../lib/units'
 import { capitalizeFirst, capitalizeIngredients, componentSuggestions } from '../lib/recipeIngredients'
 import { CustomUnitDialog } from './CustomUnitDialog'
 import { useDragSort } from './useDragSort'
@@ -492,7 +492,7 @@ export function RecipeForm({
           >
             {UNITS.map((unit) => (
               <option key={unit} value={unit}>
-                {unit}
+                {unitLabel(unit)}
               </option>
             ))}
             <option value="annet">{t('annet')}</option>

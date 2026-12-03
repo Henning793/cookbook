@@ -1,6 +1,6 @@
 import { t } from '../lib/i18n'
 import { useState, type FormEvent } from 'react'
-import { UNITS } from '../lib/units'
+import { UNITS, unitLabel } from '../lib/units'
 
 interface Props {
   initialValue: string
@@ -52,7 +52,7 @@ export function CustomUnitDialog({ initialValue, onConfirm, onPickStandard, onCl
                     className="custom-unit-standard-option"
                     onClick={() => onPickStandard(unit)}
                   >
-                    {unit}
+                    {unitLabel(unit)}
                   </button>
                 ))}
               </div>

@@ -34,11 +34,9 @@ import { rangeEnd, rangeEndLabel, rangeLabel, shortDayLabel, DEFAULT_SHOPPING_RA
 import { countUnchecked, freetextByDay, mergeShoppingRows } from '../lib/shoppingMerge'
 import { Login } from '../components/Login'
 import type { MenuDay, Recipe } from '../types'
+import { formatAmountUnit } from '../lib/units'
 
-function formatAmount(amount: number | null, unit: string): string {
-  if (amount === null) return unit
-  return `${amount.toLocaleString(locale())} ${unit}`.trim()
-}
+const formatAmount = formatAmountUnit
 
 const keyFor = ingredientKey
 
