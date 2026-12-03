@@ -57,6 +57,14 @@ cache, slik at tidligere sette oppskrifter også vises uten nett.
    Appen sier «gruppe» der den før sa «familie», og denne filen bytter ordet
    i feilmeldingene fra databasefunksjonene. Tabeller, kolonner og
    funksjoner heter fortsatt `family_*`.
+
+   Kjør [`supabase/migration_standardretter.sql`](supabase/migration_standardretter.sql)
+   for at nye brukere skal få seks eksempeloppskrifter (Middag, Frokost,
+   Lunsj, Vegetar, Dessert, Bakst) når kontoen opprettes, så appen ikke
+   føles tom. Eksisterende brukere får ingenting. Eksemplene er vanlige
+   oppskrifter som kan endres og slettes fritt. Blir en ny bruker med i en
+   gruppe som finnes fra før, slettes eksemplene de ikke har endret eller
+   lagt i ukesmenyen, så gruppen ikke får nye kopier for hvert medlem.
 6. Gå til **Project settings -> API**. Du trenger to verdier derfra:
    - **Project URL**
    - **anon public key**
