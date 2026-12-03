@@ -185,11 +185,13 @@
   --shadow-md: 0 2px 8px color-mix(in srgb, #0f2d00 8%, transparent);
   --shadow-lg: 0 10px 28px color-mix(in srgb, #0f2d00 14%, transparent);
 
-  --kok-bg: #13260a;
-  --kok-panel: #1e3613;
-  --kok-fg: #f4f6ea;
-  --kok-accent: #3f7a1c;
-  --kok-accent-soft: #c3e88d;
+  /* Kokemodus: varm kullsvart bakgrunn i stedet for skoggrønt, grønt bare
+     som dempet aksent (knapp, fremdrift, steg-etikett). */
+  --kok-bg: #1d1b17;
+  --kok-panel: #2a2722;
+  --kok-fg: #f5f1e6;
+  --kok-accent: #55703a;
+  --kok-accent-soft: #c9dca0;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
