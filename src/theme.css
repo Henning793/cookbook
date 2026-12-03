@@ -18,6 +18,9 @@
   --color-tint-1-fg: var(--color-accent-600);
   --color-tint-2-bg: var(--color-neutral-200);
   --color-tint-2-fg: var(--color-neutral-600);
+  /* Merkelappene øverst på en oppskrift. */
+  --color-tag-bg: var(--color-accent-2-200);
+  --color-tag-fg: var(--color-accent-2-700);
   --color-tag-tint-0-bg: var(--color-accent-100);
   --color-tag-tint-0-fg: var(--color-accent-700);
   --color-tag-tint-1-bg: var(--color-accent-2-100);
@@ -66,6 +69,8 @@
   --font-heading-weight: 600;
   --font-heading-tracking: -0.01em;
   --font-body: "Nunito Sans", system-ui, sans-serif;
+  /* Små etiketter med store bokstaver (TID, I KVELD, merkelapper). */
+  --font-label: var(--font-body);
 
   --space-1: 4.4px;
   --space-2: 8.8px;
@@ -98,83 +103,93 @@
   --kok-accent-soft: #f6a06b;
 }
 
-/* «Lys og moderne»: luftig og lys med hvite flater, dempet grønn aksent og
-   Manrope i overskriftene. Valgt under Meg › Utseende (se lib/theme.ts).
+/* «Lys og moderne»: kremhvit side med varme beige kort, nesten svart grønn
+   tekst, mørkegrønne knapper og limegrønne piller, inspirert av MatPrat.
+   Overskrifter i smal, fet grotesk (Archivo Narrow) og små etiketter i
+   monospace (IBM Plex Mono). Valgt under Meg › Utseende (se lib/theme.ts).
    Bare farger, skrift og skygger byttes; mål og plassering er de samme.
-   Tekstfargene holder minst 4.5:1 mot bakgrunn og kort (aksent 4.6:1); dempet tekst
-   (#434c46) er mørkere enn mockupen, siden den grå ble for svak. */
+   Tekstfargene holder minst 4.5:1 mot bakgrunn og kort (dempet tekst 8.4:1,
+   aksent 7.3:1, limegrønne piller 10.9:1). */
 :root[data-theme="modern"] {
-  --color-bg: #eef1ec;
-  --color-surface: #f8faf7;
-  --color-card: #ffffff;
-  --color-text: #202824;
-  --color-text-soft: #434c46;
-  /* Feltnavn skal være svarte: grått ble for svakt på de lyse flatene. */
+  --color-bg: #fdfdf7;
+  --color-surface: #f9f9f2;
+  --color-card: #f4f3ea;
+  --color-text: #0f2d00;
+  --color-text-soft: #3e4a33;
+  /* Feltnavn skal være mørke: grått ble for svakt på de lyse flatene. */
   --color-label: var(--color-text);
-  --color-line: #dde3dc;
-  --color-accent: #247a57;
-  --color-accent-2: #b3452a;
-  --color-on-accent: #ffffff;
+  --color-line: #e4e2d3;
+  --color-accent: #2a5a12;
+  --color-accent-2: #0f2d00;
+  --color-on-accent: #fdfdf7;
 
-  --color-neutral-100: #fcfdfb;
-  --color-neutral-200: #e2e8e1;
-  --color-neutral-300: #e0e6df;
-  --color-neutral-400: #c4cdc5;
-  --color-neutral-500: #97a29a;
-  --color-neutral-600: #6f7a72;
-  --color-neutral-700: #434c46;
-  --color-neutral-800: #3c463f;
-  --color-neutral-900: #202824;
+  --color-neutral-100: #fdfdf7;
+  --color-neutral-200: #eceadd;
+  --color-neutral-300: #e4e2d3;
+  --color-neutral-400: #c9c8b5;
+  --color-neutral-500: #9c9c86;
+  --color-neutral-600: #6b6e5a;
+  --color-neutral-700: #3e4a33;
+  --color-neutral-800: #283a1c;
+  --color-neutral-900: #0f2d00;
 
-  --color-accent-100: #dfeee5;
-  --color-accent-200: #cfe5d8;
-  --color-accent-300: #a9d5bc;
-  --color-accent-400: #74ba95;
-  --color-accent-500: #3f9a70;
-  --color-accent-600: #247a57;
-  --color-accent-700: #1b6446;
-  --color-accent-800: #134d35;
-  --color-accent-900: #0b3223;
+  --color-accent-100: #eef8df;
+  --color-accent-200: #dcf1bd;
+  --color-accent-300: #c3e88d;
+  --color-accent-400: #9fd05e;
+  --color-accent-500: #5f9a2c;
+  --color-accent-600: #2a5a12;
+  --color-accent-700: #1f4a0c;
+  --color-accent-800: #173a08;
+  --color-accent-900: #0f2d00;
 
-  --color-accent-2-100: #fff0ea;
-  --color-accent-2-200: #ffe0d4;
-  --color-accent-2-300: #ffc2ab;
-  --color-accent-2-400: #ff9a78;
-  --color-accent-2-500: #f0714d;
-  --color-accent-2-600: #b3452a;
-  --color-accent-2-700: #a33f22;
-  --color-accent-2-800: #7c2e17;
-  --color-accent-2-900: #4f1c0d;
+  /* Andrefargen er også grønn (ikke lilla): limegrønt i flatene og
+     mørkegrønt i tekst og merker. */
+  --color-accent-2-100: #dcf1bd;
+  --color-accent-2-200: #c3e88d;
+  --color-accent-2-300: #a9d86b;
+  --color-accent-2-400: #7fb546;
+  --color-accent-2-500: #4c7f22;
+  --color-accent-2-600: #0f2d00;
+  --color-accent-2-700: #0f2d00;
+  --color-accent-2-800: #0b2200;
+  --color-accent-2-900: #071600;
 
-  /* Lekne pastellflater (fersken, lilla, himmel) med mørkere ikon i samme
-     farge, så det ikke blir grønt overalt. Ikonfargene holder 4.5:1. */
-  --color-tint-0-bg: #ffe9dd;
-  --color-tint-0-fg: #b24a22;
-  --color-tint-1-bg: #efe9fb;
-  --color-tint-1-fg: #6a48b0;
-  --color-tint-2-bg: #e3efff;
-  --color-tint-2-fg: #2f5ea8;
-  --color-tag-tint-0-bg: #ffe9dd;
-  --color-tag-tint-0-fg: #b24a22;
-  --color-tag-tint-1-bg: #efe9fb;
-  --color-tag-tint-1-fg: #6a48b0;
-  --color-tag-tint-2-bg: #e3efff;
-  --color-tag-tint-2-fg: #2f5ea8;
+  /* Merkelappene på oppskrifter: limegrønne piller med mørk tekst. */
+  --color-tag-bg: var(--color-accent-300);
+  --color-tag-fg: var(--color-text);
 
-  --font-heading: "Manrope", system-ui, sans-serif;
-  --font-heading-weight: 800;
-  --font-heading-tracking: -0.025em;
-  --font-body: "DM Sans", system-ui, sans-serif;
+  /* Flatene bak ikonene: lime, beige og fersken, med mørkere ikon i samme
+     farge. Ikonfargene holder 4.5:1. */
+  --color-tint-0-bg: #dcf1bd;
+  --color-tint-0-fg: #2a5a12;
+  --color-tint-1-bg: #eceadd;
+  --color-tint-1-fg: #2a5a12;
+  --color-tint-2-bg: #fde6d3;
+  --color-tint-2-fg: #a2461b;
+  --color-tag-tint-0-bg: #dcf1bd;
+  --color-tag-tint-0-fg: #2a5a12;
+  --color-tag-tint-1-bg: #eceadd;
+  --color-tag-tint-1-fg: #2a5a12;
+  --color-tag-tint-2-bg: #fde6d3;
+  --color-tag-tint-2-fg: #a2461b;
 
-  --shadow-sm: 0 1px 3px color-mix(in srgb, #21392b 10%, transparent);
-  --shadow-md: 0 4px 16px color-mix(in srgb, #21392b 12%, transparent);
-  --shadow-lg: 0 12px 32px color-mix(in srgb, #21392b 16%, transparent);
+  --font-heading: "Archivo Narrow", "Arial Narrow", system-ui, sans-serif;
+  --font-heading-weight: 700;
+  --font-heading-tracking: -0.005em;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-label: "IBM Plex Mono", ui-monospace, monospace;
 
-  --kok-bg: #1f2622;
-  --kok-panel: #2b342e;
-  --kok-fg: #f1f4ef;
-  --kok-accent: #247a57;
-  --kok-accent-soft: #7fd1a8;
+  /* Flatt som hos MatPrat: bare en svak skygge. */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #0f2d00 6%, transparent);
+  --shadow-md: 0 2px 8px color-mix(in srgb, #0f2d00 8%, transparent);
+  --shadow-lg: 0 10px 28px color-mix(in srgb, #0f2d00 14%, transparent);
+
+  --kok-bg: #13260a;
+  --kok-panel: #1e3613;
+  --kok-fg: #f4f6ea;
+  --kok-accent: #3f7a1c;
+  --kok-accent-soft: #c3e88d;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
