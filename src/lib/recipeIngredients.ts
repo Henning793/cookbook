@@ -1,4 +1,4 @@
-import { locale } from './i18n.ts'
+import { formatAmountUnit } from './units.ts'
 import type { IngredientItem, RecipeComponent, RecipeIngredients } from '../types.ts'
 import { stripTimerMarker } from './stepTimer.ts'
 
@@ -462,5 +462,5 @@ export function ingredientsForStep(
 export function formatScaledAmount(item: IngredientItem, factor: number): string {
   if (item.amount == null) return ''
   const value = Math.round(item.amount * factor * 10) / 10
-  return `${value.toLocaleString(locale())} ${item.unit}`.trim()
+  return formatAmountUnit(value, item.unit)
 }

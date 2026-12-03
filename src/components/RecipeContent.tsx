@@ -1,11 +1,7 @@
-import { locale, t } from '../lib/i18n'
+import { t } from '../lib/i18n'
 import { StepText } from './StepText'
-import { allIngredients } from '../lib/recipeIngredients'
+import { allIngredients, formatScaledAmount } from '../lib/recipeIngredients'
 import type { IngredientItem, Recipe } from '../types'
-
-function formatNumber(value: number) {
-  return value.toLocaleString(locale())
-}
 
 // Ingredienser og fremgangsmåte, skalert med scaleFactor. Brukes på
 // oppskriftssiden og på dagssiden i ukesmenyen.
@@ -17,8 +13,7 @@ export function RecipeContent({ recipe, scaleFactor }: { recipe: Recipe; scaleFa
     return (
       <li key={index} className="oppskrift-ingredient-row">
         <span className="oppskrift-ingredient-amount">
-          {ingredient.amount != null &&
-            `${formatNumber(Math.round(ingredient.amount * scaleFactor * 10) / 10)} ${ingredient.unit}`}
+          {formatScaledAmount(ingredient, scaleFactor)}
         </span>
         <span>{ingredient.name}</span>
       </li>
