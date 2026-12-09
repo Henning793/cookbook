@@ -56,7 +56,10 @@ async function upsertDay(
   familyId: string | null,
   week: string,
   weekday: number,
-  patch: Partial<Pick<MenuDay, 'entry_type' | 'recipe_id' | 'freetext' | 'servings' | 'extra_dishes' | 'main_servings'>>
+  patch: Partial<Pick<MenuDay, 'entry_type' | 'recipe_id' | 'freetext' | 'servings' | 'extra_dishes' | 'main_servings'>>,
+  // Når innholdet ble planlagt. Standard er nå; en rett som bare flyttes tar
+  // med seg tiden sin, så handlelisten ikke tror den er ny (se applyChecks).
+  updatedAt: string = new Date().toISOString()
 ): Promise<void> {
   const userId = await currentUserId()
 
@@ -78,7 +81,7 @@ async function upsertDay(
     extra_dishes: [],
     main_servings: null,
     ...patch,
-    updated_at: new Date().toISOString(),
+    updated_at: updatedAt,
   }
 
   if (existing) {
@@ -134,10 +137,10 @@ export async function clearMenuDay(familyId: string | null, week: string, weekda
 export async function swapMenuDays(familyId: string | null, week: string, a: number, b: number): Promise<void> {
   if (a === b) return
   const days = await listMenuDays(familyId, week)
-  const contentA = dayContent(days.find((d) => d.weekday === a))
-  const contentB = dayContent(days.find((d) => d.weekday === b))
-  await upsertDay(familyId, week, a, contentB)
-  await upsertDay(familyId, week, b, contentA)
+  const dayA = days.find((d) => d.weekday === a)
+  const dayB = days.find((d) => d.weekday === b)
+  await upsertDay(familyId, week, a, dayContent(dayB), dayB?.updated_at || undefined)
+  await upsertDay(familyId, week, b, dayContent(dayA), dayA?.updated_at || undefined)
 }
 
 // Kopierer alle dagene i uken from til uken to. Det som lå i uken to fra før

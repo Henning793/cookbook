@@ -27,7 +27,7 @@ export type { CheckState as CheckedItem } from './shoppingAggregate.ts'
 import type { CheckState } from './shoppingAggregate.ts'
 
 export async function listCheckedItems(familyId: string | null): Promise<CheckState[]> {
-  const query = supabase.from('shopping_checked_items').select('normalized_name, unit, cleared, covered_through')
+  const query = supabase.from('shopping_checked_items').select('normalized_name, unit, cleared, covered_through, checked_at')
   const { data, error } = familyId
     ? await query.eq('family_id', familyId)
     : await query.is('family_id', null).eq('owner_id', await currentUserId())
