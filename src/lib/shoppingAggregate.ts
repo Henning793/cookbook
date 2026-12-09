@@ -192,6 +192,10 @@ export interface CheckState {
   unit: string
   cleared: boolean
   covered_through: string | null
+  // Når varen ble krysset av. Dager i ukesmenyen som er lagt til eller endret
+  // etter dette, er ikke dekket av avkrysningen. Mangler i lister husket fra
+  // før feltet fantes.
+  checked_at?: string | null
 }
 
 export interface CheckedIngredient extends AggregatedIngredient {
@@ -214,12 +218,24 @@ export function applyChecks(
 ): CheckedIngredient[] {
   const checkByKey = new Map(checks.map((c) => [ingredientKey(c.normalized_name, c.unit), c]))
   const laterByDate = new Map<string, Map<string, AggregatedIngredient>>()
-  const neededAfter = (date: string) => {
-    let later = laterByDate.get(date)
+  // Det som trengs til dager avkrysningen ikke dekker: dager etter date, og
+  // dager som er planlagt eller endret etter at varen ble krysset av (f.eks.
+  // en rett lagt til på nytt i dag).
+  const neededAfter = (date: string, checkedAt: string | null) => {
+    const cacheKey = `${date}|${checkedAt ?? ''}`
+    let later = laterByDate.get(cacheKey)
     if (!later) {
-      const rest = aggregateIngredients(days.filter((d) => menuDayDate(d) > date), recipes)
+      const checkedTime = checkedAt ? Date.parse(checkedAt) : NaN
+      const rest = aggregateIngredients(
+        days.filter(
+          (d) =>
+            menuDayDate(d) > date ||
+            (!Number.isNaN(checkedTime) && !!d.updated_at && Date.parse(d.updated_at) > checkedTime)
+        ),
+        recipes
+      )
       later = new Map(rest.map((i) => [ingredientKey(i.normalizedName, i.unit), i]))
-      laterByDate.set(date, later)
+      laterByDate.set(cacheKey, later)
     }
     return later
   }
@@ -232,7 +248,7 @@ export function applyChecks(
       result.push({ ...item, checked: false, extra: false })
       continue
     }
-    const rest = neededAfter(check.covered_through ?? defaultCoveredThrough).get(key)
+    const rest = neededAfter(check.covered_through ?? defaultCoveredThrough, check.checked_at ?? null).get(key)
     if (rest) result.push({ ...rest, checked: false, extra: true })
     else if (!check.cleared) result.push({ ...item, checked: true, extra: false })
   }

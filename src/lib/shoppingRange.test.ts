@@ -104,3 +104,26 @@ test('avkrysning uten dato gjelder ut denne uken', () => {
   assert.equal(item.extra, true)
   assert.equal(item.amount, 3)
 })
+
+test('en rett lagt til etter avkrysningen kommer med på listen', () => {
+  // Løk krysset av for hele perioden 10. okt. Gryta onsdag 21. ble lagt til
+  // etterpå, så den trenger løk selv om dagen er innenfor perioden.
+  const later = [
+    { ...day('2026-10-12', 3, 'curry'), updated_at: '2026-10-09T10:00:00Z' },
+    { ...day('2026-10-19', 2, 'gryte'), updated_at: '2026-10-15T10:00:00Z' },
+  ]
+  const all = aggregateIngredients(later, recipes)
+  const [item] = applyChecks(all, [{ ...check('2026-10-21', true), checked_at: '2026-10-10T10:00:00Z' }], later, recipes, '2026-10-18')
+  assert.equal(item.checked, false)
+  assert.equal(item.extra, true)
+  assert.equal(item.amount, 3)
+})
+
+test('dager planlagt før avkrysningen er fortsatt dekket', () => {
+  const before = days.map((d) => ({ ...d, updated_at: '2026-10-09T10:00:00Z' }))
+  const all = aggregateIngredients(before, recipes)
+  assert.deepEqual(
+    applyChecks(all, [{ ...check('2026-10-21', true), checked_at: '2026-10-10T10:00:00Z' }], before, recipes, '2026-10-18'),
+    []
+  )
+})
