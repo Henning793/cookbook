@@ -2,6 +2,7 @@ import { t } from '../lib/i18n'
 import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { linkedSuggestions, recipeBaseServings, toMenuDayDishes } from '../lib/menuDishes'
+import { exactRecipe, freetextFromQuery } from '../lib/pickerSearch'
 import type { DraftDish, MenuDayDishes } from '../lib/menuDishes'
 import type { Recipe } from '../types'
 
@@ -77,7 +78,7 @@ export function RecipePickerDialog({
   const [openDish, setOpenDish] = useState<number | null>(null)
   const [query, setQuery] = useState('')
   const [freetext, setFreetext] = useState('')
-  // Fritekst-retten som redigeres, eller null for en ny.
+  // Fritekst-retten som redigeres.
   const [freetextIndex, setFreetextIndex] = useState<number | null>(null)
 
   const recipeIds = recipeIdsOf(dishes)
@@ -101,8 +102,30 @@ export function RecipePickerDialog({
     setMode('list')
   }
 
-  function openFreetext(index: number | null) {
-    const dish = index !== null ? dishes[index] : undefined
+  const queryFreetext = freetextFromQuery(query)
+  const queryRecipe = exactRecipe(query, filtered)
+
+  // Det man skrev i søkefeltet legges til uten oppskrift.
+  function addFreetext(text: string) {
+    // En tom dag med bare fritekst lagres med en gang, som før.
+    if (dishes.length === 0) {
+      onFreetext(text)
+      return
+    }
+    setDishes((current) => [...current, { freetext: text }])
+    setQuery('')
+    setMode('list')
+  }
+
+  // Enter i søkefeltet: oppskriften som heter nøyaktig det man skrev, ellers
+  // fritekst.
+  function submitQuery() {
+    if (queryRecipe) addDish(queryRecipe)
+    else if (queryFreetext) addFreetext(queryFreetext)
+  }
+
+  function openFreetext(index: number) {
+    const dish = dishes[index]
     setFreetext(dish && 'freetext' in dish ? dish.freetext : '')
     setFreetextIndex(index)
     setMode('freetext')
@@ -111,16 +134,7 @@ export function RecipePickerDialog({
   function submitFreetext() {
     const text = freetext.trim()
     if (!text) return
-    // En tom dag med bare fritekst lagres med en gang, som før.
-    if (dishes.length === 0) {
-      onFreetext(text)
-      return
-    }
-    setDishes((current) =>
-      freetextIndex !== null
-        ? current.map((dish, i) => (i === freetextIndex ? { freetext: text } : dish))
-        : [...current, { freetext: text }]
-    )
+    setDishes((current) => current.map((dish, i) => (i === freetextIndex ? { freetext: text } : dish)))
     setMode('list')
   }
 
@@ -169,18 +183,14 @@ export function RecipePickerDialog({
             <input
               type="text"
               className="del-dialog-input"
-              placeholder={dishes.length > 0 ? t('F.eks. Salat, Brød') : t('F.eks. Taco, Rester')}
+              placeholder={t('F.eks. Salat, Brød')}
               autoFocus
               value={freetext}
               onChange={(e) => setFreetext(e.target.value)}
             />
             <div className="del-dialog-actions">
-              <button
-                type="button"
-                className="del-dialog-cancel"
-                onClick={() => setMode(dishes.length > 0 ? 'list' : 'search')}
-              >
-                {dishes.length > 0 ? t('Tilbake') : t('Velg oppskrift')}
+              <button type="button" className="del-dialog-cancel" onClick={() => setMode('list')}>
+                {t('Tilbake')}
               </button>
               <button
                 type="button"
@@ -188,7 +198,7 @@ export function RecipePickerDialog({
                 disabled={!freetext.trim()}
                 onClick={submitFreetext}
               >
-                {dishes.length === 0 ? t('Bruk fritekst') : freetextIndex !== null ? t('Lagre') : t('Legg til')}
+                {t('Lagre')}
               </button>
             </div>
           </>
@@ -199,21 +209,45 @@ export function RecipePickerDialog({
             <input
               type="text"
               className="del-dialog-input"
-              placeholder={t('Søk etter oppskrift')}
+              placeholder={t('Søk eller skriv en rett')}
+              enterKeyHint="done"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+                  e.preventDefault()
+                  submitQuery()
+                }
+              }}
             />
             <div className="recipe-picker-list">
-              {filtered.map((recipe) => (
-                <button
-                  type="button"
-                  key={recipe.id}
-                  className="samling-recipe-row"
-                  onClick={() => addDish(recipe)}
-                >
-                  <span className="samling-recipe-title">{recipe.title}</span>
-                </button>
-              ))}
+              {queryFreetext && filtered.length === 0 ? (
+                <div className="recipe-picker-nohit">
+                  <p>{t('Ingen oppskrift heter «{text}».', { text: query.trim() })}</p>
+                  <button type="button" className="recipe-picker-freetext-big" onClick={() => addFreetext(queryFreetext)}>
+                    {t('+ Legg til «{text}» uten oppskrift', { text: queryFreetext })}
+                  </button>
+                  <p className="recipe-picker-nohit-note">{t('Teller ikke med i handlelisten.')}</p>
+                </div>
+              ) : (
+                <>
+                  {filtered.map((recipe) => (
+                    <button
+                      type="button"
+                      key={recipe.id}
+                      className="samling-recipe-row"
+                      onClick={() => addDish(recipe)}
+                    >
+                      <span className="samling-recipe-title">{recipe.title}</span>
+                    </button>
+                  ))}
+                  {queryFreetext && !queryRecipe && (
+                    <button type="button" className="recipe-picker-freetext-row" onClick={() => addFreetext(queryFreetext)}>
+                      {t('+ «{text}» uten oppskrift', { text: queryFreetext })}
+                    </button>
+                  )}
+                </>
+              )}
             </div>
             <div className="del-dialog-actions">
               <button
@@ -387,11 +421,6 @@ export function RecipePickerDialog({
         )}
 
         <div className="recipe-picker-links">
-          {mode !== 'freetext' && (
-            <button type="button" className="nav-link" onClick={() => openFreetext(null)}>
-              {dishes.length > 0 ? t('Legg til uten oppskrift') : t('Eller skriv noe fritt')}
-            </button>
-          )}
           {onClear && (
             <button type="button" className="nav-link" onClick={onClear}>
               {t('Tøm dagen')}
