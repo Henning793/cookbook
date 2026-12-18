@@ -63,24 +63,34 @@ test('alfabetisk innenfor samme gruppe', () => {
   )
 })
 
-test('mellomrom på slutten betyr hele ord', () => {
+test('mellomrom etter: ordet må slutte der', () => {
   const recipes = [
     recipe('Thai-porchetta', ['Flaksalt']),
     recipe('Laksecurry med nudler'),
     recipe('Pasta', ['Røkt laks']),
+    recipe('Fjellmiddag', ['Villaks']),
+    recipe('Elvemiddag', ['Villaksen']),
     recipe('Fiskesuppe', [], ['Legg laks i gryta.']),
   ]
   assert.deepEqual(
     searchRecipes(recipes, 'laks ').map((r) => r.recipe.title),
-    ['Pasta', 'Fiskesuppe']
+    ['Pasta', 'Fjellmiddag', 'Fiskesuppe']
   )
+  assert.equal(searchRecipes(recipes, 'laks').length, 6)
+})
+
+test('mellomrom foran: ordet må starte der', () => {
+  const recipes = [recipe('Laksecurry'), recipe('Middag', ['Villaks']), recipe('Thai', ['Flaksalt'])]
   assert.deepEqual(
-    searchRecipes(recipes, 'laks').map((r) => r.recipe.title),
-    ['Laksecurry med nudler', 'Pasta', 'Thai-porchetta', 'Fiskesuppe']
+    searchRecipes(recipes, ' laks').map((r) => r.recipe.title),
+    ['Laksecurry']
   )
 })
 
-test('hele ord finner ordet selv om det også står midt i et annet ord', () => {
-  const match = findMatch(recipe('Middag', ['Flaksalt og laks']), 'laks', [], true)
+test('ordslutt finner ordet selv om det også står midt i et annet ord', () => {
+  const match = findMatch(recipe('Middag', ['Flaksalt og laks']), 'laks', [], {
+    mustStartWord: false,
+    mustEndWord: true,
+  })
   assert.equal(match?.index, 12)
 })
