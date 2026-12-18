@@ -2,7 +2,7 @@ import { tagLabel } from '../lib/tags'
 import { t } from '../lib/i18n'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ChevronLeft, Search } from 'lucide-react'
+import { ChevronLeft, Search, SlidersHorizontal, X } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { allIngredients, stepDisplayText } from '../lib/recipeIngredients'
 import type { Recipe } from '../types'
@@ -65,6 +65,7 @@ export function SokPage() {
   }, [recipes, availableTags])
 
   const [query, setQuery] = useState('')
+  const [filterOpen, setFilterOpen] = useState(false)
   const [debouncedQuery, setDebouncedQuery] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -81,6 +82,8 @@ export function SokPage() {
   const hasQuery = trimmedQuery !== ''
   const hasActiveFilters = filters.tag !== null || filters.ownerId !== null
   const showResults = hasQuery || hasActiveFilters
+  const activeOwner = profiles.find((profile) => profile.id === filters.ownerId) ?? null
+  const activeCount = (filters.tag !== null ? 1 : 0) + (filters.ownerId !== null ? 1 : 0)
 
   const candidates = useMemo(() => {
     if (!hasQuery) {
@@ -122,40 +125,121 @@ export function SokPage() {
         />
       </div>
 
-      <div className="sok-chips">
-        {tagsWithRecipes.map((tag) => (
-          <button
-            key={tag}
-            type="button"
-            className={
-              filters.tag === tag ? 'sok-chip sok-chip-active-accent' : 'sok-chip'
-            }
-            onClick={() => setFilters({ tag: filters.tag === tag ? null : tag })}
-          >
-            {tagLabel(tag)}
-          </button>
-        ))}
-        {ownersWithRecipes.map((profile) => (
-          <button
-            key={profile.id}
-            type="button"
-            className={
-              filters.ownerId === profile.id ? 'sok-chip sok-chip-active-sage' : 'sok-chip'
-            }
-            onClick={() =>
-              setFilters({ ownerId: filters.ownerId === profile.id ? null : profile.id })
-            }
-          >
-            {profile.display_name}
-          </button>
-        ))}
-        <button type="button" className="sok-chip" disabled>
-          {t('Under 30 min')}
+      <div className="sok-filter-row">
+        <button
+          type="button"
+          className={activeCount > 0 ? 'sok-filter-button sok-filter-button-active' : 'sok-filter-button'}
+          aria-haspopup="dialog"
+          onClick={() => setFilterOpen(true)}
+        >
+          <SlidersHorizontal size={14} strokeWidth={2.5} aria-hidden="true" />
+          {t('Filter')}
+          {activeCount > 0 && <span className="sok-filter-count">{activeCount}</span>}
         </button>
-        <button type="button" className="sok-chip" disabled>
-          {t('Har bilde')}
-        </button>
+        {filters.tag !== null && (
+          <button
+            type="button"
+            className="sok-chip sok-chip-active-accent sok-chip-removable"
+            aria-label={t('Fjern filteret {name}', { name: tagLabel(filters.tag) })}
+            onClick={() => setFilters({ tag: null })}
+          >
+            {tagLabel(filters.tag)}
+            <X size={13} strokeWidth={2.75} aria-hidden="true" />
+          </button>
+        )}
+        {activeOwner && (
+          <button
+            type="button"
+            className="sok-chip sok-chip-active-sage sok-chip-removable"
+            aria-label={t('Fjern filteret {name}', { name: activeOwner.display_name })}
+            onClick={() => setFilters({ ownerId: null })}
+          >
+            {activeOwner.display_name}
+            <X size={13} strokeWidth={2.75} aria-hidden="true" />
+          </button>
+        )}
       </div>
+
+      {filterOpen && (
+        <div className="del-dialog-backdrop" onClick={() => setFilterOpen(false)}>
+          <div
+            className="del-dialog-sheet sok-filter-sheet"
+            role="dialog"
+            aria-labelledby="sok-filter-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2 className="del-dialog-title" id="sok-filter-title">
+              {t('Filtrer oppskrifter')}
+            </h2>
+
+            {tagsWithRecipes.length > 0 && (
+              <section className="sok-filter-section">
+                <h3 className="sok-filter-heading">{t('Kategori')}</h3>
+                <div className="sok-chips">
+                  {tagsWithRecipes.map((tag) => (
+                    <button
+                      key={tag}
+                      type="button"
+                      aria-pressed={filters.tag === tag}
+                      className={filters.tag === tag ? 'sok-chip sok-chip-active-accent' : 'sok-chip'}
+                      onClick={() => setFilters({ tag: filters.tag === tag ? null : tag })}
+                    >
+                      {tagLabel(tag)}
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {ownersWithRecipes.length > 0 && (
+              <section className="sok-filter-section">
+                <h3 className="sok-filter-heading">{t('Hvem')}</h3>
+                <div className="sok-chips">
+                  {ownersWithRecipes.map((profile) => (
+                    <button
+                      key={profile.id}
+                      type="button"
+                      aria-pressed={filters.ownerId === profile.id}
+                      className={filters.ownerId === profile.id ? 'sok-chip sok-chip-active-sage' : 'sok-chip'}
+                      onClick={() =>
+                        setFilters({ ownerId: filters.ownerId === profile.id ? null : profile.id })
+                      }
+                    >
+                      {profile.display_name}
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <section className="sok-filter-section">
+              <h3 className="sok-filter-heading">{t('Annet')}</h3>
+              <div className="sok-chips">
+                <button type="button" className="sok-chip" disabled>
+                  {t('Under 30 min')}
+                </button>
+                <button type="button" className="sok-chip" disabled>
+                  {t('Har bilde')}
+                </button>
+              </div>
+            </section>
+
+            <div className="del-dialog-actions">
+              <button
+                type="button"
+                className="del-dialog-cancel"
+                disabled={activeCount === 0}
+                onClick={() => setFilters({ tag: null, ownerId: null })}
+              >
+                {t('Nullstill')}
+              </button>
+              <button type="button" className="del-dialog-submit" onClick={() => setFilterOpen(false)}>
+                {showResults ? t('Vis {n} treff', { n: results.length }) : t('Ferdig')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {showResults && (
         <div className="sok-results">

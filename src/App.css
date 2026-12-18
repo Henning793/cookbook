@@ -1587,6 +1587,80 @@
   color: var(--color-bg);
 }
 
+/* Filterknappen samler alle filtrene i et ark; bare aktive filtre vises på siden. */
+.sok-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.sok-filter-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  background: none;
+  border: 1px solid var(--color-neutral-400);
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.sok-filter-button-active {
+  border-color: var(--color-text);
+}
+
+.sok-filter-count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sok-chip-removable {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 10px;
+}
+
+.sok-filter-sheet {
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+
+.sok-filter-section .sok-chips {
+  margin-top: 0;
+}
+
+.sok-filter-heading {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-neutral-700);
+  margin: 0 0 10px;
+}
+
+.del-dialog-cancel:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .sok-results {
   padding-top: 22px;
 }
