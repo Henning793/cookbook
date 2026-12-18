@@ -60,8 +60,8 @@ export function SokPage() {
       return recipes.map((recipe) => ({ recipe, match: null as Match | null }))
     }
     // Teknikker er med i tekstsøket, men ikke når man bare filtrerer på etikett eller eier.
-    return searchRecipes([...recipes, ...techniques], trimmedQuery, techniques)
-  }, [recipes, techniques, trimmedQuery, hasQuery])
+    return searchRecipes([...recipes, ...techniques], debouncedQuery, techniques)
+  }, [recipes, techniques, debouncedQuery, hasQuery])
 
   const results = useMemo(
     () =>

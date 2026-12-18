@@ -62,3 +62,25 @@ test('alfabetisk innenfor samme gruppe', () => {
     ['Grillet laks', 'Laks i ovn', 'Ørret og laks']
   )
 })
+
+test('mellomrom på slutten betyr hele ord', () => {
+  const recipes = [
+    recipe('Thai-porchetta', ['Flaksalt']),
+    recipe('Laksecurry med nudler'),
+    recipe('Pasta', ['Røkt laks']),
+    recipe('Fiskesuppe', [], ['Legg laks i gryta.']),
+  ]
+  assert.deepEqual(
+    searchRecipes(recipes, 'laks ').map((r) => r.recipe.title),
+    ['Pasta', 'Fiskesuppe']
+  )
+  assert.deepEqual(
+    searchRecipes(recipes, 'laks').map((r) => r.recipe.title),
+    ['Laksecurry med nudler', 'Pasta', 'Thai-porchetta', 'Fiskesuppe']
+  )
+})
+
+test('hele ord finner ordet selv om det også står midt i et annet ord', () => {
+  const match = findMatch(recipe('Middag', ['Flaksalt og laks']), 'laks', [], true)
+  assert.equal(match?.index, 12)
+})
