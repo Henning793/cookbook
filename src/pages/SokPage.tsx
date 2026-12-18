@@ -4,39 +4,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ChevronLeft, Search, SlidersHorizontal, X } from 'lucide-react'
 import { useApp } from '../context/AppContext'
-import { allIngredients, stepDisplayText } from '../lib/recipeIngredients'
-import type { Recipe } from '../types'
+import { searchRecipes, type SearchMatch } from '../lib/recipeSearch'
 
-interface Match {
-  text: string
-  index: number
-}
-
-function findMatch(recipe: Recipe, query: string, techniques: Recipe[]): Match | null {
-  const lowerQuery = query.toLowerCase()
-
-  const titleIndex = recipe.title.toLowerCase().indexOf(lowerQuery)
-  if (titleIndex !== -1) {
-    return { text: recipe.title, index: titleIndex }
-  }
-
-  for (const ingredient of allIngredients(recipe.ingredients)) {
-    const index = ingredient.name.toLowerCase().indexOf(lowerQuery)
-    if (index !== -1) {
-      return { text: ingredient.name, index }
-    }
-  }
-
-  for (const rawStep of recipe.steps) {
-    const step = stepDisplayText(rawStep, recipe.ingredients, techniques)
-    const index = step.toLowerCase().indexOf(lowerQuery)
-    if (index !== -1) {
-      return { text: step, index }
-    }
-  }
-
-  return null
-}
+type Match = SearchMatch
 
 function buildSnippet(match: Match, queryLength: number) {
   const { text, index } = match
@@ -90,9 +60,7 @@ export function SokPage() {
       return recipes.map((recipe) => ({ recipe, match: null as Match | null }))
     }
     // Teknikker er med i tekstsøket, men ikke når man bare filtrerer på etikett eller eier.
-    return [...recipes, ...techniques]
-      .map((recipe) => ({ recipe, match: findMatch(recipe, trimmedQuery, techniques) }))
-      .filter((entry): entry is { recipe: Recipe; match: Match } => entry.match !== null)
+    return searchRecipes([...recipes, ...techniques], trimmedQuery, techniques)
   }, [recipes, techniques, trimmedQuery, hasQuery])
 
   const results = useMemo(
