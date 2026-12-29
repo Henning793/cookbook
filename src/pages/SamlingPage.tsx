@@ -1,10 +1,11 @@
 import { t } from '../lib/i18n'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams, useLocation } from 'react-router-dom'
-import { ChevronLeft, Share2 } from 'lucide-react'
+import { ChevronLeft, Share2, Trash2 } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { UNTAGGED_TAG, UNTAGGED_LABEL, tagLabel } from '../lib/tags'
 import { listRecipeIdsInCollection, getCollection } from '../lib/collections'
+import { DeleteCollectionDialog } from '../components/DeleteCollectionDialog'
 import { DelLenkeDialog } from '../components/DelLenkeDialog'
 import { SwipeToMenuRow } from '../components/SwipeToMenuRow'
 import { AddToMenuSheet } from '../components/AddToMenuSheet'
@@ -27,9 +28,11 @@ export function SamlingPage() {
   const params = useParams<{ tag?: string; id?: string }>()
   const location = useLocation()
   const navigate = useNavigate()
-  const { recipes, availableTags, loading, family, session } = useApp()
+  const { recipes, allRecipes, availableTags, loading, family, session, myRole, outgoingShares, reload, reloadFamily } =
+    useApp()
   const [collectionRecipeIds, setCollectionRecipeIds] = useState<string[] | null>(null)
   const [showFamilyShareDialog, setShowFamilyShareDialog] = useState(false)
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false)
   const [collection, setCollection] = useState<Collection | null>(null)
   // Oppskriften som skal legges i ukesmenyen (dra raden mot venstre eller hold inne).
   const [menuRecipe, setMenuRecipe] = useState<Recipe | null>(null)
@@ -51,6 +54,7 @@ export function SamlingPage() {
     // samling (collection.family_id null) kan aldri deles, siden man må
     // være medlem av en familie for å starte en deling i det hele tatt.
     const canShareCollection = !!family && !!collection && collection.family_id === family.id
+    const canDeleteCollection = canShareCollection && myRole === 'admin'
 
     return (
       <div className="page samling-page">
@@ -100,6 +104,30 @@ export function SamlingPage() {
               )
             })}
           </div>
+        )}
+
+        {canDeleteCollection && (
+          <button type="button" className="samling-delete-button" onClick={() => setShowDeleteDialog(true)}>
+            <Trash2 size={16} aria-hidden="true" />
+            {t('Slett samling')}
+          </button>
+        )}
+
+        {showDeleteDialog && canDeleteCollection && (
+          <DeleteCollectionDialog
+            collection={collection}
+            recipeCount={
+              allRecipes.filter((r) => r.family_id === collection.family_id && r.tags.includes(collection.name)).length
+            }
+            shared={outgoingShares.some((s) => s.collection_id === collection.id && s.status === 'accepted')}
+            onDeleted={() => {
+              reload()
+              reloadFamily()
+              navigate('/samlinger', { replace: true })
+            }}
+            onFailed={reload}
+            onClose={() => setShowDeleteDialog(false)}
+          />
         )}
 
         {showFamilyShareDialog && family && collectionId && (
