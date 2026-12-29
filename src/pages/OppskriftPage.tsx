@@ -20,7 +20,7 @@ export function OppskriftPage() {
   const { id } = useParams<{ id: string }>()
   const location = useLocation()
   const navigate = useNavigate()
-  const { allRecipes, session, reload, availableTags, loading, family, members } = useApp()
+  const { allRecipes, session, reload, availableTags, loading, family, members, myRole } = useApp()
 
   const [editing, setEditing] = useState(false)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
@@ -95,7 +95,8 @@ export function OppskriftPage() {
     recipe,
     session?.user.id ?? '',
     family?.id ?? null,
-    new Set(members.map((m) => m.user_id))
+    new Set(members.map((m) => m.user_id)),
+    myRole
   )
 
   const parsedTarget = Number(targetServingsInput.replace(',', '.'))

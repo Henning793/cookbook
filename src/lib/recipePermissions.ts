@@ -1,21 +1,25 @@
-import type { Recipe } from '../types'
+import type { FamilyRole, Recipe } from '../types'
 
-// Mirrors the recipes update/delete RLS policy in supabase/migration_family_groups.sql — keep both in sync.
+// Mirrors the recipes update/delete RLS policies in supabase/migration_family_groups.sql and
+// supabase/migration_gruppeadmin_redigerer.sql — keep them in sync.
 // The owner can always edit their own recipe, unconditionally - including
 // a personal recipe, one in their current family, or one left behind in a
 // family they've since left/switched away from. Only when the viewer is
 // NOT the owner does family membership matter at all (editing someone
-// else's recipe requires being in its family AND that owner no longer
-// being a member there, or the recipe having no owner at all).
+// else's recipe requires being in its family AND either being admin there,
+// that owner no longer being a member there, or the recipe having no owner
+// at all).
 export function canEditRecipe(
   recipe: Recipe,
   currentUserId: string,
   currentFamilyId: string | null,
-  familyMemberIds: Set<string>
+  familyMemberIds: Set<string>,
+  currentRole: FamilyRole | null
 ): boolean {
   if (recipe.owner_id === currentUserId) return true
   if (recipe.family_id === null) return false
   if (recipe.family_id !== currentFamilyId) return false
+  if (currentRole === 'admin') return true
   if (!recipe.owner_id) return true
   return !familyMemberIds.has(recipe.owner_id)
 }

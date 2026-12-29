@@ -57,6 +57,9 @@ cache, slik at tidligere sette oppskrifter også vises uten nett.
    Appen sier «gruppe» der den før sa «familie», og denne filen bytter ordet
    i feilmeldingene fra databasefunksjonene. Tabeller, kolonner og
    funksjoner heter fortsatt `family_*`.
+
+   Kjør også [`supabase/migration_gruppeadmin_redigerer.sql`](supabase/migration_gruppeadmin_redigerer.sql).
+   Den lar admin i en gruppe endre og slette alle oppskriftene i gruppen.
 6. Gå til **Project settings -> API**. Du trenger to verdier derfra:
    - **Project URL**
    - **anon public key**
@@ -136,9 +139,10 @@ Uten en rad i `profiles` vises brukerens oppskrifter i appen med navnet
   til etter det, mens man allerede er medlem, tilhører automatisk gruppen
   fra starten av.
 - En oppskrift som tilhører en gruppe er synlig for alle medlemmer av den
-  gruppen, men kan fortsatt kun **endres eller slettes** av den som
-  opprettet den (med mindre oppretteren ikke lenger er medlem av gruppen —
-  da kan alle nåværende medlemmer redigere den i stedet for at den låses).
+  gruppen, men kan kun **endres eller slettes** av den som opprettet den og
+  av **admin** i gruppen (den som opprettet gruppen). Er oppretteren ikke
+  lenger medlem av gruppen, kan alle nåværende medlemmer redigere den i
+  stedet for at den låses.
 - Gruppe er alltid valgfritt: en innlogget bruker kan legge til, endre og
   slette sine egne oppskrifter uten noen gang å opprette eller bli med i en
   gruppe. "Gruppe"-lenken på profilsiden (`/familie`) er der for den som
