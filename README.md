@@ -60,6 +60,10 @@ cache, slik at tidligere sette oppskrifter også vises uten nett.
 
    Kjør også [`supabase/migration_gruppeadmin_redigerer.sql`](supabase/migration_gruppeadmin_redigerer.sql).
    Den lar admin i en gruppe endre og slette alle oppskriftene i gruppen.
+
+   Kjør deretter [`supabase/migration_gruppeversjoner.sql`](supabase/migration_gruppeversjoner.sql).
+   Den lar en gruppe endre oppskrifter andre grupper har delt med den, uten
+   at originalen endres. Gruppens versjon vises i stedet for originalen.
 6. Gå til **Project settings -> API**. Du trenger to verdier derfra:
    - **Project URL**
    - **anon public key**

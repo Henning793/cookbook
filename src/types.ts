@@ -22,6 +22,25 @@ export interface RecipeIngredients {
 // Den vises i sin egen liste og holdes utenfor samlinger og ukesmeny.
 export type RecipeKind = 'recipe' | 'technique'
 
+// Innholdet en gruppe kan ha sin egen versjon av (se RecipeVersionRow).
+export interface RecipeContentFields {
+  title: string
+  description?: string | null
+  ingredients: RecipeIngredients
+  steps: string[]
+  image_url: string | null
+  tags: string[]
+  servings?: number | null
+}
+
+// En rad i recipe_versions: gruppens egen versjon av en oppskrift som er delt
+// med den. Lagt til av migration_gruppeversjoner.sql.
+export interface RecipeVersionRow extends RecipeContentFields {
+  recipe_id: string
+  family_id: string
+  original_changed: boolean
+}
+
 export interface Recipe {
   id: string
   created_at: string
@@ -38,9 +57,12 @@ export interface Recipe {
   kind: RecipeKind
   // Lagt til av migration_recipe_header_fields.sql (Task 7). Frem til den
   // migreringen er kjørt finnes ikke kolonnene i databasen, så disse er alltid undefined.
-  description?: string
-  total_minutes?: number
-  servings?: number
+  description?: string | null
+  total_minutes?: number | null
+  servings?: number | null
+  // Satt når gruppen har sin egen versjon av en delt oppskrift. Feltene over
+  // er da gruppens, og originalen ligger her.
+  groupVersion?: { original: RecipeContentFields; originalChanged: boolean }
 }
 
 export interface Profile {

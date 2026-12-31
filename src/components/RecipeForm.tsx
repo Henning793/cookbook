@@ -110,7 +110,10 @@ interface Props {
   heading: string
   // En teknikk har ikke porsjoner eller etiketter, og «Du trenger» er valgfritt.
   kind: RecipeKind
-  onKindChange: (kind: RecipeKind) => void
+  /** Uten denne kan typen ikke byttes. */
+  onKindChange?: (kind: RecipeKind) => void
+  /** Forklaring øverst i skjemaet. */
+  note?: string
   initial?: {
     title: string
     description?: string | null
@@ -133,6 +136,7 @@ export function RecipeForm({
   heading,
   kind,
   onKindChange,
+  note,
   initial,
   availableTags,
   submitLabel,
@@ -516,8 +520,9 @@ export function RecipeForm({
     <>
     <form className="add-recipe-form" onSubmit={handleSubmit}>
       <h2>{heading}</h2>
+      {note && <p className="form-note">{note}</p>}
 
-      <div className="kind-switch" role="group" aria-label={t('Type')}>
+      {onKindChange && <div className="kind-switch" role="group" aria-label={t('Type')}>
         <button
           type="button"
           className={isTechnique ? 'kind-switch-option' : 'kind-switch-option kind-switch-option-active'}
@@ -534,7 +539,7 @@ export function RecipeForm({
         >
           {t('Teknikk')}
         </button>
-      </div>
+      </div>}
 
       <label htmlFor="title">{t('Tittel')}</label>
       <input

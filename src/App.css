@@ -953,6 +953,50 @@
   background: var(--color-neutral-300);
 }
 
+.group-version {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.group-version-changed {
+  border-color: var(--color-tag-fg);
+  background: var(--color-tag-bg);
+}
+
+.group-version p {
+  margin: 0 0 8px;
+}
+
+.group-version-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.group-version-actions button {
+  font: inherit;
+  font-weight: 600;
+  padding: 6px 0;
+  border: none;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.group-version-actions .group-version-danger {
+  color: var(--color-danger);
+}
+
+.form-note {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
 .oppskrift-heading {
   font-size: 34px;
   line-height: 1.05;
