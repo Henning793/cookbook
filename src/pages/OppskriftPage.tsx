@@ -9,7 +9,7 @@ import { DelLenkeDialog } from '../components/DelLenkeDialog'
 import { createShareLink } from '../lib/shares'
 import { canEditRecipe, isSharedIn } from '../lib/recipePermissions'
 import { getFamilyName } from '../lib/families'
-import { GroupVersionBox } from '../components/GroupVersionBox'
+import { GroupVersionLine } from '../components/GroupVersionLine'
 import { keepGroupVersion, resetGroupVersion, saveGroupVersion } from '../lib/recipeVersionStore'
 import { originalOf } from '../lib/recipeVersions'
 import { RecipeContent } from '../components/RecipeContent'
@@ -29,13 +29,16 @@ export function OppskriftPage() {
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [showFamilyShareDialog, setShowFamilyShareDialog] = useState(false)
 
-  // Id-en til oppskriften der originalen vises i stedet for gruppens versjon.
-  const [originalShownFor, setOriginalShownFor] = useState<string | null>(null)
+  const recipe = allRecipes.find((r) => r.id === id)
+  const groupVersion = recipe?.groupVersion
+  // Kvitteringen etter tilbakestilling, siden arket og linjen da forsvinner.
+  const [resetNoticeFor, setResetNoticeFor] = useState<string | null>(null)
 
-  const storedRecipe = allRecipes.find((r) => r.id === id)
-  const groupVersion = storedRecipe?.groupVersion
-  const showingOriginal = !!groupVersion && originalShownFor === id
-  const recipe = storedRecipe && showingOriginal ? originalOf(storedRecipe) : storedRecipe
+  useEffect(() => {
+    if (!resetNoticeFor) return
+    const timer = window.setTimeout(() => setResetNoticeFor(null), 5000)
+    return () => window.clearTimeout(timer)
+  }, [resetNoticeFor])
   const isTechnique = recipe?.kind === 'technique'
   // Typen kan byttes i redigeringsskjemaet; null betyr uendret.
   const [editKind, setEditKind] = useState<RecipeKind | null>(null)
@@ -109,7 +112,7 @@ export function OppskriftPage() {
   )
 
   // En delt oppskrift endres som gruppens egen versjon, aldri hos avsenderen.
-  const canEditVersion = sharedIn && family !== null && !showingOriginal
+  const canEditVersion = sharedIn && family !== null
 
   const parsedTarget = Number(targetServingsInput.replace(',', '.'))
   const scaleFactor =
@@ -257,20 +260,21 @@ export function OppskriftPage() {
         <h1 className="oppskrift-heading">{recipe.title}</h1>
 
         {groupVersion && family && (
-          <GroupVersionBox
+          <GroupVersionLine
             key={recipe.id}
+            original={originalOf(recipe)}
+            ownImageUrl={recipe.image_url}
+            allRecipes={allRecipes}
+            servings={currentServings}
             originName={originFamilyName}
             originalChanged={groupVersion.originalChanged}
-            showingOriginal={showingOriginal}
-            onToggleOriginal={() => setOriginalShownFor(showingOriginal ? null : recipe.id)}
             onKeep={async () => {
               await keepGroupVersion(recipe.id, family.id)
-              setOriginalShownFor(null)
               reload()
             }}
             onReset={async () => {
               await resetGroupVersion(recipe.id, family.id)
-              setOriginalShownFor(null)
+              setResetNoticeFor(recipe.id)
               reload()
             }}
           />
@@ -338,8 +342,7 @@ export function OppskriftPage() {
           </div>
         )}
 
-        {/* Kokemodus bruker gruppens versjon, så den startes ikke fra originalen. */}
-        {!showingOriginal && <button
+        <button
           type="button"
           className="cta-button"
           disabled={recipe.steps.length === 0}
@@ -353,10 +356,16 @@ export function OppskriftPage() {
           }
         >
           {t('Start kokemodus')}
-        </button>}
+        </button>
 
         <RecipeContent recipe={recipe} scaleFactor={scaleFactor} />
       </div>
+
+      {resetNoticeFor === recipe.id && (
+        <div className="ukesmeny-notice" role="status">
+          <span>{t('Oppskriften er tilbakestilt til originalen.')}</span>
+        </div>
+      )}
     </div>
   )
 }
