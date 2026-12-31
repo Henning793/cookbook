@@ -953,43 +953,135 @@
   background: var(--color-neutral-300);
 }
 
-.group-version {
-  margin: 0 0 16px;
-  padding: 12px 14px;
-  border: 1px solid var(--color-neutral-300);
-  border-radius: 12px;
-  font-size: 14px;
-}
-
-.group-version-changed {
-  border-color: var(--color-tag-fg);
-  background: var(--color-tag-bg);
-}
-
-.group-version p {
-  margin: 0 0 8px;
-}
-
-.group-version-actions {
+/* Linjen under tittelen når gruppen har sin egen versjon av en delt oppskrift. */
+.group-version-line {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--color-text-soft);
 }
 
-.group-version-actions button {
+.group-version-line button {
   font: inherit;
   font-weight: 600;
-  padding: 6px 0;
+  /* Større trykkflate uten at linjen tar mer plass. */
+  padding: 10px 8px;
+  margin: -10px -8px;
   border: none;
   background: none;
-  color: inherit;
+  color: var(--color-text);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
 }
 
-.group-version-actions .group-version-danger {
+.group-version-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* Originalen, åpnet fra linjen over. */
+.del-dialog-sheet.original-sheet {
+  max-height: 92dvh;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+.original-sheet-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 8px 24px;
+  font-weight: 700;
+}
+
+.original-sheet-header button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.original-sheet-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 24px calc(28px + env(safe-area-inset-bottom));
+}
+
+.original-sheet-image {
+  display: block;
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+
+.original-sheet-servings {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+
+.original-sheet-end {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-line);
+}
+
+.original-sheet-end p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+
+.original-sheet-end button {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.original-sheet-keep {
+  border: 1px solid var(--color-line);
+  background: var(--color-card);
+  color: var(--color-text);
+}
+
+.original-sheet-reset {
+  border: 1px solid var(--color-danger);
+  background: none;
   color: var(--color-danger);
+}
+
+/* Midt på skjermen, så «Ja, tilbakestill» ikke havner der man nettopp trykket. */
+.del-dialog-backdrop.original-confirm-backdrop {
+  align-items: center;
+  padding: 20px;
+}
+
+.del-dialog-sheet.original-confirm {
+  max-width: 420px;
+  border-radius: 24px;
+  padding: 24px;
 }
 
 .form-note {
