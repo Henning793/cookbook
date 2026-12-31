@@ -9,6 +9,9 @@ import { DelLenkeDialog } from '../components/DelLenkeDialog'
 import { createShareLink } from '../lib/shares'
 import { canEditRecipe, isSharedIn } from '../lib/recipePermissions'
 import { getFamilyName } from '../lib/families'
+import { GroupVersionBox } from '../components/GroupVersionBox'
+import { keepGroupVersion, resetGroupVersion, saveGroupVersion } from '../lib/recipeVersionStore'
+import { originalOf } from '../lib/recipeVersions'
 import { RecipeContent } from '../components/RecipeContent'
 import { FROM_RECIPE_STATE } from '../lib/kokemodusExit'
 import { isFromMenu, parseServingsParam } from '../lib/menuServings'
@@ -26,7 +29,13 @@ export function OppskriftPage() {
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [showFamilyShareDialog, setShowFamilyShareDialog] = useState(false)
 
-  const recipe = allRecipes.find((r) => r.id === id)
+  // Id-en til oppskriften der originalen vises i stedet for gruppens versjon.
+  const [originalShownFor, setOriginalShownFor] = useState<string | null>(null)
+
+  const storedRecipe = allRecipes.find((r) => r.id === id)
+  const groupVersion = storedRecipe?.groupVersion
+  const showingOriginal = !!groupVersion && originalShownFor === id
+  const recipe = storedRecipe && showingOriginal ? originalOf(storedRecipe) : storedRecipe
   const isTechnique = recipe?.kind === 'technique'
   // Typen kan byttes i redigeringsskjemaet; null betyr uendret.
   const [editKind, setEditKind] = useState<RecipeKind | null>(null)
@@ -65,7 +74,7 @@ export function OppskriftPage() {
 
   useEffect(() => {
     setTargetServingsInput(String(menuServings ?? recipe?.servings ?? 1))
-  }, [recipe?.id, menuServings])
+  }, [recipe?.id, recipe?.servings, menuServings])
 
   const sharedIn = recipe ? isSharedIn(recipe, session?.user.id ?? '', family?.id ?? null) : false
 
@@ -99,11 +108,20 @@ export function OppskriftPage() {
     myRole
   )
 
+  // En delt oppskrift endres som gruppens egen versjon, aldri hos avsenderen.
+  const canEditVersion = sharedIn && family !== null && !showingOriginal
+
   const parsedTarget = Number(targetServingsInput.replace(',', '.'))
   const scaleFactor =
     Number.isFinite(parsedTarget) && parsedTarget > 0 ? parsedTarget / baseServings : 1
 
   async function handleUpdate(values: RecipeFormValues) {
+    if (canEditVersion) {
+      await saveGroupVersion(recipe!.id, family!.id, values)
+      reload()
+      setEditing(false)
+      return
+    }
     // kind sendes bare når typen er byttet - se handleSubmit i NyOppskriftPage.
     const row: RecipeFormValues & { kind?: RecipeKind } =
       editKind && editKind !== recipe!.kind ? { ...values, kind: editKind } : values
@@ -148,7 +166,12 @@ export function OppskriftPage() {
           <RecipeForm
             heading={formKind === 'technique' ? t('Rediger teknikk') : t('Rediger oppskrift')}
             kind={formKind}
-            onKindChange={setEditKind}
+            onKindChange={canEditVersion ? undefined : setEditKind}
+            note={
+              canEditVersion
+                ? t('Endringene gjelder bare for {name}. Originalen hos avsenderen blir ikke endret.', { name: family!.name })
+                : undefined
+            }
             initial={{
               title: recipe.title,
               description: recipe.description ?? null,
@@ -166,7 +189,7 @@ export function OppskriftPage() {
               setEditing(false)
               setEditKind(null)
             }}
-            onDelete={() => setConfirmingDelete(true)}
+            onDelete={canEditVersion ? undefined : () => setConfirmingDelete(true)}
           />
         )}
       </div>
@@ -195,7 +218,7 @@ export function OppskriftPage() {
                 {t('Del')}
               </button>
             )}
-            {canEdit && (
+            {(canEdit || canEditVersion) && (
               <button type="button" className="pill-button" onClick={() => setEditing(true)}>
                 <Pencil size={14} strokeWidth={2.5} aria-hidden="true" />
                 {t('Endre')}
@@ -232,6 +255,26 @@ export function OppskriftPage() {
         )}
 
         <h1 className="oppskrift-heading">{recipe.title}</h1>
+
+        {groupVersion && family && (
+          <GroupVersionBox
+            key={recipe.id}
+            originName={originFamilyName}
+            originalChanged={groupVersion.originalChanged}
+            showingOriginal={showingOriginal}
+            onToggleOriginal={() => setOriginalShownFor(showingOriginal ? null : recipe.id)}
+            onKeep={async () => {
+              await keepGroupVersion(recipe.id, family.id)
+              setOriginalShownFor(null)
+              reload()
+            }}
+            onReset={async () => {
+              await resetGroupVersion(recipe.id, family.id)
+              setOriginalShownFor(null)
+              reload()
+            }}
+          />
+        )}
 
         {description && (
           <p className="oppskrift-lede">
@@ -295,7 +338,8 @@ export function OppskriftPage() {
           </div>
         )}
 
-        <button
+        {/* Kokemodus bruker gruppens versjon, så den startes ikke fra originalen. */}
+        {!showingOriginal && <button
           type="button"
           className="cta-button"
           disabled={recipe.steps.length === 0}
@@ -309,7 +353,7 @@ export function OppskriftPage() {
           }
         >
           {t('Start kokemodus')}
-        </button>
+        </button>}
 
         <RecipeContent recipe={recipe} scaleFactor={scaleFactor} />
       </div>

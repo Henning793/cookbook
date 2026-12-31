@@ -12,6 +12,7 @@ import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabaseClient'
 import { TAGS } from '../lib/tags'
 import { capitalizeFirst, capitalizeIngredients, normalizeIngredients } from '../lib/recipeIngredients'
+import { applyGroupVersions, isMissingTable } from '../lib/recipeVersions'
 import { getMyMembership, getMyFamily, listMembers } from '../lib/families'
 import { listIncomingShares, listOutgoingShares } from '../lib/shares'
 import { readCookingSession, writeCookingSession, type CookingSession } from '../lib/cookingSession'
@@ -20,7 +21,7 @@ import { clearSupabaseCache, removeLegacyCache } from '../lib/offlineCache'
 import { clearShoppingCache } from '../lib/shoppingCache'
 import { isLang, setLang } from '../lib/i18n'
 import { isTheme, setTheme } from '../lib/theme'
-import type { Family, FamilyMember, FamilyRole, FamilyShare, Profile, Recipe } from '../types'
+import type { Family, FamilyMember, FamilyRole, FamilyShare, Profile, Recipe, RecipeVersionRow } from '../types'
 
 interface Filters {
   ownerId: string | null
@@ -52,6 +53,18 @@ interface AppContextValue {
   outgoingShares: FamilyShare[]
   familyLoading: boolean
   reloadFamily: () => void
+}
+
+// ingredients tolkes av normalizeIngredients, slik at eldre rader (flat liste
+// med overskrifter) vises som komponenter uten databaseendring. Navn og steg
+// får stor forbokstav her også, så oppskrifter lagret før det ble gjort ved
+// lagring vises likt som nye.
+function readableContent(row: { tags?: string[] | null; ingredients: unknown; steps: unknown }) {
+  return {
+    tags: row.tags ?? [],
+    ingredients: capitalizeIngredients(normalizeIngredients(row.ingredients)),
+    steps: Array.isArray(row.steps) ? row.steps.map(capitalizeFirst) : (row.steps as string[]),
+  }
 }
 
 const AppContext = createContext<AppContextValue | null>(null)
@@ -96,44 +109,44 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (isTheme(savedTheme)) setTheme(savedTheme)
   }, [savedTheme])
 
+  const recipesUserId = session?.user.id ?? null
   const recipeLoadGeneration = useRef(0)
 
   const loadRecipes = useCallback(async () => {
     const generation = ++recipeLoadGeneration.current
     setLoading(true)
-    const { data, error } = await supabase
-      .from('recipes')
-      .select('*')
-      .order('created_at', { ascending: false })
+    const [{ data, error }, versions] = await Promise.all([
+      supabase.from('recipes').select('*').order('created_at', { ascending: false }),
+      supabase.from('recipe_versions').select('*'),
+    ])
     // Et svar som kom etter at en annen bruker logget inn (eller ut) er utdatert.
     if (generation !== recipeLoadGeneration.current) return
 
-    if (!error && data) {
+    // Feiler bare versjonene, beholdes det som vises fra før. Ellers kunne
+    // originalen blitt vist som gruppens, og lagret over gruppens endringer.
+    const versionsFailed = versions.error !== null && !isMissingTable(versions.error)
+    if (!error && data && !versionsFailed) {
       // Fallback til [] hvis databasen ikke har fått tags-kolonnen ennå
       // (schema.sql ikke kjørt på nytt), slik at appen ikke krasjer.
-      // ingredients tolkes av normalizeIngredients, slik at eldre rader (flat
-      // liste med overskrifter) vises som komponenter uten databaseendring.
-      // Navn og steg får stor forbokstav her også, så oppskrifter lagret før
-      // det ble gjort ved lagring vises likt som nye.
       // kind faller tilbake til 'recipe' til migration_teknikker.sql er kjørt.
-      setAllRecipes(
-        data.map((recipe) => ({
-          ...recipe,
-          tags: recipe.tags ?? [],
-          kind: recipe.kind === 'technique' ? 'technique' : 'recipe',
-          ingredients: capitalizeIngredients(normalizeIngredients(recipe.ingredients)),
-          steps: Array.isArray(recipe.steps) ? recipe.steps.map(capitalizeFirst) : recipe.steps,
-        }))
-      )
+      const loaded: Recipe[] = data.map((recipe) => ({
+        ...recipe,
+        ...readableContent(recipe),
+        kind: recipe.kind === 'technique' ? 'technique' : 'recipe',
+      }))
+      const groupVersions: RecipeVersionRow[] = (versions.data ?? []).map((version) => ({
+        ...version,
+        ...readableContent(version),
+      }))
+      setAllRecipes(applyGroupVersions(loaded, groupVersions, recipesUserId))
     }
     setLoading(false)
-  }, [])
+  }, [recipesUserId])
 
   // Oppskriftene og profilene hentes på nytt når en annen bruker logger inn
   // eller ut. Tilgangsreglene gir bare oppskrifter til innloggede, så en
   // henting gjort før innloggingen ga en tom liste som ble stående til
   // siden ble lastet på nytt.
-  const recipesUserId = session?.user.id ?? null
   useEffect(() => {
     if (sessionLoading) return
     if (!recipesUserId) {
